@@ -156,6 +156,7 @@ class TraceabilityContracts(unittest.TestCase):
         comment_cases = (
             ("blank lines", "<div><!--\n\nqna_seq=322400\n\n--></div>\n"),
             ("no blank lines", "<div><!--\nqna_seq=322400\n--></div>\n"),
+            ("entity-encoded closer", "<div><!--\n\n--&gt;\n\nqna_seq=322400\n\n--></div>\n"),
         )
         for label, comment in comment_cases:
             with self.subTest(label=label):
@@ -192,6 +193,19 @@ class TraceabilityContracts(unittest.TestCase):
                     "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
                 )
                 self.assertRejected(korean_ledger=duplicate)
+
+    def test_qna_sequence_ignores_h2_inside_html_code_block(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<div><code>\n\n"
+            "## N-Q5 · 예시\n\n"
+            "qna_seq=322400\n\n"
+            "</code></div>\n\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+            "\n## N-Q6 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=ledger)
 
     def test_qna_sequence_ignores_inline_code_and_html_comment_examples(self):
         first_source = KOREAN_LEDGER + (
