@@ -392,6 +392,17 @@ class _AnchorHrefParser(HTMLParser):
     def in_literal(self) -> bool:
         return self._literal_depth > 0
 
+    @property
+    def in_comment(self) -> bool:
+        """Return whether HTMLParser is buffering an unfinished HTML comment."""
+        return self.rawdata.startswith("<!--")
+
+    def close(self) -> None:
+        if self.in_comment:
+            self.rawdata = ""
+            self._boundary()
+        super().close()
+
     def handle_endtag(self, tag: str) -> None:
         normalized = tag.casefold()
         if normalized in {"code", "pre"}:
@@ -447,10 +458,18 @@ def _first_qna_sequence(tokens, start_line: int, end_line: int) -> str | None:
         elif token.type == "inline":
             events.append(("boundary", ""))
             for child in token.children or []:
-                if child.type == "html_inline":
-                    previous_count = len(parser.events)
-                    parser.feed(child.content)
-                    events.extend(parser.events[previous_count:])
+                if child.type == "html_inline" or parser.in_comment:
+                    if child.type in {"html_inline", "text", "code_inline"}:
+                        fragment = child.content
+                    elif child.type in {"softbreak", "hardbreak"}:
+                        fragment = "\n"
+                    else:
+                        fragment = None
+                    if fragment is not None:
+                        previous_count = len(parser.events)
+                        parser.feed(fragment)
+                        events.extend(parser.events[previous_count:])
+                    continue
                 elif parser.in_literal:
                     continue
                 elif child.type == "link_open":

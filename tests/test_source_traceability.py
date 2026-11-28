@@ -152,6 +152,22 @@ class TraceabilityContracts(unittest.TestCase):
         )
         self.assertAccepted(korean_ledger=ledger)
 
+    def test_qna_sequence_ignores_html_comments_split_across_markdown_blocks(self):
+        comment_cases = (
+            ("blank lines", "<div><!--\n\nqna_seq=322400\n\n--></div>\n"),
+            ("no blank lines", "<div><!--\nqna_seq=322400\n--></div>\n"),
+        )
+        for label, comment in comment_cases:
+            with self.subTest(label=label):
+                ledger = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 상담\n\n"
+                    f"{comment}"
+                    "\n- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
+                    "\n## N-Q5 · 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertAccepted(korean_ledger=ledger)
+
     def test_qna_sequence_ignores_inline_code_and_html_comment_examples(self):
         first_source = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n"
