@@ -431,6 +431,24 @@ class _AnchorHrefParser(HTMLParser):
         self._boundary()
 
 
+def _advance_inline_html_state(parser: _AnchorHrefParser, token) -> bool:
+    """Feed original inline source for unfinished comments, never decoded text."""
+    if parser.in_comment:
+        parser.feed(token.content)
+        return True
+
+    for child in token.children or []:
+        if child.type != "html_inline":
+            continue
+        parser.feed(child.content)
+        if parser.in_comment:
+            opening = token.content.rfind("<!--")
+            if opening >= 0:
+                parser.feed(token.content[opening + 4:])
+            return True
+    return False
+
+
 def _first_qna_sequence(tokens, start_line: int, end_line: int) -> str | None:
     """Return the first qna_seq in visible text or a link destination.
 
@@ -457,22 +475,18 @@ def _first_qna_sequence(tokens, start_line: int, end_line: int) -> str | None:
             events.append(("boundary", ""))
         elif token.type == "inline":
             events.append(("boundary", ""))
+            previous_count = len(parser.events)
+            comment_handled = _advance_inline_html_state(parser, token)
+            events.extend(parser.events[previous_count:])
+            if comment_handled:
+                events.append(("boundary", ""))
+                continue
             for child in token.children or []:
-                if child.type == "html_inline" or parser.in_comment:
-                    if child.type in {"html_inline", "text", "code_inline"}:
-                        fragment = child.content
-                    elif child.type in {"softbreak", "hardbreak"}:
-                        fragment = "\n"
-                    else:
-                        fragment = None
-                    if fragment is not None:
-                        previous_count = len(parser.events)
-                        parser.feed(fragment)
-                        events.extend(parser.events[previous_count:])
+                if child.type == "html_inline":
                     continue
-                elif parser.in_literal:
+                if parser.in_literal:
                     continue
-                elif child.type == "link_open":
+                if child.type == "link_open":
                     events.extend(
                         (("boundary", ""), ("href", child.attrGet("href") or ""), ("boundary", ""))
                     )
@@ -527,17 +541,13 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
         if token.type == "html_block":
             comment_parser.feed(token.content)
         elif token.type == "inline":
-            for child in token.children or []:
-                if child.type == "html_inline" or comment_parser.in_comment:
-                    if child.type in {"html_inline", "text", "code_inline"}:
-                        comment_parser.feed(child.content)
-                    elif child.type in {"softbreak", "hardbreak"}:
-                        comment_parser.feed("\n")
+            _advance_inline_html_state(comment_parser, token)
         if (
             token.type == "heading_open"
             and token.tag == "h2"
             and token.map is not None
             and not comment_parser.in_comment
+            and not comment_parser.in_literal
         ):
             heading_start = token.map[0]
             h2_starts.append(heading_start)
