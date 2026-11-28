@@ -168,6 +168,31 @@ class TraceabilityContracts(unittest.TestCase):
                 )
                 self.assertAccepted(korean_ledger=ledger)
 
+    def test_qna_sequence_ignores_headings_inside_html_comments(self):
+        comment_cases = (
+            ("blank lines", "<div><!--\n\n## N-Q5 · 주석 안의 가짜 항목\n- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n\n--></div>\n"),
+            ("no blank lines", "<div><!--\n## N-Q5 · 주석 안의 가짜 항목\n- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n--></div>\n"),
+        )
+        for label, comment in comment_cases:
+            with self.subTest(label=label):
+                unique = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 실제 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
+                    f"{comment}"
+                    "\n## N-Q6 · 실제 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertAccepted(korean_ledger=unique)
+
+                duplicate = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 실제 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                    f"{comment}"
+                    "\n## N-Q6 · 실제 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertRejected(korean_ledger=duplicate)
+
     def test_qna_sequence_ignores_inline_code_and_html_comment_examples(self):
         first_source = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n"

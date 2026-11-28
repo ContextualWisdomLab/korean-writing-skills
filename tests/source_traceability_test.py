@@ -520,18 +520,31 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
     """
     lines = ledger_text.splitlines()
     tokens = MarkdownIt("commonmark").enable("table").parse(ledger_text)
-    h2_starts = [
-        token.map[0]
-        for token in tokens
-        if token.type == "heading_open" and token.tag == "h2" and token.map is not None
-    ]
+    h2_starts = []
     qna_headings = []
+    comment_parser = _AnchorHrefParser()
     for token in tokens:
-        if token.type != "heading_open" or token.tag != "h2" or token.map is None:
-            continue
-        match = QNA_HEADING.match(lines[token.map[0]])
-        if match:
-            qna_headings.append((match.group(1), token.map[0], token.map[1]))
+        if token.type == "html_block":
+            comment_parser.feed(token.content)
+        elif token.type == "inline":
+            for child in token.children or []:
+                if child.type == "html_inline" or comment_parser.in_comment:
+                    if child.type in {"html_inline", "text", "code_inline"}:
+                        comment_parser.feed(child.content)
+                    elif child.type in {"softbreak", "hardbreak"}:
+                        comment_parser.feed("\n")
+        if (
+            token.type == "heading_open"
+            and token.tag == "h2"
+            and token.map is not None
+            and not comment_parser.in_comment
+        ):
+            heading_start = token.map[0]
+            h2_starts.append(heading_start)
+            match = QNA_HEADING.match(lines[heading_start])
+            if match:
+                qna_headings.append((match.group(1), heading_start, token.map[1]))
+    comment_parser.close()
 
     seen: dict[str, tuple[str, int]] = {}
     errors: list[str] = []
