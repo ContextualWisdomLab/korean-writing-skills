@@ -10,6 +10,7 @@
 
 - 입력 블록: `evaluations/scenarios/blind-inputs.md`의 N-20261127-leaf(LF1–LF3).
 - 입력 블록 SHA-256: `2d5eb4d5361ca0054261aaf5ce8bc92dcefad74d845bae2cf6ecab5f133f8458`.
+- **LF1–LF3 전달 문자열·해시 범위**: blind-inputs.md의 요청: 줄과 사례에 있는 경우 원문: 줄을 그대로 사용한다. LF1은 두 줄 사이 LF 한 개, LF2·LF3은 요청 한 줄이며, 마지막 LF는 붙이지 않는다. UTF-8 바이트에 SHA-256을 적용하고 제목·ID·빈 줄·해시 줄·설명·BOM·CRLF는 제외한다. 세 개별 해시는 이 규칙으로 재계산한 값과 일치하며 입력 블록 SHA-256도 현재 값 2d5eb4d5…f133f8458과 일치한다.
 - 판정표 SHA-256: `57aaa584e517870c2aaef74b79d9d637f948f671cb14e76dad73213a175d1ba3` (현재 판정표 15–19행, LF 줄바꿈, 마지막 LF 1개 포함).
 
 | 입력 | 기대 행동 | 실패 조건 |
