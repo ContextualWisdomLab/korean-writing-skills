@@ -183,7 +183,7 @@ class TraceabilityContracts(unittest.TestCase):
             "\n## N-Q4 · 실제 상담\n"
             "<div><!--\n\n--></div> "
             "<a href=\"https://example.org/onlineQnaView.do?qna_seq=322401\">원문</a> "
-            `qna_seq=322400`\n"
+            " `qna_seq=322400`\n"
             "\n## N-Q5 · 실제 상담\n"
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
         )
