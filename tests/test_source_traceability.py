@@ -219,6 +219,23 @@ class TraceabilityContracts(unittest.TestCase):
         )
         self.assertRejected(korean_ledger=inline_duplicate)
 
+    def test_qna_sequence_keeps_details_and_summary_boundaries(self):
+        markup_cases = (
+            ("details start", "<div>qna_seq=<details open>322400</details></div>"),
+            ("details end", "<div><details open>qna_seq=</details>322400</div>"),
+            ("summary start", "<div><details open>qna_seq=<summary>322400</summary></details></div>"),
+            ("summary end", "<div><details open><summary>qna_seq=</summary>322400</details></div>"),
+        )
+        for boundary, markup in markup_cases:
+            with self.subTest(boundary=boundary):
+                ledger = KOREAN_LEDGER + (
+                    "\\n## N-Q4 · 상담\\n\\n"
+                    f"{markup}\\n"
+                    "\\n## N-Q5 · 상담\\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\\n"
+                )
+                self.assertAccepted(korean_ledger=ledger)
+
     def test_qna_sequence_keeps_code_comment_and_block_boundaries(self):
         examples_only = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n\n"

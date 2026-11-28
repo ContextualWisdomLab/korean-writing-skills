@@ -353,10 +353,10 @@ class _AnchorHrefParser(HTMLParser):
     """Collect ordered visible-text and href events, excluding examples."""
 
     _BLOCK_TAGS = {
-        "address", "article", "aside", "blockquote", "body", "dd", "div",
+        "address", "article", "aside", "blockquote", "body", "dd", "details", "div",
         "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form",
         "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "li", "main",
-        "nav", "ol", "p", "section", "table", "tbody", "td", "tfoot",
+        "nav", "ol", "p", "section", "summary", "table", "tbody", "td", "tfoot",
         "th", "thead", "tr", "ul",
     }
 
