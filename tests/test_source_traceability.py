@@ -229,10 +229,10 @@ class TraceabilityContracts(unittest.TestCase):
         for boundary, markup in markup_cases:
             with self.subTest(boundary=boundary):
                 ledger = KOREAN_LEDGER + (
-                    "\\n## N-Q4 · 상담\\n\\n"
-                    f"{markup}\\n"
-                    "\\n## N-Q5 · 상담\\n"
-                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\\n"
+                    "\n## N-Q4 · 상담\n\n"
+                    f"{markup}\n"
+                    "\n## N-Q5 · 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
                 )
                 self.assertAccepted(korean_ledger=ledger)
 
