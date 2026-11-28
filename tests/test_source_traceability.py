@@ -169,6 +169,26 @@ class TraceabilityContracts(unittest.TestCase):
                 )
                 self.assertAccepted(korean_ledger=ledger)
 
+    def test_qna_sequence_ignores_inline_code_after_html_comment_closes_in_same_token(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 실제 상담\n"
+            "<div><!--\n\n--></div> `qna_seq=322400`\n\n"
+            "- URL: ?qna_seq=322401\n"
+            "\n## N-Q5 · 실제 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=ledger)
+
+        linked = KOREAN_LEDGER + (
+            "\n## N-Q4 · 실제 상담\n"
+            "<div><!--\n\n--></div> "
+            "<a href=\"https://example.org/onlineQnaView.do?qna_seq=322401\">원문</a> "
+            `qna_seq=322400`\n"
+            "\n## N-Q5 · 실제 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=linked)
+
     def test_qna_sequence_ignores_headings_inside_html_comments(self):
         comment_cases = (
             ("blank lines", "<div><!--\n\n## N-Q5 · 주석 안의 가짜 항목\n- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n\n--></div>\n"),

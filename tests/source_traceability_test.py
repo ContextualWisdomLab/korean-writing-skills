@@ -34,6 +34,7 @@ entry was read correctly or that a rule is supported by its source.
 from __future__ import annotations
 
 import re
+from types import SimpleNamespace
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -431,22 +432,63 @@ class _AnchorHrefParser(HTMLParser):
         self._boundary()
 
 
-def _advance_inline_html_state(parser: _AnchorHrefParser, token) -> bool:
-    """Feed original inline source for unfinished comments, never decoded text."""
-    if parser.in_comment:
-        parser.feed(token.content)
-        return True
+def _advance_inline_html_state(parser: _AnchorHrefParser, token) -> list:
+    """Advance HTML state while returning only Markdown children outside comments."""
+    source = token.content
+    children = token.children or []
 
-    for child in token.children or []:
+    if parser.in_comment:
+        closing = source.find("-->")
+        if closing < 0:
+            parser.feed(source)
+            return []
+        parser.feed(source[:closing + 3])
+        suffix = source[closing + 3:]
+        if not suffix:
+            return []
+        inline_markdown = MarkdownIt("commonmark")
+        suffix_children = inline_markdown.inline.parse(suffix, inline_markdown, {}, [])
+        return _advance_inline_html_state(
+            parser,
+            SimpleNamespace(content=suffix, children=suffix_children),
+        )
+
+    visible_children = []
+    raw_cursor = 0
+    for child in children:
         if child.type != "html_inline":
+            visible_children.append(child)
             continue
+
+        position = source.find(child.content, raw_cursor)
+        if position < 0:
+            position = raw_cursor
+        else:
+            raw_cursor = position + len(child.content)
         parser.feed(child.content)
+        visible_children.append(child)
+
         if parser.in_comment:
-            opening = token.content.rfind("<!--")
-            if opening >= 0:
-                parser.feed(token.content[opening + 4:])
-            return True
-    return False
+            after_child = position + len(child.content)
+            closing = source.find("-->", after_child)
+            if closing < 0:
+                parser.feed(source[after_child:])
+                return visible_children
+
+            parser.feed(source[after_child:closing + 3])
+            suffix = source[closing + 3:]
+            if suffix:
+                inline_markdown = MarkdownIt("commonmark")
+                suffix_children = inline_markdown.inline.parse(suffix, inline_markdown, {}, [])
+                visible_children.extend(
+                    _advance_inline_html_state(
+                        parser,
+                        SimpleNamespace(content=suffix, children=suffix_children),
+                    )
+                )
+            return visible_children
+
+    return visible_children
 
 
 def _first_qna_sequence(tokens, start_line: int, end_line: int) -> str | None:
@@ -476,12 +518,9 @@ def _first_qna_sequence(tokens, start_line: int, end_line: int) -> str | None:
         elif token.type == "inline":
             events.append(("boundary", ""))
             previous_count = len(parser.events)
-            comment_handled = _advance_inline_html_state(parser, token)
+            visible_children = _advance_inline_html_state(parser, token)
             events.extend(parser.events[previous_count:])
-            if comment_handled:
-                events.append(("boundary", ""))
-                continue
-            for child in token.children or []:
+            for child in visible_children:
                 if child.type == "html_inline":
                     continue
                 if parser.in_literal:
