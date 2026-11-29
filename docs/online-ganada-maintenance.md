@@ -1850,3 +1850,50 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - Python 3.14 Actions run 46307275386, job 141485394467은 completed/failure이며 steps 정보가 비어 있고 로그 다운로드는 404 BlobNotFound다. run 46306739599 attempt 2의 job 141484516116도 failure·steps 정보 없음·로그 404다. 테스트 명령 실행 또는 assertion 실패를 확인할 증거가 없다. 컨테이너는 Python 3.13.5·uv 0.10.0이며 git ls-remote는 github.com DNS 해석 실패로 중단됐다. Python 3.14 locked 전체 unittest, skill_structure_test.py, source_traceability_test.py, public_hygiene_test.sh, 실제 git diff --check, 패키징은 최신 head에서 통과 증거가 없다.
 - 행동 지침 변경에 필요한 고정 과제 ML1–ML5·DQ1–DQ5·TH1–TH4·LF1–LF3·NG1–NG3은 독립 실행 0건·별도 채점 0건이다. Notion enabled Skills는 빈 목록이며 독립 평가자를 찾는 agent 검색은 Business 이상 접근 권한 요구(entitlement_required)로 실행되지 않았다. 이 제한을 우회하거나 결제 설정을 변경하지 않는다.
 - 현재 변경은 기존 출처 기록의 시각 정합성과 접근 복구를 반영하며 일반 SKILL.md 행동 지침을 바꾸지 않는다. 새 head의 실제 리뷰, Python 3.14 전체 검사·패키징, PR에 포함된 기존 행동 지침 변경의 독립 실행·별도 채점이 충족되기 전 일반 병합하지 않는다.
+
+
+## 2026-11-30 07:31 KST — 최신 목록·수정 공지 재확인 및 현재 head 리뷰 보완
+
+### 목록과 상세 확인 범위
+
+- [온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 전체 **30,057건**을 표시했다. 첫 화면에는 공지 네 건과 최신 질문 **qna_seq=339061–339052** 열 건이 표시됐다. 열 상세 페이지에서 제목·질문 본문·답변 표시 영역 전체를 직접 읽었다. 질문일은 339061–339057이 **2026-11-30**, 339056–339052가 **2026-11-29**다. 열 건 모두 답변 본문·답변일은 미표시다. 목록 첫 화면의 선택 확인이며 게시판 전수조사가 아니다. 목록은 최근 2년 내 자료만 공개한다고 안내한다.
+
+| qna_seq | 정확한 제목 | 질문일 | 답변일 | 최초 직접 확인 | 이번 확인 | 읽은 범위 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [339061](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339061) | 전임과 전전임 | 2026-11-30 | 미표시 | 05:35 KST | 07:31 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339060](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339060) | 양자가설은 量子假說이 옳다 | 2026-11-30 | 미표시 | 05:35 KST | 07:31 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339059](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339059) | 띄어쓰기 | 2026-11-30 | 미표시 | 05:35 KST | 07:31 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339058](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339058) | 재진단 | 2026-11-30 | 미표시 | 05:35 KST | 07:31 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339057](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339057) | 시행일자 | 2026-11-30 | 미표시 | 05:35 KST | 07:31 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339056](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339056) | 할 수 있다의 ‘수’가 신의 한수 할때 ‘수’와 같은 의미인지 | 2026-11-29 | 미표시 | 05:35 KST | 07:31 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339055](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339055) | 저희 국어선생님께서 깨지다가 피동사가 아니라고 하셨는데 그게 사실인가요? | 2026-11-29 | 미표시 | 05:35 KST | 07:31 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339054](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339054) | 띄어쓰기 질문 | 2026-11-29 | 미표시 | 05:35 KST | 07:31 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339053](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339053) | 똥개와 똥강아지 | 2026-11-29 | 미표시 | 05:35 KST | 07:31 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339052](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339052) | 연극 제목과 장의 표기 기호 | 2026-11-29 | 미표시 | 05:35 KST | 07:31 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+
+- 질문자의 한자·문법·사전 관련 주장과 예시는 답변 근거로 채택하지 않았다. 특히 339060의 질문에 인용된 사전 설명은 질문자 본문에 있는 내용이며, 이번 회차에 사전 원문을 별도 열람하지 않았다. 답변이 없는 질문을 새 N-Q 출처나 일반 규칙으로 만들지 않았다.
+
+### 답변 수정 공지와 기존 상담 재열람
+
+- [338800 「[11. 16.~22. 온라인가나다 답변 수정사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338800)은 **2026-11-23 등록**이며 본문 전체를 다시 읽었다. 332057의 [덧붙임] 처리 시각은 2026-11-17 15:59:59, 326839·326812·326747의 2차 답변 처리 시각은 각각 2026-11-16 00:40:22·00:38:59·00:42:38이다.
+- [338530 「[11. 9.~15. 온라인가나다 답변 수정 사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338530)은 **2026-11-16 등록**이며 본문 전체를 다시 읽었다. 337647·337363·337283·326777의 2차 답변 처리 시각은 각각 2026-11-12 01:28:11·01:32:53·01:36:57·01:25:52다.
+- [338232 「[11. 2.~8. 온라인가나다 답변 수정 사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338232)은 **2026-11-09 등록**이며 본문 전체를 다시 읽었다. 337820의 [고침] 처리 시각은 **2026-11-04 20:30:01**이다. 이는 최초 답변일 **2026-11-04**와 같은 날짜이며 공지 등록일 **2026-11-09**와 다르고, [고침] 별도 게시일은 미표시다.
+- 첫 화면에 함께 보이는 [337378 「[10. 12.~18. 온라인가나다 답변 수정 사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=337378)은 **2026-10-19 등록**이며 본문 전체를 읽었다. 332197·326684의 [고침] 처리 시각은 2026-10-13 19:25:30·19:31:22, 311870의 [덧붙임][고침] 처리 시각은 2026-10-15 14:13:21이다. 이 세 qna_seq는 현재 출처 장부의 기존 상담 항목이 아니므로 새 출처를 만들지 않았고, 해당 상세 답변도 이번 회차에 별도 재열람하지 않았다.
+- [337820 「영어 Bulletin 의 한국어 표기법」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337820)의 질문·최초 답변·[고침] 전체를 다시 읽었다. 질문일 2026-10-29, 최초 답변일 2026-11-04이며 최초의 잠정 ‘불리틴’은 [고침]에서 ‘불러틴’으로 정정됐다. [고침] 처리 시각 2026-11-04 20:30:01, 공지 등록일 2026-11-09, 별도 게시일 미표시를 구별한다. 개별 상담의 오타 정정이지 새 외래어 규정·사전 등재·고유명 일괄 변경이 아니다.
+- N-Q54 [qna_seq=319021 「[재질문] 턱밑, 턱끝」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=319021)은 상세 174–199행의 제목·원질문·재질문·첫 답변·후속 답변 전체를 다시 읽었다. 원질문일 2025-07-31, 재질문 등록일·재질문일 2025-08-01, 첫 답변일 2025-08-01, 후속 답변일 2025-08-04를 확인했다. 후속 답변은 한 단어 ‘턱끝’을 비유적으로 쓴 경우 붙여 쓰는 것이 적절하다고 설명한다. 문자적 신체 부위 용례는 확정하지 않는다. 표준국어대사전 원문은 별도 열람하지 않았다.
+- N-Q53 [qna_seq=338905 「'체하다'/'체를 하다'의 문법적 자연스러움과 언어적 보편성을 고려하여 맞는 표현이 무엇인지 궁금합니다.」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338905)은 07:31 KST에 mn_id=216 및 mn_id=201 상세를 다시 열었으나 두 경로 모두 도구 내부 오류/접근 불가로 질문·답변 본문을 읽지 못했다. 질문일 2026-11-26, 답변일 2026-11-27, 마지막 성공 직접 확인 05:35 KST와 기존 설명·조건을 보존하고 이번 실패를 새 확인 성공으로 계산하지 않는다.
+- 관련 신규 질문 [qna_seq=339048 「턱끝 / 턱 끝」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339048)은 07:31 KST에 mn_id=201 상세를 다시 열었으나 도구 내부 오류로 본문을 읽지 못했다. 질문일 2026-11-29·답변 미표시라는 마지막 성공 기록과 질문자의 표준국어대사전 등재 주장을 채택하지 않은 판단을 보존한다. 접근 실패를 최근 2년 공개 제한으로 해석하지 않는다.
+
+### 현재 head의 리뷰 지적 반영과 검증 상태
+
+- 조사 시작 시 PR #31은 Open·mergeable=true·merged=false, base/main `e6eda1432b938f0fa359e30aa35a225bc7276628`, head `bf45339f3093eb08c45b33c35fe408c32b3ccd3d`였다. PR #29는 별도 Open 후속 작업(head `092623100897d21f3eeb58a0c25714237ff6af3d`)으로 유지하며 이번 변경에서 수정하지 않았다. 이 기록을 추가하기 직전 PR #31 head는 `eb8f24d821d09c1415baa900df1434a9618d6c6b`이다.
+- CodeRabbit 실제 제출 리뷰 `6104701479`(2026-11-29 20:41:46Z)은 12개 actionable comment를 남겼고, 이 가운데 6개는 diff 밖에 있었다. 최초 확인 당시 inline thread는 202개 중 190개 resolved·12개 unresolved였다. 유효 지적을 다음처럼 반영했다.
+  - DQ4: 출력이 있고 기대 행동을 평가할 수 있는데도 기대 행동을 충족하지 못하면 실패로 판정하도록 채점 규칙을 명시했다.
+  - LF1–LF3: 동결 표와 공통 판정 규칙을 채점자 전용 `scorer-rubric.md`로 제공하고 실행자에게 제공하지 않는 경계를 명시했다. 표 SHA-256은 기존 값 `57aaa584e517870c2aaef74b79d9d637f948f671cb14e76dad73213a175d1ba3`과 일치한다.
+  - ML4: 공식 예문은 유지했지만 요청문을 변경했다는 기록으로 바로잡았다.
+  - QE1: 판정표 본문 UTF-8/LF 바이트 해시를 `016ee5a14b3426e6afdeb44a2f3874a60315681eb6e410bdb7405c5fe3b23e3c`로 재계산하고 머리행부터 QE1 행까지, 마지막 LF 1개 포함이라는 범위를 고정했다.
+  - 보조 용언: N-Q47(질문 2026-09-28, 답변 2026-09-29)은 파생어 ‘깨뜨리다’와 제47항 표의 불일치만 설명한다. 따라서 `공부해봤다`를 이 상담만으로 `공부해 봤다`로 확정 교정하지 않고 보류하며, 제47항 표의 허용형 `깨뜨려버렸다`는 유지하도록 예시를 정정했다.
+  - 출처 추적 검사: Python 3.14 HTMLParser의 `_pending` 큐를 fork에서 독립 복사하고, 미완성 주석 상태를 rawdata와 pending buffer를 합쳐 추적하며, 미완성 주석 close 시 pending data를 버리도록 보완했다. CommonMark 줄 경계를 CRLF·CR·LF로 한정하고, 같은 줄의 반복 표 셀 조각을 원문 cursor 순서로 찾도록 수정했다. `script`의 숨은 qna 번호, U+2028이 포함된 제목, N-Q4 최초 출처와 N-Q6 중복, pending queue fork/close 회귀 테스트를 추가했다.
+- Python 3.14 Actions run `46319335323`, job `141523552127`은 completed/failure지만 steps 배열이 비어 있고 logs_url이 null이며 로그 다운로드는 404 `BlobNotFound`였다. 테스트 명령 실행이나 assertion 실패를 확인할 증거가 아니다. 컨테이너는 Python 3.13.5·uv 0.10.0이고 GitHub 원격 조회는 `github.com` DNS 해석 실패로 중단됐다. Python 3.14 locked 전체 unittest, `skill_structure_test.py`, `source_traceability_test.py`, `public_hygiene_test.sh`, 실제 `git diff --check`, 패키징은 최신 head에서 통과 증거가 없다.
+- DQ1–DQ5·LF1–LF3·ML1–ML5 등 기존 행동 진단의 독립 실행 0건·별도 채점 0건이다. 이번 parser 회귀 수정과 문서 판정 기준 보완은 전체 타당화나 일반 성능 향상 증거가 아니다. 일반 `SKILL.md` 행동 지침은 변경하지 않았다.
+- 최신 head의 새 제출 리뷰와 Python 3.14 전체 검사·패키징, 독립 평가가 충족되기 전 일반 병합하지 않는다. 병합 직전 head/base/reviews/Checks를 다시 읽고 `expected_head_sha`를 지정한다.
