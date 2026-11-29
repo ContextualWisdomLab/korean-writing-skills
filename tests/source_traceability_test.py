@@ -467,6 +467,31 @@ class _AnchorHrefParser(HTMLParser):
         self._boundary()
 
 
+def _source_line_separator(
+    source_lines: list[str],
+    previous_end_line: int | None,
+    previous_content: str,
+    next_start_line: int,
+) -> str:
+    """Preserve source line endings between distinct Markdown block tokens."""
+    if previous_end_line is None or next_start_line < previous_end_line:
+        return ""
+    separator = "".join(
+        line[len(line.rstrip("\r\n")) :]
+        for line in source_lines[previous_end_line - 1 : next_start_line]
+    )
+    trailing = re.search(r"(?:\r\n|\n|\r)+$", previous_content)
+    if trailing:
+        existing = trailing.group(0)
+        overlap = 0
+        for size in range(min(len(existing), len(separator)), 0, -1):
+            if existing.endswith(separator[:size]):
+                overlap = size
+                break
+        separator = separator[overlap:]
+    return separator
+
+
 def _advance_inline_html_state(parser: _AnchorHrefParser, token, env) -> list[tuple[str, str]]:
     """Return HTML and Markdown events in source order, preserving parser state."""
     source = token.content
@@ -556,6 +581,7 @@ def _first_qna_sequence(
     end_line: int,
     env,
     initial_parser: _AnchorHrefParser | None = None,
+    source_lines: list[str] | None = None,
 ) -> str | None:
     """Return the first qna_seq in visible text or a link destination.
 
@@ -567,12 +593,20 @@ def _first_qna_sequence(
     """
     parser = initial_parser.fork() if initial_parser is not None else _AnchorHrefParser()
     events: list[tuple[str, str]] = []
+    previous_end_line = start_line if initial_parser is not None else None
+    previous_content = ""
     for token in tokens:
         if token.map is None:
             continue
         token_start, token_end = token.map
         if token_end <= start_line or token_start >= end_line:
             continue
+        if token.type in {"html_block", "inline"} and source_lines is not None:
+            separator = _source_line_separator(
+                source_lines, previous_end_line, previous_content, token_start
+            )
+            if separator:
+                parser.feed(separator)
         if token.type == "html_block":
             events.append(("boundary", ""))
             previous_count = len(parser.events)
@@ -585,6 +619,9 @@ def _first_qna_sequence(
             events.append(("boundary", ""))
         else:
             events.append(("boundary", ""))
+        if token.type in {"html_block", "inline"}:
+            previous_end_line = token_end
+            previous_content = token.content
 
     previous_count = len(parser.events)
     parser.close()
@@ -620,6 +657,7 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
     state opened in a source heading is carried into that heading's body scan.
     """
     lines = ledger_text.splitlines()
+    source_lines = ledger_text.splitlines(keepends=True)
     env = {}
     markdown = MarkdownIt("commonmark").enable("table")
     tokens = markdown.parse(ledger_text, env)
@@ -627,6 +665,8 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
     qna_headings: list[tuple[str, int, int, _AnchorHrefParser]] = []
     pending_qna_heading: tuple[str, int, int] | None = None
     comment_parser = _AnchorHrefParser()
+    previous_end_line = None
+    previous_content = ""
     for token in tokens:
         if token.type == "heading_open":
             pending_qna_heading = None
@@ -645,8 +685,24 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
             continue
 
         if token.type == "html_block":
+            if token.map is not None:
+                separator = _source_line_separator(
+                    source_lines, previous_end_line, previous_content, token.map[0]
+                )
+                if separator:
+                    comment_parser.feed(separator)
+                previous_end_line = token.map[1]
+                previous_content = token.content
             comment_parser.feed(token.content)
         elif token.type == "inline":
+            if token.map is not None:
+                separator = _source_line_separator(
+                    source_lines, previous_end_line, previous_content, token.map[0]
+                )
+                if separator:
+                    comment_parser.feed(separator)
+                previous_end_line = token.map[1]
+                previous_content = token.content
             _advance_inline_html_state(comment_parser, token, env)
             if pending_qna_heading is not None:
                 qna_headings.append((*pending_qna_heading, comment_parser.fork()))
@@ -659,7 +715,9 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
     errors: list[str] = []
     for source_id, heading_start, body_start, initial_parser in qna_headings:
         end_line = next((start for start in h2_starts if start > heading_start), len(lines))
-        sequence = _first_qna_sequence(tokens, body_start, end_line, env, initial_parser)
+        sequence = _first_qna_sequence(
+            tokens, body_start, end_line, env, initial_parser, source_lines
+        )
         if sequence is None:
             continue
         line_number = heading_start + 1
