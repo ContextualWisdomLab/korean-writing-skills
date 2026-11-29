@@ -1675,3 +1675,11 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - Notion enabled skills는 빈 목록이었다. 독립 실행자를 찾기 위한 Notion Custom Agents 검색은 entitlement_required로 거부되어 agent URL·세션을 얻거나 실행하지 못했다. 이 권한 제한을 우회하거나 결제 설정을 변경하지 않았다.
 
 새 기록은 기존 qna_seq의 이력을 갱신하고 N-Q53·N-Q54의 판단 범위를 보존한다. 일반 SKILL의 교정 행동을 추가로 바꾸지 않았다. 현재 head의 실제 리뷰, Python 3.14 필수 검사·패키징, 고정 교정 과제의 독립 실행·별도 채점이 남아 있으므로 일반 병합은 보류한다. 다음 CodeRabbit 요청은 직전 요청 2026-11-29 20:27:26 KST부터 1시간이 지난 뒤 현재 head를 확인해 한 번만 수행한다.
+
+### 2026-11-29 21:15 KST — 기록 커밋 후 새 head 검사
+
+- 앞선 기록을 반영한 커밋은 [1fa0ec153917b659cab83d2c765ffc8d6048730d](https://github.com/ContextualWisdomLab/korean-writing-skills/commit/1fa0ec153917b659cab83d2c765ffc8d6048730d)이며, 직후 PR #31의 최신 head로 확인했다. PR #31은 base/main e6eda1432b938f0fa359e30aa35a225bc7276628, head 1fa0ec153917b659cab83d2c765ffc8d6048730d, Open·mergeable=true·merged=false다. PR #29는 별도 Open 후속 작업(head 092623100897d21f3eeb58a0c25714237ff6af3d)으로 그대로 유지한다.
+- 새 head의 Python 3.14 check run 46261337072는 2026-11-29 12:15:45Z 시작 후 12:15:48Z failure로 끝났다. job 141341493294는 steps=null·logs_url=null이며 로그 다운로드는 404 BlobNotFound다. 따라서 Python 명령·테스트 assertion이 실행됐다고 볼 증거가 없다. Devin Review status success는 남아 있지만 GitHub 제출 리뷰가 아니다.
+- 새 head에는 CodeRabbit check run이 아직 없다. 직전 head ee13d16의 CodeRabbit 결과는 Review paused/skipped였고, 마지막 실제 제출 리뷰 6101740386은 06:24:17Z의 commit eefb3748 대상이다. 새 head에 대한 제출 리뷰는 없다. 기존 inline thread는 178/178 resolved다.
+- 이 새 head에서도 Python 3.14 전체 unittest, skill_structure_test.py, source_traceability_test.py, public_hygiene_test.sh, 실제 git diff --check, 패키징은 미실행이다. 컨테이너의 Python 3.14 설치와 GitHub clone은 DNS 오류로 막혀 있다. 고정 교정 과제 ML1–ML5·DQ1–DQ5·TH1–TH4·LF1–LF3·NG1–NG3도 독립 실행·별도 채점 0건이다.
+- 다음 유효 재개 시점은 마지막 CodeRabbit 요청 2026-11-29 20:27:26 KST부터 1시간 이후다. 그 시점 이후 현재 head를 다시 읽고 CodeRabbit에 한 번만 요청한다. 실제 리뷰·필수 검사·독립 평가가 모두 충족되기 전 일반 병합하지 않는다.
