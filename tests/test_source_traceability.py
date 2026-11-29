@@ -396,6 +396,12 @@ class TraceabilityContracts(unittest.TestCase):
         self.assertFalse(parser.in_comment)
         self.assertFalse(any("qna_seq=322400" in value for kind, value in parser.events))
 
+    def test_comment_detector_respects_current_script_style_rawtext_state(self):
+        self.assertFalse(trace._has_unclosed_html_comment("script text <!-- hidden", "script"))
+        self.assertFalse(trace._has_unclosed_html_comment("style text <!-- hidden", "style"))
+        self.assertTrue(trace._has_unclosed_html_comment("</script><!-- visible comment"))
+        self.assertTrue(trace._has_unclosed_html_comment("</style><!-- visible comment"))
+
     def test_parser_fork_copies_python_314_pending_queue_independently(self):
         parser = trace._AnchorHrefParser()
         if not hasattr(parser, "_pending"):
