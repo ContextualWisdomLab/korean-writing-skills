@@ -1599,3 +1599,58 @@ PR에는 보완 이유, 원문 URL·날짜, 실제 변경, 검사 명령·결과
 - **Python 3.14 검증 차단**: Actions run [46247716095](https://github.com/ContextualWisdomLab/korean-writing-skills/actions/runs/46247716095), job 141298547450은 failure이며 steps 목록이 비어 있고 로그 요청은 404 BlobNotFound다. 테스트 명령이나 assertion이 실행됐다는 증거가 아니다. 현재 컨테이너는 Python 3.13.5, uv 0.10.0이다. uv python install 3.14는 python-build-standalone 다운로드의 github.com DNS 실패로, git ls-remote도 github.com DNS 실패로 중단됐다. 저장소 clone이 없어 uv sync --locked --python 3.14, 전체 unittest, skill_structure_test.py, source_traceability_test.py, public_hygiene_test.sh, 실제 git diff --check, 패키징은 미실행이다.
 - **독립 평가 경계**: evaluations/protocol.md의 별도 독립 실행자·별도 채점자·고정 입력 해시 조건은 유지한다. ML1–ML5·LF1–LF3 독립 실행·별도 채점은 미완료다. Notion enabled skills는 빈 목록이고, Custom Agent 검색은 Business 권한 제한으로 실행되지 않아 독립 실행자를 확보하지 못했다. Combined status의 Devin Review success만으로 독립 행동 평가나 전체 검증을 완료 처리하지 않는다.
 - **후속 상태**: PR #29는 별도 Open 브랜치 092623100897d21f3eeb58a0c25714237ff6af3d로 보존하고 수정하지 않는다. 이 기록 커밋으로 새 head가 되므로 이전 head의 리뷰·검사를 승계하지 않는다. 새 head 실제 리뷰, Python 3.14 전체 검사·패키징, 독립 행동 평가가 확보되기 전 일반 병합하지 않는다.
+
+
+## 2026-11-29 20:08 KST 후속 확인
+
+기준 원격은 main@e6eda1432b938f0fa359e30aa35a225bc7276628, 이어간 PR은 [#31](https://github.com/ContextualWisdomLab/korean-writing-skills/pull/31) 83fc909c05d33d1aff2f7048cb3e7c739084322f이다. PR #29는 별도 후속 작업으로 여전히 열려 있어 수정하지 않았다.
+
+### 목록 첫 화면과 신규 질문
+
+[온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 **전체 30,069건**을 표시했다. 이번 확인은 첫 화면의 **339048–339039 10건**에 한정한다. 각 상세 페이지의 제목·질문 본문(174행 이후)과 답변 영역을 직접 열었으며, 모두 질문일은 2026-11-29이고 이번 회차 최초 직접 확인일·이번 확인일은 2026-11-29다. 답변 본문과 답변일은 표시되지 않았다.
+
+| qna_seq | 정확한 제목 | 질문일 | 답변일·상태 | 상세 URL |
+| --- | --- | --- | --- | --- |
+| 339048 | 턱끝 / 턱 끝 | 2026-11-29 | 미표시·답변 없음 | [원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339048) |
+| 339047 | 부정표현 | 2026-11-29 | 미표시·답변 없음 | [원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339047) |
+| 339046 | 2025 행정업무운영 편람 관련 질의 | 2026-11-29 | 미표시·답변 없음 | [원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339046) |
+| 339045 | 문법 발음 | 2026-11-29 | 미표시·답변 없음 | [원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339045) |
+| 339044 | 갌 어떻게 발음하나요. | 2026-11-29 | 미표시·답변 없음 | [원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339044) |
+| 339043 | 치우다 형태소 | 2026-11-29 | 미표시·답변 없음 | [원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339043) |
+| 339042 | ‘된장’, ‘고추장’, ‘간장’은 합성어인가요? | 2026-11-29 | 미표시·답변 없음 | [원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339042) |
+| 339041 | ‘덤벼들다’에 관한 질문 | 2026-11-29 | 미표시·답변 없음 | [원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339041) |
+| 339040 | ‘보다시피’에 관한 질문 | 2026-11-29 | 미표시·답변 없음 | [원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339040) |
+| 339039 | 직장상사한테 애쓰셨습니다 썻다가 뺨맞았습니다 | 2026-11-29 | 미표시·답변 없음 | [원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339039) |
+
+339048은 2025년 상담 [qna_seq=319021 「[재질문] 턱밑, 턱끝」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=319021)을 직접 연결해 재열람했다. 원질문일 2025-07-31, 재질문 등록·질문일 2025-08-01, 첫 답변일 2025-08-01, 후속 답변일 2025-08-04다. 후속 답변은 **비유적 용례**의 ‘턱끝’을 붙여 쓰는 것이 적절하다고 설명하며 문자적 신체 부위 용례는 다루지 않는다. 이 범위와 직접 쓴 수정·유지·보류 예는 출처 장부의 N-Q54에 기록했다. 339048 질문은 아직 답변이 없어 근거로 채택하지 않았다. 질문자가 언급한 표준국어대사전 표제어는 직접 확인하지 못했다. 사전 검색 상세는 시스템 오류를 반환했으므로 사전 근거를 새로 만들지 않았다.
+
+### 답변 수정 공지와 연결 원문
+
+목록 첫 화면의 최신 공지 3건을 직접 열었다. 첫 화면에는 이보다 오래된 338092 공지도 보였으나 이번에 그 상세는 열지 않았다.
+
+| 공지 qna_seq·제목 | 공지 등록일 | 연결 qna_seq·질문일 | 답변일·처리 시각 |
+| --- | --- | --- | --- |
+| [338800 「11. 16.~22. 온라인가나다 답변 수정사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338800) | 2026-11-23 | 332057 · 2026-06-07 | 답변 2026-11-17; 덧붙임 처리 2026-11-17 15:59:59 |
+| 같은 공지 | 2026-11-23 | 326839 · 2026-01-25 | 답변 2026-11-16; 2차 처리 00:40:22 |
+| 같은 공지 | 2026-11-23 | 326812 · 2026-01-24 | 답변 2026-11-16; 2차 처리 00:38:59 |
+| 같은 공지 | 2026-11-23 | 326747 · 2026-01-22 | 답변 2026-11-16; 2차 처리 00:42:38 |
+| [338530 「11. 9.~15. 온라인가나다 답변 수정 사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338530) | 2026-11-16 | 337647 · 2026-10-26 | 답변 2026-11-12; 2차 처리 01:28:11 |
+| 같은 공지 | 2026-11-16 | 337363 · 2026-10-18 | 답변 2026-11-12; 2차 처리 01:32:53 |
+| 같은 공지 | 2026-11-16 | 337283 · 2026-10-16 | 답변 2026-11-12; 2차 처리 01:36:57 |
+| 같은 공지 | 2026-11-16 | 326777 · 2026-01-23 | 답변 2026-11-12; 2차 처리 01:25:52 |
+| [338232 「11. 2.~8. 온라인가나다 답변 수정 사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338232) | 2026-11-09 | 337820 · 2026-10-29 | 답변 2026-11-04; 고침 처리 2026-11-04 20:30:01 |
+
+연결된 질문·답변 본문과 후속 부분도 직접 열었다. 332057은 단독 사전 등재어와 행 수를 세는 구 구성을 구별하고, 숫자 표기에서 원칙형·허용형을 나눈다. 326839는 ‘단 한 마디’ 등과 짧은 말을 뜻하는 ‘한마디’를 구별하고 우리말샘 용례를 보완했다. 326812는 문의한 용례를 ‘한 순간’ 구 구성으로 보고 두 우리말샘 예문을 띄어쓰도록 수정했다. 326747은 ‘기껏해야’ 용례의 ‘더하겠어’를 ‘더 하겠어’로 고쳤고 ‘밖에 더 하다’의 띄어쓰기 근거를 설명했다. 337647의 2차 답변은 ‘친자매’ 한자 원어를 수정했다고만 말하며 최종 자형을 답변 본문에 쓰지 않는다. 337363은 ‘외식계(外食界)’, 337283은 ‘표장(標章)’으로 사전 표기를 고쳤다. 326777은 ‘물먹다’의 사전 등재 의미와 목적어+서술어 ‘물 먹다’를 구별하고, 제품명 ‘물먹는하마’는 제49항에 따라 붙여 쓰는 것도 허용된다고 설명했다. 337820의 [고침]은 ‘불리틴’이 아니라 ‘불러틴’이라고 바로잡았으며, 20:30:01은 공지의 처리 시각이고 [고침] 본문에는 별도 게시일이 표시되지 않는다. 모두 기존 qna_seq의 개별 상담·사전 데이터 정정으로 유지하며 새 규정으로 일반화하지 않았다.
+
+### 기존 출처 접근 실패
+
+qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338905)와 [mn_id=216 상세](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338905)를 20:08 KST에 다시 열었으나 도구 내부 오류로 질문·답변 본문을 읽지 못했다. 마지막 성공 직접 확인은 17:32 KST이며 질문일 2026-11-26, 답변일 2026-11-27과 기존 설명·조건을 보존한다. 18:15·19:11·20:08 실패를 별도 이력으로 남겼고 이번 실패를 성공 확인으로 계산하지 않았다.
+
+### PR #31 리뷰·검증 상태
+
+- 현재 head 83fc909c05d33d1aff2f7048cb3e7c739084322f, base/main e6eda1432b938f0fa359e30aa35a225bc7276628, PR은 Open·mergeable이며 merged=false다.
+- CodeRabbit check 141314808789는 2026-11-29 10:35:09Z에 success로 끝났고 summary는 review completed다. 최신 GitHub 제출 리뷰 객체는 2026-11-29 06:24:17Z의 이전 head 리뷰에 머물러 있다. 해당 지적은 수정 후 thread가 resolved로 표시된다. 현재 thread는 178개이며 미해결은 0개다. Devin Review 상태는 success다.
+- Python 3.14 검증 run 46252935512의 네 번째 시도 job 141325055160은 failure, steps 0개, 로그 다운로드 404 BlobNotFound다. 재실행해도 명령 실행 단계에 진입하지 못했다. 로컬 git ls-remote도 github.com DNS 해석 실패로 막혀 대체 로컬 실행은 불가능했다. 따라서 전체 unittest, 구조·출처·공개 위생 검사, git diff --check, 두 스킬 패키징은 통과로 보고하지 않는다.
+- 기존 독립 행동 평가 ML1–ML5·LF1–LF3의 새 독립 실행·별도 채점은 이번 회차에 수행되지 않았다. 이전 판정·해시를 새 결과로 바꾸지 않는다.
+
+새 근거 기록만 추가했고 SKILL의 일반 행동 지침은 변경하지 않았다. 다음 회차에는 이 새 head에서 자동 리뷰·Python 3.14 검사를 확인하고, 독립 평가 실행자를 확보한 뒤 남은 과제를 이어간다. 모든 필수 조건을 충족하기 전 일반 병합은 보류한다.
