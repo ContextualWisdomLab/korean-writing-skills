@@ -1807,3 +1807,46 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - 수정한 유효 지적: N-Q53의 근거 없는 05:10 시각 정정, 339043–339041의 최초 확인 시각 17:32와 재열람 20:08 구분, DQ1–DQ5 채점 기준을 채점자 전용 판정표에 일원화, N-Q49–N-Q51·N-Q54 요약과 마지막 재열람 이력 일치, N-Q12를 온라인가나다 상담 범위에서 명시적으로 제외, Markdown 표 셀 사이 원문 구분자 보존, 주석 종료 뒤 suffix의 parseInline 정규화, 중복 출처 테스트에서 최초·중복 N-Q ID를 직접 검증.
 - Python 3.14 Actions run `46294619213`, job `141445671129`은 completed/failure이나 steps=null·logs_url=null이다. 테스트 assertion 실패나 명령 실행을 확인할 증거가 아니다. combined status의 Devin Review success는 GitHub 제출 리뷰가 아니다.
 - DQ1–DQ5는 기준을 채점자 전용 파일로 정리했으나 독립 실행 0건·별도 채점 0건이다. 이번 문서·parser 회귀 수정은 전체 타당화나 일반 성능 향상 증거가 아니다. Python 3.14 locked 전체 unittest, 구조·출처·공개 위생 검사, git diff --check와 패키징은 새 head에서 다시 실행해야 한다.
+
+
+## 2026-11-30 05:35 KST — 온라인가나다 새 질문·수정 공지 및 기존 상담 재열람
+
+### 목록·상세 확인 범위
+
+- [온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 전체 **30,057건**을 표시했고 첫 화면 최신 질문은 **qna_seq=339061–339052**였다. 열 건의 상세 페이지에서 제목·질문일·질문 본문·답변 표시 영역 전체를 직접 읽었다. 추출 결과에는 DOM 행 번호가 제공되지 않아 행 범위를 만들지 않는다. 질문일은 339061–339057이 **2026-11-30**, 339056–339052가 **2026-11-29**다. 열 건 모두 답변 본문·답변일은 미표시다. 첫 화면 10건의 선택 확인이며 게시판 전수조사가 아니다. 목록은 최근 2년 내 자료만 공개한다고 안내한다.
+
+| qna_seq | 정확한 제목 | 질문일 | 답변일 | 최초 직접 확인 | 이번 확인 | 읽은 범위 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [339061](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339061) | 전임과 전전임 | 2026-11-30 | 미표시 | 05:35 KST | 05:35 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339060](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339060) | 양자가설은 量子假說 | 2026-11-30 | 미표시 | 05:35 KST | 05:35 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339059](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339059) | 띄어쓰기 | 2026-11-30 | 미표시 | 05:35 KST | 05:35 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339058](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339058) | 재진단 | 2026-11-30 | 미표시 | 05:35 KST | 05:35 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339057](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339057) | 시행일자 | 2026-11-30 | 미표시 | 05:35 KST | 05:35 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339056](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339056) | 할 수 있다의 ‘수’가 신의 한수 할때 ‘수’와 같은 의미인지 | 2026-11-29 | 미표시 | 05:35 KST | 05:35 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339055](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339055) | 저희 국어선생님께서 깨지다가 피동사가 아니라고 하셨는데 그게 사실인가요? | 2026-11-29 | 미표시 | 05:35 KST | 05:35 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339054](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339054) | 띄어쓰기 질문 | 2026-11-29 | 미표시 | 05:35 KST | 05:35 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339053](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339053) | 똥개와 똥강아지 | 2026-11-29 | 미표시 | 05:35 KST | 05:35 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+| [339052](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339052) | 연극 제목과 장의 표기 기호 | 2026-11-29 | 미표시 | 05:35 KST | 05:35 KST | 질문 본문·답변 표시 영역 전체; DOM 행 번호 미제공 |
+
+- 질문자의 주장·예시는 답변 근거로 채택하지 않았고, 답변이 없는 질문을 새 N-Q 출처나 일반 규칙으로 만들지 않았다. 새 질문에 연결된 사전·규정 원문을 별도로 읽지 않았으므로 질문자가 제시한 한자·문법 전제도 채택하지 않았다.
+
+### 답변 수정 공지와 기존 상담 재열람
+
+- [338800 「[11. 16.~22. 온라인가나다 답변 수정사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338800)은 **2026-11-23 등록**이며 본문 전체를 다시 읽었다. 332057의 [덧붙임] 처리 시각은 2026-11-17 15:59:59, 326839·326812·326747의 2차 답변 처리 시각은 각각 2026-11-16 00:40:22·00:38:59·00:42:38이다.
+- [338530 「[11. 9.~15. 온라인가나다 답변 수정 사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338530)은 **2026-11-16 등록**이며 본문 전체를 다시 읽었다. 337647·337363·337283·326777의 2차 답변 처리 시각은 각각 2026-11-12 01:28:11·01:32:53·01:36:57·01:25:52다.
+- [338232 「[11. 2.~8. 온라인가나다 답변 수정 사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338232)은 **2026-11-09 등록**이며 본문 전체를 다시 읽었다. 337820의 [고침] 처리 시각은 **2026-11-04 20:30:01**이다. 이는 최초 답변일 **2026-11-04**와 같은 날짜이며 공지 등록일 **2026-11-09**와 다르고, [고침] 별도 게시일은 미표시다.
+- [337820 「영어 Bulletin 의 한국어 표기법」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337820)의 질문·최초 답변·[고침] 전체를 다시 읽었다. 질문일 2026-10-29, 최초 답변일 2026-11-04이며 최초의 잠정 ‘불리틴’은 [고침]에서 ‘불러틴’으로 정정됐다. [고침] 처리 시각 2026-11-04 20:30:01, 공지 등록일 2026-11-09, 별도 게시일 미표시를 구별한다. 개별 상담의 오타 정정이지 새 외래어 규정·사전 등재·고유명 일괄 변경이 아니다.
+- [337647 「《표준국어대사전》 '친자매' 표제어의 한자 자형(속자 '姉' -> 본자 '姊') 일관성 검토 요청」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337647)은 질문일 2026-10-26, 화면 표시 답변일 2026-11-12다. [2차답변]은 한자 원어를 수정했다고만 알리고 수정 후 자형은 명시하지 않는다. 공지 338530의 처리 시각은 2026-11-12 01:28:11이다. 질문자가 요청한 親姊妹를 최종 자형으로 확정하지 않았고 표준국어대사전 원문도 별도 열람하지 않았다.
+- [337363 「우리말샘 오류 신고」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337363)은 질문일 2026-10-18, 화면 표시 답변일 2026-11-12다. [2차답변]은 해당 우리말샘 표제어 외식계의 한자를 外式界에서 外食界로 수정했다고 명시한다. 공지 338530의 처리 시각은 2026-11-12 01:32:53이다. 특정 우리말샘 항목의 데이터 수정이지 일반 한자 표기 규칙이 아니다.
+- [337283 「‘표장’의 한자 표기어에 대하여 문의드립니다。」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337283)은 질문일 2026-10-16, 화면 표시 답변일 2026-11-12다. [2차답변]은 ‘흉배’ 제2 뜻풀이의 ‘표장’을 表章이 아닌 標章으로 수정했다고 명시한다. 공지 338530의 처리 시각은 2026-11-12 01:36:57이다. 특정 뜻풀이의 데이터 수정이며 다른 ‘표장’ 용례로 일반화하지 않는다.
+- N-Q53 [qna_seq=338905 「'체하다'/'체를 하다'의 문법적 자연스러움과 언어적 보편성을 고려하여 맞는 표현이 무엇인지 궁금합니다.」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338905)은 질문일 2026-11-26, 답변일 2026-11-27이다. 이번에는 질문·답변 전체를 다시 읽는 데 성공했다. 답변은 체하다가 바른 표현이고 체를 하다도 불가능하다고 하기는 어렵지만 자연스러움·보편성은 판단하기 어렵다고 유보한다. 표준국어대사전 원문은 별도 열람하지 않았다. 이전 18:15·19:11·20:08·21:07·23:10 및 2026-11-30 01:09·05:07 KST 접근 실패 이력은 source-ledger.md에 보존하고, 이번 성공으로 덮어쓰지 않는다.
+- N-Q54 [qna_seq=319021 「[재질문] 턱밑, 턱끝」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=319021)은 원질문일 2025-07-31, 재질문 등록일·재질문일 2025-08-01, 첫 답변일 2025-08-01, 후속 답변일 2025-08-04다. 후속 답변은 한 단어 ‘턱끝’을 비유적으로 쓴 경우 붙여 쓰는 것이 적절하다고 설명한다. 문자적 신체 부위 용례는 확정하지 않는다.
+
+### PR #31 리뷰·검증 상태
+
+- 조사 시작 시 PR #31은 Open·mergeable=true·merged=false, base/main e6eda1432b938f0fa359e30aa35a225bc7276628, head f24603f0cc456b915004d5cde1baf163d24b0cc4였다. PR #29는 별도 Open 후속 작업(head 092623100897d21f3eeb58a0c25714237ff6af3d)으로 유지하며 이번 변경에서 수정하지 않았다.
+- CodeRabbit의 실제 제출 리뷰 6104662989(2026-11-29 20:31:46Z)은 N-Q50·N-Q51 요약의 마지막 직접 확인 시각이 11:03 KST인데 재열람 이력은 13:01 KST인 불일치를 지적했다. 두 요약을 이번 직접 재열람 05:35 KST, 직전 직접 확인 13:01 KST로 고쳤고 기존 이력은 보존했다. 이어진 제출 리뷰 6104664622(2026-11-29 20:32:13Z)는 N-Q53의 05:10을 성공 시각으로 고치라는 앞선 제안을 철회했다. 05:10 성공 근거가 없고 11월 28일 재열람은 시각 미기록, 11월 29일 17:32 KST가 그 뒤의 성공 확인이라는 저자 설명을 수용했다.
+- 해당 시점의 inline thread는 190개이며 GitHub 조회상 190개가 모두 resolved다. 이는 thread 상태이며 새 head의 내용 리뷰나 CI 성공을 대신하지 않는다.
+- Python 3.14 Actions run 46307275386, job 141485394467은 completed/failure이며 steps 정보가 비어 있고 로그 다운로드는 404 BlobNotFound다. run 46306739599 attempt 2의 job 141484516116도 failure·steps 정보 없음·로그 404다. 테스트 명령 실행 또는 assertion 실패를 확인할 증거가 없다. 컨테이너는 Python 3.13.5·uv 0.10.0이며 git ls-remote는 github.com DNS 해석 실패로 중단됐다. Python 3.14 locked 전체 unittest, skill_structure_test.py, source_traceability_test.py, public_hygiene_test.sh, 실제 git diff --check, 패키징은 최신 head에서 통과 증거가 없다.
+- 행동 지침 변경에 필요한 고정 과제 ML1–ML5·DQ1–DQ5·TH1–TH4·LF1–LF3·NG1–NG3은 독립 실행 0건·별도 채점 0건이다. Notion enabled Skills는 빈 목록이며 독립 평가자를 찾는 agent 검색은 Business 이상 접근 권한 요구(entitlement_required)로 실행되지 않았다. 이 제한을 우회하거나 결제 설정을 변경하지 않는다.
+- 현재 변경은 기존 출처 기록의 시각 정합성과 접근 복구를 반영하며 일반 SKILL.md 행동 지침을 바꾸지 않는다. 새 head의 실제 리뷰, Python 3.14 전체 검사·패키징, PR에 포함된 기존 행동 지침 변경의 독립 실행·별도 채점이 충족되기 전 일반 병합하지 않는다.
