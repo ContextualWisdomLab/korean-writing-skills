@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-11-30 05:07 KST: Re-read first-page questions 339061–339052 (ten selected details; no answer body/date shown), the 2026-11-23/11-16/11-09 correction notices, qna_seq=337820, and qna_seq=319021. The figurative-only scope of “턱끝” remains; qna_seq=338905 and the unanswered qna_seq=339048 could not be reopened, so prior successful checks were preserved. Corrected the unsupported qna_seq=338905 05:10 timestamp and review findings, completed DQ1–DQ5 scorer-only criteria, excluded N-Q12 from Online Ganada, and added parser regressions for same-line table-cell separators, normalized post-comment suffixes, and duplicate-source attribution. No new general writing rule or performance claim was added.
+
 - 2026-11-30: Read the first-page questions 339054–339045 and rechecked notices 338800/338530/338232 plus qna_seq=337820 and 319021. No answer was displayed for the ten selected questions; the figurative-only scope of “턱끝” remains unchanged. Recorded the qna_seq=338905 access failure without overwriting its last successful 17:32 KST confirmation. Corrected three current-head review findings in the maintenance record; no general SKILL behavior changed.
 
 - 2026-11-29: Re-read the first-page questions 339050–339041 and the 2026-11-23/11-16/11-09 answer-correction notices. No answer was displayed for the ten selected questions. Updated the existing N-Q54 (qna_seq=319021) record with the 339048 unanswered follow-up and another direct reread; recorded a new N-Q53 (qna_seq=338905) access failure without overwriting its last successful 17:32 KST confirmation. No general writing rule or new answered source was added.
