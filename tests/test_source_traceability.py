@@ -4,6 +4,7 @@ from __future__ import annotations
 import importlib.util
 import tempfile
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -293,6 +294,7 @@ class TraceabilityContracts(unittest.TestCase):
                     "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
                 )
                 self.assertAccepted(korean_ledger=unique)
+                self.assertEqual([], trace.qna_sequence_errors(unique))
 
                 duplicate = KOREAN_LEDGER + (
                     "\n## N-Q4 · 실제 상담\n"
@@ -302,6 +304,56 @@ class TraceabilityContracts(unittest.TestCase):
                     "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
                 )
                 self.assertRejected(korean_ledger=duplicate)
+                errors = trace.qna_sequence_errors(duplicate)
+                self.assertEqual(1, len(errors))
+                self.assertIn("duplicate qna_seq 322400 in N-Q6", errors[0])
+                self.assertIn("first defined in N-Q4", errors[0])
+
+    def test_qna_sequence_preserves_same_line_table_cell_delimiters_in_html_comment(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 실제 상담\n"
+            "<div><!--\n\n"
+            "| -- | > |\n"
+            "| --- | --- |\n"
+            "| qna_seq=322400 | hidden |\n"
+            "| --> | close |\n"
+            "</div>\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
+            "\n## N-Q5 · 실제 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+            "\n## N-Q6 · 실제 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        errors = trace.qna_sequence_errors(ledger)
+        self.assertEqual(1, len(errors))
+        self.assertIn("duplicate qna_seq 322400 in N-Q6", errors[0])
+        self.assertIn("first defined in N-Q5", errors[0])
+
+    def test_qna_sequence_scans_entity_decoded_suffix_after_open_comment_block(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 실제 상담\n"
+            "<div><!--\n\n--></div> qna_seq&#61;322400\n"
+            "\n## N-Q5 · 실제 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        errors = trace.qna_sequence_errors(ledger)
+        self.assertEqual(1, len(errors))
+        self.assertIn("duplicate qna_seq 322400 in N-Q5", errors[0])
+        self.assertIn("first defined in N-Q4", errors[0])
+
+    def test_inline_comment_suffix_uses_normalized_markdown_text(self):
+        parser = trace._AnchorHrefParser()
+        token = SimpleNamespace(
+            content="<!-- hidden --> qna_seq&#61;322400",
+            children=[SimpleNamespace(type="html_inline", content="<!-- hidden")],
+        )
+        events = trace._advance_inline_html_state(parser, token, {})
+        visible = "".join(value for kind, value in events if kind == "text")
+        self.assertIn("qna_seq=322400", visible)
+
+    def test_nq12_is_not_classified_as_an_online_ganada_consultation(self):
+        skill = (ROOT / "skills/korean-editing/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("N-Q12는 온라인가나다 상담 항목이 아니며", skill)
 
     def test_qna_sequence_ignores_h2_inside_html_code_block(self):
         ledger = KOREAN_LEDGER + (
