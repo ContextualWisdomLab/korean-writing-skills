@@ -141,3 +141,6 @@
 - 2026-11-28 후속 직접 재열람: qna_seq=338905 질문·답변 본문 전체를 대체 추출로 다시 읽었다. 답변은 `체하다`를 바른 표현으로 보고 `체를 하다`도 불가능하다고 하기는 어렵다고 하나, 자연스러움·보편성은 판단하기 어렵다고 명시한다. 표준국어대사전 원문은 별도 열람하지 않았으며, 이 상담의 범위를 새 규칙으로 넓히지 않는다.
 
 - 2026-11-29 17:32 KST 재열람: [qna_seq=338905 상세 원문(mn_id=216)](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338905)에서 질문·답변 전체를 다시 확인했다. 질문일 2026-11-26, 답변일 2026-11-27 및 답변의 조건·판단 유보는 기존 기록과 같다. 15:05 KST 접근 실패는 이 성공 기록으로 덮지 않고 이력으로 보존한다. 표준국어대사전 원문 직접 열람은 없으며 새 규칙은 추가하지 않는다.
+
+- 2026-11-29 18:15 KST 재접근 실패: qna_seq=338905의 [mn_id=216 상세 URL](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338905)을 다시 열었으나 내부 오류로 본문을 읽지 못했다. 마지막 성공 직접 확인 17:32 KST와 질문일 2026-11-26·답변일 2026-11-27, 기존 설명·조건을 보존한다.
+- 2026-11-29 19:11 KST 재접근 실패: qna_seq=338905의 [mn_id=201 상세 URL](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338905)과 [mn_id=216 상세 URL](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338905)을 다시 열었으나 모두 웹 도구 내부 오류/접근 불가를 반환해 질문·답변 본문을 읽지 못했다. 질문일 2026-11-26, 답변일 2026-11-27, 마지막 성공 직접 확인 17:32 KST를 유지하고 이전 실패 이력을 덮어쓰지 않는다.
