@@ -578,7 +578,9 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
     later mentions may be cross-references to related consultations.
     """
     lines = ledger_text.splitlines()
-    tokens = MarkdownIt("commonmark").enable("table").parse(ledger_text)
+    env = {}
+    markdown = MarkdownIt("commonmark").enable("table")
+    tokens = markdown.parse(ledger_text, env)
     h2_starts = []
     qna_headings = []
     comment_parser = _AnchorHrefParser()
