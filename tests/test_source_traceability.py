@@ -169,6 +169,36 @@ class TraceabilityContracts(unittest.TestCase):
                 )
                 self.assertAccepted(korean_ledger=ledger)
 
+    def test_qna_sequence_ignores_style_and_script_data(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "- 예시: <style>/* qna_seq=322400 */</style>"
+            "<script>const example = 'qna_seq=322401';</script>\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322402\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=ledger)
+
+    def test_qna_sequence_scans_visible_text_and_links_after_style_and_script(self):
+        visible_text = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<style>qna_seq=322400</style> visible qna_seq=322401\n"
+            "<script>qna_seq=322402</script>\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
+        )
+        self.assertRejected(korean_ledger=visible_text)
+
+        linked = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<style>qna_seq=322400</style><script>qna_seq=322401</script>"
+            '<a href="https://example.org/onlineQnaView.do?qna_seq=322402">원문</a>\n'
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322402\n"
+        )
+        self.assertRejected(korean_ledger=linked)
+
     def test_qna_sequence_examples_in_code_blocks_and_html_comments_are_ignored(self):
         ledger = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n"
