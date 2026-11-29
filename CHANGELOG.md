@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-11-29 11:03 KST: 온라인가나다 첫 화면 30,048건(339027–339018)과 세 수정 공지(338800·338530·338232), 연결 상담 332057·326839·326812·326747·337647·337363·337283·326777·337820을 직접 재열람했다. 첫 화면 질문 10건에는 새 답변이 없었다. 같은 qna_seq의 기존 장부 항목에 재열람 범위를 추가했고 338905는 11:03 KST 재접근 실패를 이전 05:10 성공 기록과 구별해 남겼다. 새 일반 규칙은 추가하지 않았다. CodeRabbit review PRR_kwDOUiIin88AAAABa6ZDOA가 지적한 style/script 내부 데이터의 qna_seq 오탐을 parser의 비표시 요소 상태 추적으로 수정하고 visible text·href 회귀 2건을 추가했다(192dfc9, 0e0eef). 격리 parser 하네스 3사례는 통과했으나 Python 3.14 전체 검사·구조/출처/공개 위생 검사·git diff --check·패키징과 ML1–ML5/LF1–LF3 독립 평가는 미완료다. Actions job 141168441047은 steps 0·로그 404 BlobNotFound이며 로컬 GitHub DNS 실패로 clone/Python 3.14 설치가 막혔다. PR #31은 미병합, PR #29는 별도 보존한다.
+
+
 - 2026-11-29 09:20 KST: CodeRabbit 리뷰 PRR_kwDOUiIin88AAAABa6EWRQ(f5a09c4→d442f05)의 2개 지적을 수정했다. 07:07 검증 문장 복원은 799ce733에서, qna_sequence_errors의 env 초기화는 17cd1be0에서 반영하고 두 thread를 resolved 처리했다. 17cd1be head 재리뷰 요청 7248009069는 09:18:11 KST rate limited되어 현재 head 799ce733에 대한 실제 제출 리뷰는 없다. Python 3.13.5 격리 unittest 3건 통과, PR diff 정적 검사에서 후행 공백·충돌 표식 0건이다. Actions run 46205788612는 steps=null·로그 404 BlobNotFound이며 Python 3.14 설치는 GitHub DNS 실패다. 전체 unittest·구조·출처·공개 위생·git diff --check·패키징·독립 행동 평가는 미완료이고 PR #31은 병합하지 않았다.
 
 - 2026-11-29 09:17 KST: CodeRabbit 후속 리뷰(PRR_kwDOUiIin88AAAABa6EWRQ)가 d442f05까지의 변경에서 07:07 검증 문장 분리와 qna_sequence_errors의 미정의 env를 지적했다. 검증 문장을 07:07 항목으로 되돌리고 잔여 문장을 제거했으며, env={} 초기화와 전체 문서 parse·helper 간 환경 공유는 17cd1be에서 수정했다. 수정 후 Python 3.13.5·markdown-it-py 4.2.0 격리 회귀 3건은 통과했다. Actions run 46205562040은 steps=null·로그 404 BlobNotFound로 테스트 실행 증거가 없다. Python 3.14 전체 검사, 구조·출처·공개 위생 검사, git diff --check, 패키징 및 ML1–ML5/LF1–LF3 독립 실행·채점은 미완료이며 PR #31은 병합하지 않았다.
