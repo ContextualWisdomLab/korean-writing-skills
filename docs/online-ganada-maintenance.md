@@ -1654,3 +1654,24 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - 기존 독립 행동 평가 ML1–ML5·LF1–LF3의 새 독립 실행·별도 채점은 이번 회차에 수행되지 않았다. 이전 판정·해시를 새 결과로 바꾸지 않는다.
 
 새 근거 기록만 추가했고 SKILL의 일반 행동 지침은 변경하지 않았다. CodeRabbit 리뷰는 현재 head에서 완료됐지만 Python 3.14 검증과 독립 실행·채점은 미완료다. 모든 필수 조건을 충족하기 전 일반 병합은 보류한다.
+
+## 2026-11-29 21:07 KST 실행 기록
+
+### 온라인가나다 목록과 상세
+
+- 목록 첫 화면은 **전체 30,069건**, 최신 질문 범위 **qna_seq=339048–339039**로 이전 20:08 KST 확인과 같았다. 첫 화면의 10개 상세를 모두 열어 질문 본문을 읽었으며 답변 본문·답변일이 표시된 항목은 없었다. 이는 첫 화면의 부분 확인이지 게시판 전체 전수 확인이 아니다.
+- 이번 범위에서 별도로 추적한 [qna_seq=339048 「턱끝 / 턱 끝」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339048)은 질문일 **2026-11-29**, 답변·답변일 **미표시**다. 상세 본문 174–191행을 읽었다. 최초 직접 확인은 2026-11-29 20:08 KST, 이번 재확인은 21:07 KST다. 질문자가 표준국어대사전 등재를 주장하지만 질문 내용은 답변 근거가 아니므로 채택하지 않았다.
+- 목록의 수정 공지 338800(등록 2026-11-23), 338530(등록 2026-11-16), 338232(등록 2026-11-09)의 본문을 다시 읽었다. 338800은 332057·326839·326812·326747, 338530은 337647·337363·337283·326777, 338232는 337820의 후속 처리를 열거한다. 이번 실행에서는 공지 본문을 재열람했으며 연결 상담 9건 전체를 다시 연 것으로 계산하지 않는다. 그 연결 상담의 이전 직접 열람 범위는 앞선 20:08 KST 기록을 유지한다.
+- qna_seq=337820 「영어 Bulletin 의 한국어 표기법」의 질문·최초 답변·[고침] 전체(상세 174–203행)를 다시 읽었다. 질문일 2026-10-29, 최초 답변일 2026-11-04, [고침] 별도 게시일 미표시를 유지한다. [고침]은 ‘불리틴’이 아니라 ‘불러틴’이라고 정정한다. 공지 338232의 등록일 2026-11-09와 처리 시각 2026-11-04 20:30:01을 구별한다.
+- N-Q54의 원문인 [qna_seq=319021 「[재질문] 턱밑, 턱끝」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=319021)을 21:09 KST에 상세 176–199행 전체 재열람했다. 원질문일 2025-07-31, 재질문 페이지 등록일·재질문일 2025-08-01, 첫 답변일 2025-08-01, 후속 답변일 2025-08-04다. 답변은 ‘턱끝’의 **비유적 용례**를 한 단어로 붙여 쓰는 것이 적절하다고 설명할 뿐, 문자적 신체 부위 용례는 확정하지 않는다. 표준국어대사전 검색 상세 word_no=86300은 kdict.korean.go.kr/standard/search/searchView.do?wordNo=86300으로 리디렉션된 뒤 웹 도구에서 접근할 수 없어 사전 본문을 읽지 못했다. qna_seq=339048의 질문자 주장은 사전 근거로 채택하지 않았으며 문자적 표기는 보류한다.
+- N-Q53 [qna_seq=338905 상세(mn_id=201)](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338905)와 [mn_id=216](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338905)을 21:07 KST에 각각 다시 열었으나 도구 내부 오류로 질문·답변 본문을 읽지 못했다. 질문일 2026-11-26, 답변일 2026-11-27, 마지막 성공 직접 확인 17:32 KST와 기존 설명·조건을 보존한다. 18:15·19:11·20:08·21:07 KST 실패를 별도 이력으로 남기며 성공 확인일을 덮어쓰지 않는다. 목록은 최근 2년 자료만 공개한다고 안내하고 이 질문은 공개 기간 안에 등록되어 있으므로 이번 접근 오류를 공개 제한으로 설명하지 않는다.
+
+### PR #31 리뷰·검증 상태
+
+- 이 기록 커밋 전 원격 main/base는 e6eda1432b938f0fa359e30aa35a225bc7276628, PR #31 head는 ee13d16b81354a3502b7644bccea0a79e54acb0f다. PR은 Open·mergeable=true·merged=false다. 별도 후속 작업 PR #29는 Open, head 092623100897d21f3eeb58a0c25714237ff6af3d로 유지하며 수정하지 않았다.
+- PR #31 현재 head의 CodeRabbit check는 2026-11-29 11:32:59Z skipped / Review paused다. 마지막 실제 제출 리뷰 6101740386은 2026-11-29 06:24:17Z, commit eefb3748f73de61a52e44e363e21c3b593f42280 대상이므로 현재 head 리뷰가 아니다. 현재 head에 대한 새 제출 리뷰는 없고 기존 inline thread 178개는 178/178 resolved다. Devin Review status는 success이나 이를 제출 리뷰로 간주하지 않는다.
+- Python 3.14 workflow run 46257742705를 12:10:16Z에 실패 job 재실행했으나 job 141339974205가 12:10:18Z failure, steps 0개·logs 404 BlobNotFound로 끝났다. 명령 실행이나 assertion 실패 증거가 아니다. 현재 컨테이너는 Python 3.13.5·uv 0.10.0이며 uv python install 3.14는 python-build-standalone 다운로드 시 github.com DNS 해석 실패로 중단됐다. git ls-remote도 같은 DNS 실패다. 로컬 clone이 없어 Python 3.14 locked 전체 unittest, 구조·출처·공개 위생 검사, 실제 git diff --check, 패키징은 미실행이다.
+- PR의 행동 지침 변경은 scope-routing.md와 orthography-decisions.md에 포함되어 있다. 관련 고정 과제 ML1–ML5, DQ1–DQ5, TH1–TH4, LF1–LF3, NG1–NG3의 평가 기록은 현재 모두 설계만 완료되어 독립 실행 0건·별도 채점 0건·통과 판정 없음이다. evaluations/protocol.md의 독립 실행자·별도 채점자 조건을 유지하며 문서 리뷰나 작성자 자체 점검으로 대체하지 않는다.
+- Notion enabled skills는 빈 목록이었다. 독립 실행자를 찾기 위한 Notion Custom Agents 검색은 entitlement_required로 거부되어 agent URL·세션을 얻거나 실행하지 못했다. 이 권한 제한을 우회하거나 결제 설정을 변경하지 않았다.
+
+새 기록은 기존 qna_seq의 이력을 갱신하고 N-Q53·N-Q54의 판단 범위를 보존한다. 일반 SKILL의 교정 행동을 추가로 바꾸지 않았다. 현재 head의 실제 리뷰, Python 3.14 필수 검사·패키징, 고정 교정 과제의 독립 실행·별도 채점이 남아 있으므로 일반 병합은 보류한다. 다음 CodeRabbit 요청은 직전 요청 2026-11-29 20:27:26 KST부터 1시간이 지난 뒤 현재 head를 확인해 한 번만 수행한다.
