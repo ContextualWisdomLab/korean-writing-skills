@@ -367,17 +367,27 @@ class _AnchorHrefParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.events: list[tuple[str, str]] = []
         self._literal_depth = 0
+        self._non_visible_depth = 0
 
     def _boundary(self) -> None:
         self.events.append(("boundary", ""))
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         normalized = tag.casefold()
+        if self._literal_depth:
+            if normalized in {"code", "pre"}:
+                self._boundary()
+                self._literal_depth += 1
+            return
+        if normalized in {"style", "script"}:
+            self._boundary()
+            self._non_visible_depth += 1
+            return
+        if self._non_visible_depth:
+            return
         if normalized in {"code", "pre"}:
             self._boundary()
-            self._literal_depth += 1
-            return
-        if self._literal_depth:
+            self._literal_depth = 1
             return
         if normalized in self._BLOCK_TAGS:
             self._boundary()
@@ -396,6 +406,10 @@ class _AnchorHrefParser(HTMLParser):
         return self._literal_depth > 0
 
     @property
+    def in_non_visible(self) -> bool:
+        return self._non_visible_depth > 0
+
+    @property
     def in_comment(self) -> bool:
         """Return whether HTMLParser is buffering an unfinished HTML comment."""
         return self.rawdata.startswith("<!--")
@@ -408,17 +422,27 @@ class _AnchorHrefParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         normalized = tag.casefold()
-        if normalized in {"code", "pre"}:
-            if self._literal_depth:
+        if self._literal_depth:
+            if normalized in {"code", "pre"}:
                 self._literal_depth -= 1
-            self._boundary()
+                self._boundary()
+            return
+        if normalized in {"style", "script"}:
+            if self._non_visible_depth:
+                self._non_visible_depth -= 1
+                if not self._non_visible_depth:
+                    self._boundary()
+            return
+        if self._non_visible_depth:
             return
         if normalized in self._BLOCK_TAGS or normalized in {"br", "hr"}:
             self._boundary()
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         normalized = tag.casefold()
-        if normalized in {"code", "pre"}:
+        if normalized in {"code", "pre", "style", "script"}:
+            if self._literal_depth or self._non_visible_depth:
+                return
             self._boundary()
             self._boundary()
             return
@@ -427,7 +451,7 @@ class _AnchorHrefParser(HTMLParser):
             self._boundary()
 
     def handle_data(self, data: str) -> None:
-        if not self.in_literal and data:
+        if not self.in_literal and not self.in_non_visible and data:
             self.events.append(("text", data))
 
     def handle_comment(self, data: str) -> None:
@@ -501,7 +525,7 @@ def _advance_inline_html_state(parser: _AnchorHrefParser, token, env) -> list[tu
                 return events
             continue
 
-        if parser.in_comment or parser.in_literal:
+        if parser.in_comment or parser.in_literal or parser.in_non_visible:
             continue
         if child.type == "link_open":
             events.extend(
@@ -595,6 +619,7 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
             and token.map is not None
             and not comment_parser.in_comment
             and not comment_parser.in_literal
+            and not comment_parser.in_non_visible
         ):
             heading_start = token.map[0]
             h2_starts.append(heading_start)
