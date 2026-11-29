@@ -1650,7 +1650,7 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 
 - 현재 head 989b3fd1b5539345170313f48ff034482c667c29, base/main e6eda1432b938f0fa359e30aa35a225bc7276628, PR은 Open·mergeable이며 merged=false다. PR #29는 별도 Open 후속 작업(head 092623100897d21f3eeb58a0c25714237ff6af3d)으로 유지했고 수정하지 않았다.
 - 현재 head의 CodeRabbit check 141328924451은 2026-11-29 11:29:51Z success·review completed로 끝났다. 준비·저장소 작업공간·분석·피드백 생성·결과 게시 단계가 모두 완료됐고 annotations는 0건이다. 현재 head를 대상으로 한 별도 GitHub 제출 리뷰 객체와 새 inline comment는 없으며 기존 inline thread 178개는 모두 resolved다. Devin Review status도 success다.
-- Python 3.14 검증 run 46257292520, job 141328724762는 2026-11-29 11:27:04Z failure로 종료됐다. steps 0개, 로그 다운로드 404 BlobNotFound여서 테스트 명령이 실행되지 않았다. 직전 run 46252935512의 재시도도 같은 steps 0·logs 404였고, 로컬 git ls-remote는 github.com DNS 해석 실패로 중단됐다. 따라서 전체 unittest, 구조·출처·공개 위생 검사, git diff --check, 두 스킬 패키징은 통과로 보고하지 않는다.
+- Python 3.14 검증 run 46257292520, job 141328724762는 2026-11-29 11:27:04Z failure로 종료됐다. steps 0개이고 로그 다운로드는 404 BlobNotFound로 실패해, 이 실행 기록만으로 테스트 명령의 실행 여부를 확인할 수 없다. 직전 run 46252935512의 재시도도 같은 steps 0·logs 404였고, 로컬 git ls-remote는 github.com DNS 해석 실패로 중단됐다. 따라서 전체 unittest, 구조·출처·공개 위생 검사, git diff --check, 두 스킬 패키징의 통과를 보고하지 않는다.
 - 기존 독립 행동 평가 ML1–ML5·LF1–LF3의 새 독립 실행·별도 채점은 이번 회차에 수행되지 않았다. 이전 판정·해시를 새 결과로 바꾸지 않는다.
 
 새 근거 기록만 추가했고 SKILL의 일반 행동 지침은 변경하지 않았다. CodeRabbit 리뷰는 현재 head에서 완료됐지만 Python 3.14 검증과 독립 실행·채점은 미완료다. 모든 필수 조건을 충족하기 전 일반 병합은 보류한다.
@@ -1703,13 +1703,13 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 | [339050](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339050) | 농심신라면배의 '신라면' 발음 문의 | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–187행, 제목·질문·답변 표시 영역 |
 | [339049](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339049) | 대명사? 관형사? | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–183행, 제목·질문·답변 표시 영역 |
 | [339048](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339048) | 턱끝 / 턱 끝 | 2026-11-29 | 미표시 | 20:08 KST | 23:10 KST | 상세 174–191행, 제목·질문·답변 표시 영역 |
-| [339047](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339047) | 부정표현 | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
-| [339046](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339046) | 2025 행정업무운영 편람 관련 질의 | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–190행, 제목·질문·답변 표시 영역 |
-| [339045](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339045) | 문법 발음 | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–180행, 제목·질문·답변 표시 영역 |
-| [339044](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339044) | 갌 어떻게 발음하나요. | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
-| [339043](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339043) | 치우다 형태소 | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
-| [339042](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339042) | ‘된장’, ‘고추장’, ‘간장’은 합성어인가요? | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
-| [339041](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339041) | ‘덤벼들다’에 관한 질문 | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
+| [339047](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339047) | 부정표현 | 2026-11-29 | 미표시 | 20:08 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
+| [339046](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339046) | 2025 행정업무운영 편람 관련 질의 | 2026-11-29 | 미표시 | 20:08 KST | 23:10 KST | 상세 174–190행, 제목·질문·답변 표시 영역 |
+| [339045](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339045) | 문법 발음 | 2026-11-29 | 미표시 | 20:08 KST | 23:10 KST | 상세 174–180행, 제목·질문·답변 표시 영역 |
+| [339044](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339044) | 갌 어떻게 발음하나요. | 2026-11-29 | 미표시 | 20:08 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
+| [339043](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339043) | 치우다 형태소 | 2026-11-29 | 미표시 | 20:08 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
+| [339042](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339042) | ‘된장’, ‘고추장’, ‘간장’은 합성어인가요? | 2026-11-29 | 미표시 | 20:08 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
+| [339041](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339041) | ‘덤벼들다’에 관한 질문 | 2026-11-29 | 미표시 | 20:08 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
 
 - 답변이 표시되지 않은 질문의 주장·예시는 근거로 채택하지 않았고, 새 N-Q 항목이나 일반 규칙을 만들지 않았다. 특히 339048이 말한 표준국어대사전 등재 주장은 질문자 진술이므로 근거로 쓰지 않았다. 표준국어대사전 검색 상세는 이번 재시도에서도 내부 오류를 반환해 사전 본문을 읽지 못했다. 기존 N-Q54의 qna_seq=319021 판단 범위를 유지한다.
 
@@ -1717,7 +1717,7 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 
 - [338800 「[11. 16.~22. 온라인가나다 답변 수정사항 등 공지]」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338800)은 **2026-11-23 등록**이며 본문 전체를 다시 읽었다. 332057의 [덧붙임] 처리 시각은 2026-11-17 15:59:59, 326839·326812·326747의 2차 답변 처리 시각은 각각 2026-11-16 00:40:22·00:38:59·00:42:38이다.
 - [338530 「[11. 9.~15. 온라인가나다 답변 수정 사항 등 공지]」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338530)은 **2026-11-16 등록**이며 본문 전체를 다시 읽었다. 337647·337363·337283·326777의 2차 답변 처리 시각은 각각 2026-11-12 01:28:11·01:32:53·01:36:57·01:25:52다.
-- [338232 「[11. 2.~8. 온라인가나다 답변 수정 사항 등 공지]」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338232)은 **2026-11-09 등록**이며 본문 전체를 다시 읽었다. 337820의 [고침] 처리 시각은 **2026-11-04 20:30:01**이다. 이는 공지 등록일이나 상담 답변일과 다르다.
+- [338232 「[11. 2.~8. 온라인가나다 답변 수정 사항 등 공지]」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338232)은 **2026-11-09 등록**이며 본문 전체를 다시 읽었다. 337820의 [고침] 처리 시각은 **2026-11-04 20:30:01**이다. 이는 최초 답변일 **2026-11-04**와 같은 날짜이며, 공지 등록일 **2026-11-09**와는 다르다.
 - 연결 상담 [337820 「영어 Bulletin 의 한국어 표기법」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337820)의 질문·최초 답변·[고침] 전체(174–203행)를 다시 읽었다. 질문일은 2026-10-29, 최초 답변일은 2026-11-04이며 [고침] 별도 게시일은 미표시다. [고침]은 '불리틴'이 아니라 '불러틴'이라고 바로잡는다. 개별 상담의 정정이며 새 외래어 규칙으로 일반화하지 않는다. 다른 연결 상담 8건은 공지 본문에서 처리 시각과 제목을 재확인했으나 이번 회차에 원문 상세를 다시 열었다고 주장하지 않는다.
 
 ### 기존 출처 재열람과 접근 실패
@@ -1733,3 +1733,40 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - 기존 PR에는 행동 지침 변경이 남아 있어 N-20261126-malda ML1–ML5, DQ1–DQ5, TH1–TH4, LF1–LF3, NG1–NG3의 독립 실행·별도 채점은 여전히 병합 게이트다. 이번 회차 실행·채점은 0건이다. Notion enabled Skills는 빈 목록이고 Custom Agents 검색은 Business 이상 권한 요구(`entitlement_required`)로 실행되지 않아 독립 실행자를 확보하지 못했다.
 - 마지막 CodeRabbit 요청은 2026-11-29 20:27:26 KST다. 이번 기록 반영 후 한 번만 현재 head를 대상으로 재요청한다. 실제 제출 리뷰, 필수 검사·패키징, 독립 실행·별도 채점이 모두 충족되기 전 일반 병합하지 않는다.
 
+
+
+## 2026-11-30 01:09 KST — 온라인가나다 재확인과 PR #31 리뷰 지적 수정
+
+### 목록·상세 확인 범위
+
+- [온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 전체 **30,075건**을 표시했고 첫 화면 최신 질문은 **qna_seq=339054–339045**였다. 아래 열 건의 상세 제목·질문일·질문 본문·답변 표시 영역을 각각 읽었다. 질문일은 모두 **2026-11-29**이며 답변 본문·답변일은 모두 미표시다. 이는 첫 화면의 10건 선택 확인이며 게시판 전수조사가 아니다.
+
+| qna_seq | 정확한 제목 | 질문일 | 답변일 | 최초 직접 확인 | 이번 확인 | 읽은 범위 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [339054](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339054) | 띄어쓰기 질문 | 2026-11-29 | 미표시 | 01:09 KST | 01:09 KST | 상세 174–180행, 제목·질문·답변 표시 영역 |
+| [339053](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339053) | 똥개와 똥강아지 | 2026-11-29 | 미표시 | 01:09 KST | 01:09 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
+| [339052](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339052) | 연극 제목과 장의 표기 기호 | 2026-11-29 | 미표시 | 01:09 KST | 01:09 KST | 상세 174–187행, 제목·질문·답변 표시 영역 |
+| [339051](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339051) | '밤+송이'에서 '송이'가 어근인지 접사인지 헷갈립니다. | 2026-11-29 | 미표시 | 01:09 KST | 01:09 KST | 상세 174–195행, 제목·질문·답변 표시 영역 |
+| [339050](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339050) | 농심신라면배의 '신라면' 발음 문의 | 2026-11-29 | 미표시 | 23:10 KST | 01:09 KST | 상세 174–189행, 제목·질문·답변 표시 영역 |
+| [339049](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339049) | 대명사? 관형사? | 2026-11-29 | 미표시 | 23:10 KST | 01:09 KST | 상세 174–183행, 제목·질문·답변 표시 영역 |
+| [339048](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339048) | 턱끝 / 턱 끝 | 2026-11-29 | 미표시 | 20:08 KST | 01:09 KST | 상세 174–191행, 제목·질문·답변 표시 영역 |
+| [339047](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339047) | 부정표현 | 2026-11-29 | 미표시 | 20:08 KST | 01:09 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
+| [339046](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339046) | 2025 행정업무운영 편람 관련 질의 | 2026-11-29 | 미표시 | 20:08 KST | 01:09 KST | 상세 174–190행, 제목·질문·답변 표시 영역 |
+| [339045](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339045) | 문법 발음 | 2026-11-29 | 미표시 | 20:08 KST | 01:09 KST | 상세 174–180행, 제목·질문·답변 표시 영역 |
+
+- 질문자의 주장·예시는 답변 근거로 채택하지 않았고, 답변이 없는 항목을 새 출처나 규칙으로 만들지 않았다. 특히 qna_seq=339048의 표준국어대사전 등재 주장은 질문자 진술이므로 근거로 사용하지 않았다.
+
+### 수정 공지와 기존 상담 재열람
+
+- [338800 「[11. 16.~22. 온라인가나다 답변 수정사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338800)은 등록일 **2026-11-23**, 본문 174–196행을 읽었다. [338530 「[11. 9.~15. 온라인가나다 답변 수정 사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338530)은 등록일 **2026-11-16**, 본문 174–190행을 읽었다. [338232 「[11. 2.~8. 온라인가나다 답변 수정 사항 등 공지」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338232)은 등록일 **2026-11-09**, 본문 174–188행을 읽었다. 최신 목록에서 이 세 공지보다 새로운 수정 공지는 보이지 않았다.
+- 연결 상담 [qna_seq=337820 「영어 Bulletin 의 한국어 표기법」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337820)은 상세 174–203행의 질문·최초 답변·[고침] 전체를 읽었다. 질문일 2026-10-29, 최초 답변일 2026-11-04, [고침] 처리 시각 2026-11-04 20:30:01이다. 처리 시각은 최초 답변일과 같은 날짜이고 공지 등록일 2026-11-09와 다르며, [고침] 본문 자체의 별도 게시일은 미표시다. 개별 상담의 오타 정정 '불리틴'→'불러틴'으로만 유지한다.
+- N-Q54의 기존 원문 [qna_seq=319021 「[재질문] 턱밑, 턱끝」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=319021)은 상세 174–199행의 제목·원질문·재질문·첫 답변·후속 답변 전체를 다시 읽었다. 원질문일 2025-07-31, 재질문 등록일·재질문일 2025-08-01, 첫 답변일 2025-08-01, 후속 답변일 2025-08-04다. 후속 답변은 한 단어 '턱끝'의 비유적 용례에 한정한다. 문자적 신체 부위 용례는 확정하지 않는다.
+- N-Q53 [qna_seq=338905](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338905)의 mn_id=201 및 mn_id=216 상세를 각각 다시 열었으나 두 경로 모두 도구 내부 오류로 본문을 읽지 못했다. 질문일 2026-11-26, 답변일 2026-11-27, 마지막 성공 직접 확인 2026-11-29 17:32 KST와 기존 설명·조건을 보존한다. 이번 실패는 최근 2년 공개 제한이 아니라 접근 오류이며 이전 확인일을 덮어쓰지 않는다.
+
+### PR #31 리뷰·검증 상태
+
+- 이번 수정 전 PR #31은 Open·mergeable=true·merged=false, base/main `e6eda1432b938f0fa359e30aa35a225bc7276628`, head `31442a25e08464c2ed7a5ff9f8e51949f18a0698`였다. PR #29는 별도 Open 후속 작업(head `092623100897d21f3eeb58a0c25714237ff6af3d`)으로 보존하며 수정하지 않았다.
+- CodeRabbit의 실제 제출 리뷰 `6103268093`은 2026-11-29 14:20:26Z에 이 head를 검토해 inline 지적 3건을 남겼다. 당시 inline thread는 181개이며 178개 해결·3개 미해결이었다. 세 지적은 (1) steps 0·logs 404만으로 테스트 명령 미실행을 단정하지 말 것, (2) qna_seq=339047–339041의 최초 확인 시각 20:08 KST와 23:10 KST 재확인을 구분할 것, (3) qna_seq=337820의 처리 시각은 최초 답변일과 같은 2026-11-04이고 공지 등록일 2026-11-09와 다름을 구분할 것이다. 이번 변경은 세 지적을 문서에서 바로잡으며 SKILL의 일반 행동 지침은 변경하지 않는다.
+- 최신 Python 3.14 Actions run `46272181351`, job `141375335676`은 failure다. job steps는 제공되지 않고 로그 다운로드는 404 `BlobNotFound`로 실패했다. 명령 실행 여부를 확인할 증거가 없으며 테스트 통과 증거도 없다. 컨테이너는 Python 3.13.5·uv 0.10.0이고 `uv python install 3.14`는 GitHub 다운로드 호스트 DNS 해석 실패로 세 차례 재시도 후 실패했다. `git ls-remote`도 github.com DNS 해석 실패로 중단되어 로컬 checkout을 확보하지 못했다. 따라서 Python 3.14 locked 전체 unittest, `skill_structure_test.py`, `source_traceability_test.py`, `public_hygiene_test.sh`, 실제 `git diff --check`, 패키징은 이번 환경에서 실행·통과하지 못했다.
+- 고정 행동 과제 ML1–ML5·DQ1–DQ5·TH1–TH4·LF1–LF3·NG1–NG3은 독립 실행 0건·별도 채점 0건이다. Notion enabled Skills는 빈 목록이며 독립 실행자를 찾는 Notion agent 검색은 Business 이상 접근 권한 요구(`entitlement_required`)로 실행되지 않았다. 이 제한을 우회하거나 결제 설정을 변경하지 않는다.
+- 세 리뷰 지적 수정과 현재 head의 실제 재검토, Python 3.14 필수 검사·패키징, 고정 과제의 독립 실행·별도 채점이 확보되기 전 일반 병합하지 않는다.
