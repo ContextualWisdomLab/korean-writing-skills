@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-11-30 07:52 KST: Recorded the latest Python 3.14 Actions run 46320081912 and its retry: both failed before any step, with null logs URL and 404 BlobNotFound. This is runner/log availability failure, not a test assertion result. PR #31 remains unmerged.
+
 - 2026-11-30 07:51 KST: Added a focused regression for script/style raw-text comment boundaries. The latest head still has no PR-triggered workflow run/combined status; the previous Python 3.14 job retry failed before any step with missing logs. The current CodeRabbit response was scoped to the leaf rubric and explicitly skipped review follow-up, so it is not a full review. No merge until current-head review, required Python 3.14 validation/package checks, and independent scoring are available.
 
 - 2026-11-30 07:49 KST: Guarded the HTMLParser pending queue with feature detection so Python 3.14 patch releases both with and without `_pending` remain supported; pending-queue-only regression coverage skips only when that runtime facility is absent. Seven isolated helper checks passed under Python 3.13.5, but the repository suite and Python 3.14 checks remain unexecuted because the runner produced no steps/logs and local Python download DNS failed. CodeRabbit's response to the 07:45:52 KST request was a scoped leaf-rubric script with an empty COMMENTED review and an explicit skip-follow-up marker, not a full current-head review. PR #31 remains unmerged.
