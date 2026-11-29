@@ -1551,3 +1551,23 @@ PR에는 보완 이유, 원문 URL·날짜, 실제 변경, 검사 명령·결과
 - **PR #31 상태(이번 기록 갱신 전)**: base/main `e6eda1432b938f0fa359e30aa35a225bc7276628`, head `2e3c00b24e3561333761dedf50055d1ab034fe5c`, Open·mergeable=true·merged=false. CodeRabbit 제출 리뷰 `PRR_kwDOUiIin88AAAABa7ErYg`(2026-11-29 06:24:17Z)는 이전 범위 `90a132c72d4ba12b7b34a96716ab34a320b77769`→`eefb3748f73de61a52e44e363e21c3b593f42280`에서 Markdown 블록 사이 원문 줄바꿈 보존 누락을 지적했다. 현재 head `2e3c00b`는 `_source_block_separator`에서 다음 블록의 Markdown 접두를 보존하고 `test_qna_sequence_preserves_source_linebreaks_between_block_tokens` 회귀를 추가했다. inline thread는 **178/178 resolved**이나 이 수정이 포함된 현재 head의 새 실제 리뷰는 아직 없다.
 - **필수 검증 차단**: 현재 head의 Actions run [46242472507](https://github.com/ContextualWisdomLab/korean-writing-skills/actions/runs/46242472507), job `141282162481`은 failure·steps 0·로그 `BlobNotFound`(404)다. 테스트 명령이나 assertion 실행 증거가 아니다. 로컬 Python 3.13.5·uv 0.10.0이며 `git ls-remote`는 `github.com` DNS 해석 실패로 종료했다. Python 3.14 설치·locked 전체 unittest·`skill_structure_test.py`·`source_traceability_test.py`·`public_hygiene_test.sh`·실제 `git diff --check`·스킬 패키징은 미실행이다. 독립 행동 평가 ML1–ML5/LF1–LF3도 별도 실행자·채점자가 없어 미완료다. combined status의 Devin Review `success`는 확인했으나 이 상태만으로 독립 행동 평가나 전체 검증을 완료로 계산하지 않는다.
 - **후속 상태**: PR #29는 별도 Open 후속 작업으로 보존하고 수정하지 않았다. PR #31은 현재 head 재리뷰, Python 3.14 전체 검증·패키징, 독립 행동 평가가 끝나기 전 일반 병합하지 않는다.
+
+## 2026-11-29 18:15 KST — N-Q53 재접근 실패와 최신 head 검증
+
+- **목록 경계**: [온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 전체 30,064건, 첫 화면 질문 339043–339034를 표시했다. 아래 10건의 상세 질문 본문을 모두 직접 읽었다. 질문일은 모두 2026-11-29, 답변 본문·답변일은 모두 미표시다. 최초 확인은 17:32 KST, 이번 재확인은 18:15 KST다. 각 상세에서 ‘답변’ 텍스트도 찾지 못했다. 질문자 주장은 근거로 채택하지 않았고 새 N-Q 항목·규칙을 만들지 않았다. 이는 첫 화면 10건의 선택 확인이며 게시판 전수조사가 아니다.
+  - 339043 「치우다 형태소」
+  - 339042 「‘된장’, ‘고추장’, ‘간장’은 합성어인가요?」
+  - 339041 「‘덤벼들다’에 관한 질문」
+  - 339040 「‘보다시피’에 관한 질문」
+  - 339039 「직장상사한테 애쓰셨습니다 썻다가 뺨맞았습니다」
+  - 339038 「몰살하다」
+  - 339037 「거짓말 탐정기」
+  - 339036 「품삯은 의 읽는 발음」
+  - 339035 「‘들것’ 형태소 분석」
+  - 339034 「눅눅하다」
+- **수정 공지 본문**: [338800](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338800) 「[11. 16.~22. 온라인가나다 답변 수정사항 등 공지]」(등록 2026-11-23), [338530](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338530) 「[11. 9.~15. 온라인가나다 답변 수정 사항 등 공지]」(등록 2026-11-16), [338232](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338232) 「[11. 2.~8. 온라인가나다 답변 수정 사항 등 공지]」(등록 2026-11-09)의 본문 전체를 다시 읽었다. 338800은 332057 덧붙임(처리 2026-11-17 15:59:59)과 326839·326812·326747 2차 답변, 338530은 337647·337363·337283·326777 2차 답변, 338232는 337820 고침(처리 2026-11-04 20:30:01)을 표시한다. 공지 등록일·처리 시각·상담 답변일을 구별했다. 연결 상담 상세를 이번 회차에 다시 열었다고 주장하지 않는다.
+- **N-Q53 재접근 실패**: [qna_seq=338905](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338905)의 상세 페이지를 18:15 KST에 다시 열었으나 내부 오류/접근 불가로 본문을 읽지 못했다. 질문일 2026-11-26, 답변일 2026-11-27, 마지막 성공 직접 확인 17:32 KST와 기존 설명·조건을 보존한다. 09:04·11:03·13:01·15:05 접근 실패 및 17:32 성공 기록을 덮어쓰지 않는다.
+- **PR #31 검토 상태(이 기록을 추가하기 전 head)**: base/main `e6eda1432b938f0fa359e30aa35a225bc7276628`, head `726586ef7d070625b5c8437ae1fcd7ac1034e421`. CodeRabbit check `141292605681`은 2026-11-29 09:07:16–09:13:53Z `success`로 완료됐고 출력은 review completed, analysis/feedback publication completed, annotations 0건이다. GitHub 제출 리뷰 객체는 09:06Z 이후 새로 등록되지 않았으며, 09:06:51Z 리뷰 요청에 대한 09:06:59Z 응답은 “Action performed / Review finished”다. inline thread 178/178 resolved다. 이 결과는 아래 기록 커밋으로 바뀌는 새 head에 대한 리뷰로 승계하지 않는다.
+- **Python 3.14 검증 차단**: Actions run [46245927273](https://github.com/ContextualWisdomLab/korean-writing-skills/actions/runs/46245927273)의 job `141292945785`는 steps 0·logs 404 BlobNotFound로 실패했다. 실패 job을 한 번 재실행한 job `141297010573`도 failure·steps 0·logs 404 BlobNotFound다. 테스트 명령이나 assertion 실행 증거가 아니다. 로컬 Python 3.13.5·uv 0.10.0이며 `uv python install 3.14`와 `git ls-remote`는 GitHub DNS 해석 실패로 중단됐다. 저장소 clone이 없어 `uv sync --locked`·전체 unittest·구조/출처/공개 위생 검사·실제 diff check·패키징은 실행하지 못했다.
+- **독립 행동 평가**: N-20261126-malda ML1–ML5는 독립 실행 0건·별도 채점 0건이다. Notion Custom Agents 검색은 Business entitlement 제한으로 실행되지 않아 독립 실행자를 확보하지 못했다. Devin Review status success만으로 독립 실행·채점을 완료 처리하지 않는다.
+- **다음 재개**: PR #29는 별도 Open 브랜치 `092623100897d21f3eeb58a0c25714237ff6af3d`로 보존한다. PR #31은 이 기록을 포함한 새 head의 실제 리뷰와 Python 3.14 전체 검증, 독립 실행·별도 채점이 확보되기 전 일반 병합하지 않는다.
