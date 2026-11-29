@@ -1906,3 +1906,11 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - 최신 PR #31 head는 `1e872d9544bdcd0881f1b9f0db1b294302dd95ae`, base/main은 `e6eda1432b938f0fa359e30aa35a225bc7276628`, Open·mergeable=true·merged=false다. inline thread 202/202 resolved다.
 - 07:45:52 KST의 새 head 전체 리뷰 요청에 CodeRabbit은 07:46:42 KST leaf 판정표 파일만 읽는 스크립트를 실행하고 `coderabbit-skip-review-comment-follow-up` 표시를 남겼다. GitHub 제출 리뷰 객체는 빈 COMMENTED body이며, 전체 PR 내용에 대한 리뷰로 계산하지 않는다. 새 head `1e872d95`의 실제 전체 제출 리뷰는 아직 없다. 다음 유효 요청은 08:45:52 KST 이후 한 번만 판단한다.
 - 현재 head Actions run `46319894371`, job `141525325003`은 failure·steps 미제공·logs_url null이다. 재실행을 요청했으며 결과는 별도 확인해야 한다. 로컬 Python 3.14 설치는 CPython 3.14.3 standalone 다운로드 중 DNS 실패로 끝났고, 설치된 버전은 Python 3.13.5·uv 0.10.0뿐이다. 따라서 전체 locked unittest·구조·출처·공개 위생 검사·실제 diff check·패키징은 여전히 통과 증거가 없다.
+
+
+## 2026-11-30 07:51 KST — 현재 head의 raw-text 경계 테스트와 미실행 검사
+
+- [테스트 커밋 `f586fb28`](https://github.com/ContextualWisdomLab/korean-writing-skills/commit/f586fb2811a66fd4d16999fe6edef4740d5cfcc2)은 현재 `cdata_elem`이 `script`·`style`일 때 미완성 주석 표식을 무시하고, raw-text 종료 뒤의 실제 미완성 주석은 감지하는 회귀 테스트를 추가했다. 최신 PR #31 head는 `f586fb2811a66fd4d16999fe6edef4740d5cfcc2`, base/main은 `e6eda1432b938f0fa359e30aa35a225bc7276628`, Open·mergeable=true·merged=false다.
+- 이 head에 대한 PR-triggered workflow run과 combined status는 조회 결과가 비어 있다. 직전 코드 head `1e872d9544bdcd0881f1b9f0db1b294302dd95ae`의 run `46319894371`을 한 번 재실행한 최신 job `141525397950`도 completed/failure·steps 0·logs_url null이고, 로그 다운로드는 404 `BlobNotFound`다. 테스트 명령이나 assertion 실행 증거는 없다. 문서·CHANGELOG 전용 후속 커밋에서 새 검사가 실행됐다고 간주하지 않는다.
+- 07:45:52 KST 리뷰 요청에 대한 CodeRabbit 응답은 leaf 판정표 파일만 읽는 제한 스크립트와 빈 COMMENTED review object였으며, skip-follow-up marker가 있다. 최신 head `f586fb28`에 대한 전체 내용 리뷰나 새 제출 리뷰는 없다. inline thread 202/202는 resolved다.
+- Python 3.14 설치는 standalone 다운로드 DNS 실패, 저장소 clone도 GitHub DNS 실패다. 로컬 Python 3.13.5·uv 0.10.0에서 수행한 7개 격리 helper 검사는 보조 증거일 뿐이다. 현재 head의 Python 3.14 locked 전체 unittest, 구조·출처·공개 위생 검사, 실제 `git diff --check`, preview 패키징은 미실행이다. 행동 지침 변경의 독립 실행·별도 채점도 0건이다.
