@@ -467,13 +467,14 @@ class _AnchorHrefParser(HTMLParser):
         self._boundary()
 
 
-def _source_line_separator(
+def _source_block_separator(
     source_lines: list[str],
     previous_end_line: int | None,
     previous_content: str,
     next_start_line: int,
+    next_content: str,
 ) -> str:
-    """Preserve source line endings between distinct Markdown block tokens."""
+    """Preserve raw line endings and Markdown prefixes between block tokens."""
     if previous_end_line is None or next_start_line < previous_end_line:
         return ""
     separator = "".join(
@@ -489,6 +490,20 @@ def _source_line_separator(
                 overlap = size
                 break
         separator = separator[overlap:]
+
+    if next_start_line < len(source_lines):
+        next_line = source_lines[next_start_line].rstrip("\r\n")
+        first_content_line = next_content.splitlines()[0] if next_content else ""
+        position = next_line.find(first_content_line) if first_content_line else -1
+        marker = re.match(r"^\s*(?:#{1,6}\s+|>\s*|[-+*]\s+|\d+[.)]\s+)", next_line)
+        if position == 0 and marker:
+            candidate = next_line.rfind(first_content_line)
+            if candidate >= marker.end():
+                position = candidate
+        if position > 0:
+            separator += next_line[:position]
+        elif position < 0 and marker:
+            separator += marker.group(0)
     return separator
 
 
@@ -602,8 +617,8 @@ def _first_qna_sequence(
         if token_end <= start_line or token_start >= end_line:
             continue
         if token.type in {"html_block", "inline"} and source_lines is not None:
-            separator = _source_line_separator(
-                source_lines, previous_end_line, previous_content, token_start
+            separator = _source_block_separator(
+                source_lines, previous_end_line, previous_content, token_start, token.content
             )
             if separator:
                 parser.feed(separator)
@@ -686,8 +701,8 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
 
         if token.type == "html_block":
             if token.map is not None:
-                separator = _source_line_separator(
-                    source_lines, previous_end_line, previous_content, token.map[0]
+                separator = _source_block_separator(
+                    source_lines, previous_end_line, previous_content, token.map[0], token.content
                 )
                 if separator:
                     comment_parser.feed(separator)
@@ -696,8 +711,8 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
             comment_parser.feed(token.content)
         elif token.type == "inline":
             if token.map is not None:
-                separator = _source_line_separator(
-                    source_lines, previous_end_line, previous_content, token.map[0]
+                separator = _source_block_separator(
+                    source_lines, previous_end_line, previous_content, token.map[0], token.content
                 )
                 if separator:
                     comment_parser.feed(separator)
