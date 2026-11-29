@@ -1691,3 +1691,45 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - 현재 head Python 3.14 check 141341776191 / run 46261424325는 12:16:46Z 시작 후 failure로 종료됐다. job steps는 빈 배열, logs_url은 null이고 로그 조회는 404 BlobNotFound다. 테스트 명령이나 assertion 실행 증거가 없다. 현재 head의 combined status에도 별도 status가 없다.
 - 따라서 Python 3.14 locked 전체 unittest, skill_structure_test.py, source_traceability_test.py, public_hygiene_test.sh, 실제 git diff --check, 패키징은 미실행이다. 고정 행동 과제 ML1–ML5·DQ1–DQ5·TH1–TH4·LF1–LF3·NG1–NG3도 독립 실행 0건·별도 채점 0건이다. Notion Custom Agents 검색은 entitlement_required로 실행되지 않아 독립 실행자를 확보하지 못했다.
 - 다음 CodeRabbit 요청은 마지막 요청 2026-11-29 20:27:26 KST로부터 1시간이 지난 뒤 현재 head를 다시 조회해 한 번만 보낸다. 실제 리뷰, 필수 검사, 독립 실행·채점이 모두 충족되기 전 일반 병합하지 않는다.
+
+## 2026-11-29 23:10 KST — 최신 첫 화면·기존 상담 재확인과 PR #31 재개
+
+### 온라인가나다 목록과 새 질문
+
+- [온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 전체 **30,071건**을 표시했다. 첫 화면의 최신 질문 10건 **339050–339041**을 각 상세 페이지로 열어 제목·질문일·질문 본문·답변 표시 영역을 읽었다. 모두 질문일은 **2026-11-29**이고 이번 상세 화면에는 답변 본문·답변일이 표시되지 않았다. 첫 화면 10건의 선택 확인이며 게시판 전수조사가 아니다.
+
+| qna_seq | 정확한 제목 | 질문일 | 답변일 | 최초 직접 확인 | 이번 확인 | 읽은 범위 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [339050](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339050) | 농심신라면배의 '신라면' 발음 문의 | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–187행, 제목·질문·답변 표시 영역 |
+| [339049](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339049) | 대명사? 관형사? | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–183행, 제목·질문·답변 표시 영역 |
+| [339048](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339048) | 턱끝 / 턱 끝 | 2026-11-29 | 미표시 | 20:08 KST | 23:10 KST | 상세 174–191행, 제목·질문·답변 표시 영역 |
+| [339047](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339047) | 부정표현 | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
+| [339046](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339046) | 2025 행정업무운영 편람 관련 질의 | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–190행, 제목·질문·답변 표시 영역 |
+| [339045](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339045) | 문법 발음 | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–180행, 제목·질문·답변 표시 영역 |
+| [339044](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339044) | 갌 어떻게 발음하나요. | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
+| [339043](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339043) | 치우다 형태소 | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
+| [339042](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339042) | ‘된장’, ‘고추장’, ‘간장’은 합성어인가요? | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
+| [339041](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339041) | ‘덤벼들다’에 관한 질문 | 2026-11-29 | 미표시 | 23:10 KST | 23:10 KST | 상세 174–181행, 제목·질문·답변 표시 영역 |
+
+- 답변이 표시되지 않은 질문의 주장·예시는 근거로 채택하지 않았고, 새 N-Q 항목이나 일반 규칙을 만들지 않았다. 특히 339048이 말한 표준국어대사전 등재 주장은 질문자 진술이므로 근거로 쓰지 않았다. 표준국어대사전 검색 상세는 이번 재시도에서도 내부 오류를 반환해 사전 본문을 읽지 못했다. 기존 N-Q54의 qna_seq=319021 판단 범위를 유지한다.
+
+### 답변 수정 공지와 연결 원문
+
+- [338800 「[11. 16.~22. 온라인가나다 답변 수정사항 등 공지]」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338800)은 **2026-11-23 등록**이며 본문 전체를 다시 읽었다. 332057의 [덧붙임] 처리 시각은 2026-11-17 15:59:59, 326839·326812·326747의 2차 답변 처리 시각은 각각 2026-11-16 00:40:22·00:38:59·00:42:38이다.
+- [338530 「[11. 9.~15. 온라인가나다 답변 수정 사항 등 공지]」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338530)은 **2026-11-16 등록**이며 본문 전체를 다시 읽었다. 337647·337363·337283·326777의 2차 답변 처리 시각은 각각 2026-11-12 01:28:11·01:32:53·01:36:57·01:25:52다.
+- [338232 「[11. 2.~8. 온라인가나다 답변 수정 사항 등 공지]」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338232)은 **2026-11-09 등록**이며 본문 전체를 다시 읽었다. 337820의 [고침] 처리 시각은 **2026-11-04 20:30:01**이다. 이는 공지 등록일이나 상담 답변일과 다르다.
+- 연결 상담 [337820 「영어 Bulletin 의 한국어 표기법」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337820)의 질문·최초 답변·[고침] 전체(174–203행)를 다시 읽었다. 질문일은 2026-10-29, 최초 답변일은 2026-11-04이며 [고침] 별도 게시일은 미표시다. [고침]은 '불리틴'이 아니라 '불러틴'이라고 바로잡는다. 개별 상담의 정정이며 새 외래어 규칙으로 일반화하지 않는다. 다른 연결 상담 8건은 공지 본문에서 처리 시각과 제목을 재확인했으나 이번 회차에 원문 상세를 다시 열었다고 주장하지 않는다.
+
+### 기존 출처 재열람과 접근 실패
+
+- N-Q54의 원문 [qna_seq=319021 「[재질문] 턱밑, 턱끝」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=319021)을 23:10 KST에 상세 174–199행 전체 재열람했다. 원질문일 2025-07-31, 재질문 등록일·재질문일 2025-08-01, 첫 답변일 2025-08-01, 후속 답변일 2025-08-04다. 후속 답변은 한 단어 '턱끝'을 비유적으로 쓴 경우 붙여 쓰는 것이 적절하다고 설명할 뿐 문자적 신체 부위 용례는 확정하지 않는다. 신규 질문 339048은 답변이 표시되지 않아 이 판단을 확장하지 않는다.
+- N-Q53 [qna_seq=338905](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338905)의 mn_id=216 상세와 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=338905)를 23:10 KST에 각각 재접근했으나 모두 내부 오류로 질문·답변 본문을 읽지 못했다. 질문일 2026-11-26, 답변일 2026-11-27, 마지막 성공 직접 확인 17:32 KST와 기존 설명·조건을 보존한다. 18:15·19:11·20:08·21:07에 이은 별도 실패 기록이며, 최근 2년 공개 제한으로 설명하지 않는다.
+
+### PR #31의 현재 head와 검증 경계
+
+- 이번 변경 전 PR #31은 Open·mergeable=true·merged=false였고 base/main은 `e6eda1432b938f0fa359e30aa35a225bc7276628`, head는 `ed20384c85b63e600f32ff600d20260d34887712`였다. PR #29는 별도 Open 후속 작업(head `092623100897d21f3eeb58a0c25714237ff6af3d`)으로 보존하며 수정하지 않았다.
+- head `ed20384`의 CodeRabbit check `141342140960`은 2026-11-29 12:18:06Z skipped / Review paused다. 현재 head를 대상으로 한 제출 리뷰는 없다. 마지막 실제 제출 리뷰 `6101740386`은 06:24:17Z의 이전 head `eefb3748` 대상이며 inline thread는 178/178 resolved다. Devin Review status success는 GitHub 제출 리뷰가 아니다.
+- Python 3.14 run `46261515566` / job `141342054006`은 failure다. job steps는 빈 배열이고 로그 다운로드는 404 BlobNotFound다. 명령이나 assertion 실행 증거가 없다. 컨테이너 Python 3.13.5·uv 0.10.0에서 `uv python install 3.14`는 python-build-standalone 다운로드 도메인 DNS 실패로 끝났고 `git ls-remote`도 github.com DNS 해석 실패다. Python 3.14 locked 전체 unittest, 구조·출처·공개 위생 검사, 실제 diff check, 패키징은 실행하지 못했다.
+- 기존 PR에는 행동 지침 변경이 남아 있어 N-20261126-malda ML1–ML5, DQ1–DQ5, TH1–TH4, LF1–LF3, NG1–NG3의 독립 실행·별도 채점은 여전히 병합 게이트다. 이번 회차 실행·채점은 0건이다. Notion enabled Skills는 빈 목록이고 Custom Agents 검색은 Business 이상 권한 요구(`entitlement_required`)로 실행되지 않아 독립 실행자를 확보하지 못했다.
+- 마지막 CodeRabbit 요청은 2026-11-29 20:27:26 KST다. 이번 기록 반영 후 한 번만 현재 head를 대상으로 재요청한다. 실제 제출 리뷰, 필수 검사·패키징, 독립 실행·별도 채점이 모두 충족되기 전 일반 병합하지 않는다.
+

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-11-29: Re-read the first-page questions 339050–339041 and the 2026-11-23/11-16/11-09 answer-correction notices. No answer was displayed for the ten selected questions. Updated the existing N-Q54 (qna_seq=319021) record with the 339048 unanswered follow-up and another direct reread; recorded a new N-Q53 (qna_seq=338905) access failure without overwriting its last successful 17:32 KST confirmation. No general writing rule or new answered source was added.
+
 - 2026-11-29 21:17 KST: PR #31 head 69440b95의 CodeRabbit check 141341855984는 Review paused/skipped, Python 3.14 check 141341776191 / run 46261424325는 failure·steps 0·logs 404 BlobNotFound다. 현재 head 제출 리뷰는 없고 최신 실제 제출 리뷰는 이전 head eefb3748 대상이며 inline thread 178/178 resolved다. combined status도 비어 있다. Python 3.14 전체 검사·구조/출처/공개 위생 검사·diff check·패키징 및 ML1–ML5·DQ1–DQ5·TH1–TH4·LF1–LF3·NG1–NG3 독립 실행·별도 채점은 미완료다. Notion Custom Agents 검색은 entitlement_required로 막혀 독립 실행자를 확보하지 못했다. PR #31은 미병합, PR #29는 별도 보존한다.
 
 - 2026-11-29 21:15 KST: 앞선 원문 재확인 기록 커밋 1fa0ec153917b659cab83d2c765ffc8d6048730d가 PR #31 최신 head가 됐다. 새 head의 Python 3.14 run 46261337072/job 141341493294는 3초 만에 failure, steps=null·logs 404 BlobNotFound로 끝나 명령 실행 증거가 없다. 새 head CodeRabbit check와 제출 리뷰는 없고, 마지막 제출 리뷰는 이전 head eefb3748 대상이며 178개 inline thread는 모두 resolved다. Devin Review success는 제출 리뷰가 아니다. Python 3.14 전체 검사·구조/출처/공개 위생 검사·diff check·패키징과 ML1–ML5·DQ1–DQ5·TH1–TH4·LF1–LF3·NG1–NG3 독립 실행·별도 채점은 미완료다. PR #31은 미병합, PR #29는 별도 보존한다.
