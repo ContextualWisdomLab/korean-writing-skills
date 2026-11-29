@@ -95,7 +95,9 @@ def ledger_definitions(ledger_text: str) -> tuple[dict[str, int], list[str]]:
     """Return definitions from rendered CommonMark blocks, with line numbers."""
     defined: dict[str, int] = {}
     errors: list[str] = []
-    tokens = MarkdownIt("commonmark").enable("table").parse(ledger_text)
+    env = {}
+    markdown = MarkdownIt("commonmark").enable("table")
+    tokens = markdown.parse(ledger_text, env)
     for position, token in enumerate(tokens):
         if token.type == "fence" or token.type == "html_block" or token.map is None:
             continue
@@ -432,74 +434,96 @@ class _AnchorHrefParser(HTMLParser):
         self._boundary()
 
 
-def _advance_inline_html_state(parser: _AnchorHrefParser, token) -> list:
-    """Advance HTML state while returning only Markdown children outside comments."""
+def _advance_inline_html_state(parser: _AnchorHrefParser, token, env) -> list[tuple[str, str]]:
+    """Return HTML and Markdown events in source order, preserving parser state."""
     source = token.content
     children = token.children or []
+    events: list[tuple[str, str]] = []
 
     if parser.in_comment:
         closing = source.find("-->")
         if closing < 0:
+            previous_count = len(parser.events)
             parser.feed(source)
-            return []
+            events.extend(parser.events[previous_count:])
+            return events
+        previous_count = len(parser.events)
         parser.feed(source[:closing + 3])
+        events.extend(parser.events[previous_count:])
         suffix = source[closing + 3:]
-        if not suffix:
-            return []
-        inline_markdown = MarkdownIt("commonmark")
-        suffix_children = inline_markdown.inline.parse(suffix, inline_markdown, {}, [])
-        return _advance_inline_html_state(
-            parser,
-            SimpleNamespace(content=suffix, children=suffix_children),
-        )
+        if suffix:
+            inline_markdown = MarkdownIt("commonmark")
+            suffix_children = inline_markdown.inline.parse(suffix, inline_markdown, env, [])
+            events.extend(
+                _advance_inline_html_state(
+                    parser,
+                    SimpleNamespace(content=suffix, children=suffix_children),
+                    env,
+                )
+            )
+        return events
 
-    visible_children = []
     raw_cursor = 0
     for child in children:
-        if child.type != "html_inline":
-            visible_children.append(child)
+        if child.type == "html_inline":
+            position = source.find(child.content, raw_cursor)
+            if position < 0:
+                position = raw_cursor
+            else:
+                raw_cursor = position + len(child.content)
+            previous_count = len(parser.events)
+            parser.feed(child.content)
+            events.extend(parser.events[previous_count:])
+
+            if parser.in_comment:
+                after_child = position + len(child.content)
+                closing = source.find("-->", after_child)
+                if closing < 0:
+                    previous_count = len(parser.events)
+                    parser.feed(source[after_child:])
+                    events.extend(parser.events[previous_count:])
+                    return events
+
+                previous_count = len(parser.events)
+                parser.feed(source[after_child:closing + 3])
+                events.extend(parser.events[previous_count:])
+                suffix = source[closing + 3:]
+                if suffix:
+                    inline_markdown = MarkdownIt("commonmark")
+                    suffix_children = inline_markdown.inline.parse(suffix, inline_markdown, env, [])
+                    events.extend(
+                        _advance_inline_html_state(
+                            parser,
+                            SimpleNamespace(content=suffix, children=suffix_children),
+                            env,
+                        )
+                    )
+                return events
             continue
 
-        position = source.find(child.content, raw_cursor)
-        if position < 0:
-            position = raw_cursor
-        else:
-            raw_cursor = position + len(child.content)
-        parser.feed(child.content)
-        visible_children.append(child)
+        if parser.in_comment or parser.in_literal:
+            continue
+        if child.type == "link_open":
+            events.extend(
+                (("boundary", ""), ("href", child.attrGet("href") or ""), ("boundary", ""))
+            )
+        elif child.type == "text":
+            events.append(("text", child.content))
+        elif child.type in {"code_inline", "hardbreak"}:
+            events.append(("boundary", ""))
+        elif child.type == "softbreak":
+            events.append(("text", " "))
 
-        if parser.in_comment:
-            after_child = position + len(child.content)
-            closing = source.find("-->", after_child)
-            if closing < 0:
-                parser.feed(source[after_child:])
-                return visible_children
-
-            parser.feed(source[after_child:closing + 3])
-            suffix = source[closing + 3:]
-            if suffix:
-                inline_markdown = MarkdownIt("commonmark")
-                suffix_children = inline_markdown.inline.parse(suffix, inline_markdown, {}, [])
-                visible_children.extend(
-                    _advance_inline_html_state(
-                        parser,
-                        SimpleNamespace(content=suffix, children=suffix_children),
-                    )
-                )
-            return visible_children
-
-    return visible_children
+    return events
 
 
-def _first_qna_sequence(tokens, start_line: int, end_line: int) -> str | None:
+def _first_qna_sequence(tokens, start_line: int, end_line: int, env) -> str | None:
     """Return the first qna_seq in visible text or a link destination.
 
-    Parsing the complete ledger first preserves document-level reference-link
-    definitions. One HTML parser spans all Markdown blocks in the section, so
-    code/pre and comment state survives block boundaries. Adjacent visible
-    text chunks are joined, but href, block, code, comment and hard-break
-    boundaries terminate a text run. Fenced/indented and inline code remain
-    examples, not source records.
+    The full-document parse environment is reused when a comment closes and
+    its Markdown suffix is reparsed, preserving reference-link definitions.
+    HTML and Markdown events are collected in child-token order. Literal
+    code/pre state is checked at each token, not after the entire inline token.
     """
     parser = _AnchorHrefParser()
     events: list[tuple[str, str]] = []
@@ -517,24 +541,7 @@ def _first_qna_sequence(tokens, start_line: int, end_line: int) -> str | None:
             events.append(("boundary", ""))
         elif token.type == "inline":
             events.append(("boundary", ""))
-            previous_count = len(parser.events)
-            visible_children = _advance_inline_html_state(parser, token)
-            events.extend(parser.events[previous_count:])
-            for child in visible_children:
-                if child.type == "html_inline":
-                    continue
-                if parser.in_literal:
-                    continue
-                if child.type == "link_open":
-                    events.extend(
-                        (("boundary", ""), ("href", child.attrGet("href") or ""), ("boundary", ""))
-                    )
-                elif child.type == "text":
-                    events.append(("text", child.content))
-                elif child.type in {"code_inline", "hardbreak"}:
-                    events.append(("boundary", ""))
-                elif child.type == "softbreak":
-                    events.append(("text", " "))
+            events.extend(_advance_inline_html_state(parser, token, env))
             events.append(("boundary", ""))
         else:
             events.append(("boundary", ""))
@@ -563,7 +570,6 @@ def _first_qna_sequence(tokens, start_line: int, end_line: int) -> str | None:
             return match.group(1)
     return None
 
-
 def qna_sequence_errors(ledger_text: str) -> list[str]:
     """Reject duplicate qna_seq values across canonical N-Q source entries.
 
@@ -580,7 +586,7 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
         if token.type == "html_block":
             comment_parser.feed(token.content)
         elif token.type == "inline":
-            _advance_inline_html_state(comment_parser, token)
+            _advance_inline_html_state(comment_parser, token, env)
         if (
             token.type == "heading_open"
             and token.tag == "h2"
@@ -599,7 +605,7 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
     errors: list[str] = []
     for source_id, heading_start, body_start in qna_headings:
         end_line = next((start for start in h2_starts if start > heading_start), len(lines))
-        sequence = _first_qna_sequence(tokens, body_start, end_line)
+        sequence = _first_qna_sequence(tokens, body_start, end_line, env)
         if sequence is None:
             continue
         line_number = heading_start + 1

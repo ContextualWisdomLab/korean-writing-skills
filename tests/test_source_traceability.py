@@ -137,6 +137,38 @@ class TraceabilityContracts(unittest.TestCase):
         )
         self.assertAccepted(korean_ledger=repeated)
 
+    def test_qna_sequence_reference_links_after_html_comment_keep_document_definitions(self):
+        duplicate = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<div><!--\n\n"
+            "--></div> [원문][q]\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: [원문][q]\n"
+            "\n[q]: https://example.org/front/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=duplicate)
+
+    def test_qna_sequence_preserves_visible_text_before_inline_html_anchor(self):
+        duplicate = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            '- URL: qna_seq=322400 <a href="https://example.org/onlineQnaView.do?qna_seq=322401">관련</a>\n'
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=duplicate)
+
+    def test_qna_sequence_ignores_inline_html_code_and_pre_text_in_token_order(self):
+        for tag in ("code", "pre"):
+            with self.subTest(tag=tag):
+                ledger = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 상담\n"
+                    f"- 예시: <{tag}>qna_seq=322400</{tag}>\n"
+                    "- URL: ?qna_seq=322401\n"
+                    "\n## N-Q5 · 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertAccepted(korean_ledger=ledger)
+
     def test_qna_sequence_examples_in_code_blocks_and_html_comments_are_ignored(self):
         ledger = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n"
