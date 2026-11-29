@@ -475,7 +475,7 @@ class _AnchorHrefParser(HTMLParser):
     def feed(self, data: str) -> None:
         """Track an unfinished comment across rawdata and CPython's pending queue."""
         super().feed(data)
-        buffered = self.rawdata + "".join(self._pending)
+        buffered = self.rawdata + "".join(getattr(self, "_pending", ()))
         self._comment_open = _has_unclosed_html_comment(buffered, self.cdata_elem)
 
     @property
@@ -486,8 +486,11 @@ class _AnchorHrefParser(HTMLParser):
     def close(self) -> None:
         if self.in_comment:
             self.rawdata = ""
-            self._pending.clear()
-            self._pending_len = 0
+            pending = getattr(self, "_pending", None)
+            if pending is not None:
+                pending.clear()
+            if hasattr(self, "_pending_len"):
+                self._pending_len = 0
             self._comment_open = False
             self._boundary()
         super().close()
