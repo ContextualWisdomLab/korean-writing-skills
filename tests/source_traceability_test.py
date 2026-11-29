@@ -475,7 +475,20 @@ def _source_block_separator(
     next_content: str,
 ) -> str:
     """Preserve raw line endings and Markdown prefixes between block tokens."""
-    if previous_end_line is None or next_start_line < previous_end_line:
+    if previous_end_line is None:
+        return ""
+    if next_start_line == previous_end_line - 1:
+        raw_line = source_lines[next_start_line].rstrip("\r\n")
+        previous_fragment = previous_content.splitlines()[-1].strip() if previous_content else ""
+        next_fragment = next_content.splitlines()[0].strip() if next_content else ""
+        if previous_fragment and next_fragment:
+            next_position = raw_line.find(next_fragment)
+            if next_position >= 0:
+                previous_position = raw_line.rfind(previous_fragment, 0, next_position)
+                if previous_position >= 0:
+                    return raw_line[previous_position + len(previous_fragment) : next_position]
+        return ""
+    if next_start_line < previous_end_line - 1:
         return ""
     separator = "".join(
         line[len(line.rstrip("\r\n")) :]
@@ -507,6 +520,13 @@ def _source_block_separator(
     return separator
 
 
+def _normalized_inline_children(source: str, env) -> list:
+    """Parse a Markdown suffix through core normalization using the document env."""
+    inline_markdown = MarkdownIt("commonmark")
+    parsed = inline_markdown.parseInline(source, env)
+    return parsed[0].children or [] if parsed else []
+
+
 def _advance_inline_html_state(parser: _AnchorHrefParser, token, env) -> list[tuple[str, str]]:
     """Return HTML and Markdown events in source order, preserving parser state."""
     source = token.content
@@ -525,8 +545,7 @@ def _advance_inline_html_state(parser: _AnchorHrefParser, token, env) -> list[tu
         events.extend(parser.events[previous_count:])
         suffix = source[closing + 3:]
         if suffix:
-            inline_markdown = MarkdownIt("commonmark")
-            suffix_children = inline_markdown.inline.parse(suffix, inline_markdown, env, [])
+            suffix_children = _normalized_inline_children(suffix, env)
             events.extend(
                 _advance_inline_html_state(
                     parser,
@@ -562,8 +581,7 @@ def _advance_inline_html_state(parser: _AnchorHrefParser, token, env) -> list[tu
                 events.extend(parser.events[previous_count:])
                 suffix = source[closing + 3:]
                 if suffix:
-                    inline_markdown = MarkdownIt("commonmark")
-                    suffix_children = inline_markdown.inline.parse(suffix, inline_markdown, env, [])
+                    suffix_children = _normalized_inline_children(suffix, env)
                     events.extend(
                         _advance_inline_html_state(
                             parser,
