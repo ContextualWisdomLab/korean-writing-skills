@@ -447,6 +447,29 @@ class TraceabilityContracts(unittest.TestCase):
         )
         self.assertRejected(korean_ledger=single_anchor)
 
+    def test_qna_sequence_carries_open_html_state_from_heading_into_body(self):
+        for tag in ("style", "script", "code", "pre"):
+            with self.subTest(tag=tag):
+                hidden_sequence = KOREAN_LEDGER + (
+                    f"\\n## N-Q4 · 상담 <{tag}>\\n"
+                    "qna_seq=322400\\n"
+                    f"</{tag}>\\n"
+                    "- URL: ?qna_seq=322401\\n"
+                    "\\n## N-Q5 · 상담\\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\\n"
+                )
+                self.assertAccepted(korean_ledger=hidden_sequence)
+
+                visible_sequence = KOREAN_LEDGER + (
+                    f"\\n## N-Q4 · 상담 <{tag}>\\n"
+                    "qna_seq=322400\\n"
+                    f"</{tag}>\\n"
+                    "- URL: ?qna_seq=322401\\n"
+                    "\\n## N-Q5 · 상담\\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\\n"
+                )
+                self.assertRejected(korean_ledger=visible_sequence)
+
     # GREEN controls.
     def test_ranges_lists_and_aliases_are_accepted(self):
         self.assertAccepted(

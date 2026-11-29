@@ -369,6 +369,15 @@ class _AnchorHrefParser(HTMLParser):
         self._literal_depth = 0
         self._non_visible_depth = 0
 
+    def fork(self) -> "_AnchorHrefParser":
+        """Copy the current HTML parser state without retaining earlier events."""
+        clone = _AnchorHrefParser()
+        for name, value in vars(self).items():
+            if name != "events":
+                setattr(clone, name, value)
+        clone.events = []
+        return clone
+
     def _boundary(self) -> None:
         self.events.append(("boundary", ""))
 
@@ -541,15 +550,22 @@ def _advance_inline_html_state(parser: _AnchorHrefParser, token, env) -> list[tu
     return events
 
 
-def _first_qna_sequence(tokens, start_line: int, end_line: int, env) -> str | None:
+def _first_qna_sequence(
+    tokens,
+    start_line: int,
+    end_line: int,
+    env,
+    initial_parser: _AnchorHrefParser | None = None,
+) -> str | None:
     """Return the first qna_seq in visible text or a link destination.
 
     The full-document parse environment is reused when a comment closes and
     its Markdown suffix is reparsed, preserving reference-link definitions.
     HTML and Markdown events are collected in child-token order. Literal
     code/pre state is checked at each token, not after the entire inline token.
+    The initial parser snapshot preserves HTML state opened in the H2 title.
     """
-    parser = _AnchorHrefParser()
+    parser = initial_parser.fork() if initial_parser is not None else _AnchorHrefParser()
     events: list[tuple[str, str]] = []
     for token in tokens:
         if token.map is None:
@@ -599,40 +615,50 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
 
     Section boundaries come from rendered CommonMark H2 tokens, not raw heading
     text. The first visible qna_seq in each section identifies that source;
-    later mentions may be cross-references to related consultations.
+    later mentions may be cross-references to related consultations. HTML
+    state opened in a source heading is carried into that heading's body scan.
     """
     lines = ledger_text.splitlines()
     env = {}
     markdown = MarkdownIt("commonmark").enable("table")
     tokens = markdown.parse(ledger_text, env)
     h2_starts = []
-    qna_headings = []
+    qna_headings: list[tuple[str, int, int, _AnchorHrefParser]] = []
+    pending_qna_heading: tuple[str, int, int] | None = None
     comment_parser = _AnchorHrefParser()
     for token in tokens:
+        if token.type == "heading_open":
+            pending_qna_heading = None
+            if (
+                token.tag == "h2"
+                and token.map is not None
+                and not comment_parser.in_comment
+                and not comment_parser.in_literal
+                and not comment_parser.in_non_visible
+            ):
+                heading_start = token.map[0]
+                h2_starts.append(heading_start)
+                match = QNA_HEADING.match(lines[heading_start])
+                if match:
+                    pending_qna_heading = (match.group(1), heading_start, token.map[1])
+            continue
+
         if token.type == "html_block":
             comment_parser.feed(token.content)
         elif token.type == "inline":
             _advance_inline_html_state(comment_parser, token, env)
-        if (
-            token.type == "heading_open"
-            and token.tag == "h2"
-            and token.map is not None
-            and not comment_parser.in_comment
-            and not comment_parser.in_literal
-            and not comment_parser.in_non_visible
-        ):
-            heading_start = token.map[0]
-            h2_starts.append(heading_start)
-            match = QNA_HEADING.match(lines[heading_start])
-            if match:
-                qna_headings.append((match.group(1), heading_start, token.map[1]))
+            if pending_qna_heading is not None:
+                qna_headings.append((*pending_qna_heading, comment_parser.fork()))
+                pending_qna_heading = None
+        elif token.type == "heading_close":
+            pending_qna_heading = None
     comment_parser.close()
 
     seen: dict[str, tuple[str, int]] = {}
     errors: list[str] = []
-    for source_id, heading_start, body_start in qna_headings:
+    for source_id, heading_start, body_start, initial_parser in qna_headings:
         end_line = next((start for start in h2_starts if start > heading_start), len(lines))
-        sequence = _first_qna_sequence(tokens, body_start, end_line, env)
+        sequence = _first_qna_sequence(tokens, body_start, end_line, env, initial_parser)
         if sequence is None:
             continue
         line_number = heading_start + 1
@@ -645,7 +671,6 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
         else:
             seen[sequence] = (source_id, line_number)
     return errors
-
 
 def validate_repository(root: Path) -> list[str]:
     """Validate both skills under ``root`` and return human-readable errors."""

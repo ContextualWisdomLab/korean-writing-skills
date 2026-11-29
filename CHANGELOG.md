@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-11-29: CodeRabbit의 head `90a132c72d4ba12b7b34a96716ab34a320b77769` 실리뷰에서 H2 제목에 열린 HTML 제외 상태가 본문 중복 검사로 이어지지 않는 문제를 확인했다. parser state snapshot을 본문 검사에 전달하고 `style`·`script`·`code`·`pre` 제목 경계 회귀 테스트를 추가했다. Python 3.14 전체 검증·패키징은 runner가 steps 0개로 종료되고 로컬 네트워크도 차단되어 아직 실행되지 않았다.
+
+
 - 2026-11-29 11:03 KST: 온라인가나다 첫 화면 30,048건(339027–339018)과 세 수정 공지(338800·338530·338232), 연결 상담 332057·326839·326812·326747·337647·337363·337283·326777·337820을 직접 재열람했다. 첫 화면 질문 10건에는 새 답변이 없었다. 같은 qna_seq의 기존 장부 항목에 재열람 범위를 추가했고 338905는 11:03 KST 재접근 실패를 이전 05:10 성공 기록과 구별해 남겼다. 새 일반 규칙은 추가하지 않았다. CodeRabbit review PRR_kwDOUiIin88AAAABa6ZDOA가 지적한 style/script 내부 데이터의 qna_seq 오탐을 parser의 비표시 요소 상태 추적으로 수정하고 visible text·href 회귀 2건을 추가했다(192dfc9, 0e0eef). 격리 parser 하네스 3사례는 통과했으나 Python 3.14 전체 검사·구조/출처/공개 위생 검사·git diff --check·패키징과 ML1–ML5/LF1–LF3 독립 평가는 미완료다. Actions job 141168441047은 steps 0·로그 404 BlobNotFound이며 로컬 GitHub DNS 실패로 clone/Python 3.14 설치가 막혔다. PR #31은 미병합, PR #29는 별도 보존한다.
 
 
