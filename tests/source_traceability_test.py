@@ -610,6 +610,7 @@ def _first_qna_sequence(
             return match.group(1)
     return None
 
+
 def qna_sequence_errors(ledger_text: str) -> list[str]:
     """Reject duplicate qna_seq values across canonical N-Q source entries.
 
@@ -671,6 +672,7 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
         else:
             seen[sequence] = (source_id, line_number)
     return errors
+
 
 def validate_repository(root: Path) -> list[str]:
     """Validate both skills under ``root`` and return human-readable errors."""
