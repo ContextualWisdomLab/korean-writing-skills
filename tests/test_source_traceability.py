@@ -181,6 +181,17 @@ class TraceabilityContracts(unittest.TestCase):
         )
         self.assertAccepted(korean_ledger=ledger)
 
+        for tag, hidden_sequence in (("style", "322400"), ("script", "322401")):
+            with self.subTest(tag=tag):
+                hidden = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 상담\n"
+                    f"<{tag}>qna_seq={hidden_sequence}</{tag}>\n"
+                    "\n## N-Q6 · 상담\n"
+                    f"- URL: https://example.org/onlineQnaView.do?qna_seq={hidden_sequence}\n"
+                )
+                self.assertAccepted(korean_ledger=hidden)
+                self.assertEqual([], trace.qna_sequence_errors(hidden))
+
     def test_qna_sequence_scans_visible_text_and_links_after_style_and_script(self):
         visible_text = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n"
@@ -310,24 +321,37 @@ class TraceabilityContracts(unittest.TestCase):
                 self.assertIn("first defined in N-Q4", errors[0])
 
     def test_qna_sequence_preserves_same_line_table_cell_delimiters_in_html_comment(self):
-        ledger = KOREAN_LEDGER + (
-            "\n## N-Q4 · 실제 상담\n"
-            "<div><!--\n\n"
-            "| -- | > |\n"
-            "| --- | --- |\n"
-            "| qna_seq=322400 | hidden |\n"
-            "| --> | close |\n"
+        comment = (
+            "<div><!--\n"
+            "## N-Q5 · 주석 안의 가짜 항목\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+            "| > | -- | > |\n"
+            "| --- | --- | --- |\n"
+            "| qna_seq=322400 | hidden | hidden |\n"
+            "| --> | close | close |\n"
             "</div>\n"
-            "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
-            "\n## N-Q5 · 실제 상담\n"
+        )
+        duplicate = KOREAN_LEDGER + (
+            "\n## N-Q4 · 실제 상담\n"
+            f"{comment}"
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
             "\n## N-Q6 · 실제 상담\n"
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
         )
-        errors = trace.qna_sequence_errors(ledger)
+        errors = trace.qna_sequence_errors(duplicate)
         self.assertEqual(1, len(errors))
         self.assertIn("duplicate qna_seq 322400 in N-Q6", errors[0])
-        self.assertIn("first defined in N-Q5", errors[0])
+        self.assertIn("first defined in N-Q4", errors[0])
+
+        control = KOREAN_LEDGER + (
+            "\n## N-Q4 · 실제 상담\n"
+            f"{comment}"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
+            "\n## N-Q6 · 실제 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=control)
+        self.assertEqual([], trace.qna_sequence_errors(control))
 
     def test_qna_sequence_scans_entity_decoded_suffix_after_open_comment_block(self):
         ledger = KOREAN_LEDGER + (
@@ -350,6 +374,53 @@ class TraceabilityContracts(unittest.TestCase):
         events = trace._advance_inline_html_state(parser, token, {})
         visible = "".join(value for kind, value in events if kind == "text")
         self.assertIn("qna_seq=322400", visible)
+
+    def test_incomplete_html_comment_tracks_pending_queue_and_close_discards_it(self):
+        parser = trace._AnchorHrefParser()
+        parser._parse_threshold = 100
+        parser.feed("<!-- hidden qna_seq=322400")
+        self.assertEqual("", parser.rawdata)
+        self.assertTrue(parser._pending)
+        self.assertTrue(parser.in_comment)
+
+        parser.close()
+        self.assertEqual("", parser.rawdata)
+        self.assertEqual([], parser._pending)
+        self.assertEqual(0, parser._pending_len)
+        self.assertFalse(parser.in_comment)
+        self.assertFalse(any("qna_seq=322400" in value for kind, value in parser.events))
+
+    def test_parser_fork_copies_python_314_pending_queue_independently(self):
+        parser = trace._AnchorHrefParser()
+        parser.feed("<style>")
+        parser.feed("<span><strong>")
+        parser.feed("</style>")
+        self.assertTrue(parser._pending)
+
+        snapshot = parser.fork()
+        self.assertIsNot(parser._pending, snapshot._pending)
+        pending_snapshot = list(snapshot._pending)
+
+        parser.feed("<div>qna_seq=322400</div>")
+        self.assertEqual(pending_snapshot, snapshot._pending)
+
+        snapshot.feed("<div>qna_seq=322400</div>")
+        snapshot.close()
+        self.assertTrue(
+            any(kind == "text" and "qna_seq=322400" in value for kind, value in snapshot.events)
+        )
+
+    def test_qna_sequence_uses_commonmark_line_endings_not_unicode_separators(self):
+        ledger = KOREAN_LEDGER + (
+            "\r\n## N-Q4 · 상담\u2028제목 이어짐\r\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\r\n"
+            "\r\n## N-Q5 · 상담\r\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\r\n"
+        )
+        errors = trace.qna_sequence_errors(ledger)
+        self.assertEqual(1, len(errors))
+        self.assertIn("duplicate qna_seq 322400 in N-Q5", errors[0])
+        self.assertIn("first defined in N-Q4", errors[0])
 
     def test_nq12_is_not_classified_as_an_online_ganada_consultation(self):
         skill = (ROOT / "skills/korean-editing/SKILL.md").read_text(encoding="utf-8")
