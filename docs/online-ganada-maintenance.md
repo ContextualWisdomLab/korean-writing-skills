@@ -1914,3 +1914,10 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - 이 head에 대한 PR-triggered workflow run과 combined status는 조회 결과가 비어 있다. 직전 코드 head `1e872d9544bdcd0881f1b9f0db1b294302dd95ae`의 run `46319894371`을 한 번 재실행한 최신 job `141525397950`도 completed/failure·steps 0·logs_url null이고, 로그 다운로드는 404 `BlobNotFound`다. 테스트 명령이나 assertion 실행 증거는 없다. 문서·CHANGELOG 전용 후속 커밋에서 새 검사가 실행됐다고 간주하지 않는다.
 - 07:45:52 KST 리뷰 요청에 대한 CodeRabbit 응답은 leaf 판정표 파일만 읽는 제한 스크립트와 빈 COMMENTED review object였으며, skip-follow-up marker가 있다. 최신 head `f586fb28`에 대한 전체 내용 리뷰나 새 제출 리뷰는 없다. inline thread 202/202는 resolved다.
 - Python 3.14 설치는 standalone 다운로드 DNS 실패, 저장소 clone도 GitHub DNS 실패다. 로컬 Python 3.13.5·uv 0.10.0에서 수행한 7개 격리 helper 검사는 보조 증거일 뿐이다. 현재 head의 Python 3.14 locked 전체 unittest, 구조·출처·공개 위생 검사, 실제 `git diff --check`, preview 패키징은 미실행이다. 행동 지침 변경의 독립 실행·별도 채점도 0건이다.
+
+
+## 2026-11-30 07:52 KST — 최신 head Actions 재실행 결과
+
+- 최신 PR-triggered run [46320081912](https://github.com/ContextualWisdomLab/korean-writing-skills/actions/runs/46320081912)은 completed/failure다. 최초 job `141525917525`와 재실행 job `141526098325` 모두 steps 0·logs_url null이며, 로그 다운로드는 404 `BlobNotFound`다. 테스트 명령·assertion 실행 증거가 없다.
+- 직전 코드 head run `46319894371`의 재실행 job `141525397950`도 steps 0·logs_url null·404 `BlobNotFound`였다. 이 두 실행의 failure는 테스트 assertion 실패로 분류하지 않는다.
+- 현재 PR #31은 이 기록을 추가하기 직전 head `8bc038562eef73d59ae8d0dccf971a515aeeb460`, base/main `e6eda1432b938f0fa359e30aa35a225bc7276628`, Open·mergeable=true·merged=false였다. 최신 head 전체 리뷰, Python 3.14 필수 검사·패키징, 독립 실행·채점은 여전히 확보되지 않았다.
