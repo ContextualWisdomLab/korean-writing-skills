@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-11-29 21:17 KST: PR #31 head 69440b95의 CodeRabbit check 141341855984는 Review paused/skipped, Python 3.14 check 141341776191 / run 46261424325는 failure·steps 0·logs 404 BlobNotFound다. 현재 head 제출 리뷰는 없고 최신 실제 제출 리뷰는 이전 head eefb3748 대상이며 inline thread 178/178 resolved다. combined status도 비어 있다. Python 3.14 전체 검사·구조/출처/공개 위생 검사·diff check·패키징 및 ML1–ML5·DQ1–DQ5·TH1–TH4·LF1–LF3·NG1–NG3 독립 실행·별도 채점은 미완료다. Notion Custom Agents 검색은 entitlement_required로 막혀 독립 실행자를 확보하지 못했다. PR #31은 미병합, PR #29는 별도 보존한다.
+
 - 2026-11-29 21:15 KST: 앞선 원문 재확인 기록 커밋 1fa0ec153917b659cab83d2c765ffc8d6048730d가 PR #31 최신 head가 됐다. 새 head의 Python 3.14 run 46261337072/job 141341493294는 3초 만에 failure, steps=null·logs 404 BlobNotFound로 끝나 명령 실행 증거가 없다. 새 head CodeRabbit check와 제출 리뷰는 없고, 마지막 제출 리뷰는 이전 head eefb3748 대상이며 178개 inline thread는 모두 resolved다. Devin Review success는 제출 리뷰가 아니다. Python 3.14 전체 검사·구조/출처/공개 위생 검사·diff check·패키징과 ML1–ML5·DQ1–DQ5·TH1–TH4·LF1–LF3·NG1–NG3 독립 실행·별도 채점은 미완료다. PR #31은 미병합, PR #29는 별도 보존한다.
 
 - 2026-11-29 21:07 KST: 온라인가나다 첫 화면 30,069건의 최신 339048–339039 상세 10건을 재확인했으나 답변은 표시되지 않았다. 338800·338530·338232 공지 본문과 qna_seq=337820의 [고침]을 재열람하고, N-Q54의 qna_seq=319021(2025-08-01 재질문·2025-08-04 후속 답변)을 다시 읽어 ‘턱끝’의 비유적 용례만 상담 범위로 유지했다. 표준국어대사전 상세는 리디렉션 후 접근할 수 없어 문자적 용례는 보류했다. N-Q53 qna_seq=338905의 21:07 재접근 실패를 17:32 성공 기록과 분리해 남겼다. PR #31 head ee13d16의 CodeRabbit check는 skipped, 최신 제출 리뷰는 이전 head eefb3748 대상이며, 178개 inline thread는 모두 resolved다. Python 3.14 Actions 재실행은 steps 0·logs 404로 끝났고 로컬 3.14 설치도 DNS 실패했다. ML1–ML5·DQ1–DQ5·TH1–TH4·LF1–LF3·NG1–NG3은 독립 실행·별도 채점이 0건이다. Notion Custom Agents 검색은 entitlement_required로 거부되어 독립 실행자를 확보하지 못했다. 일반 SKILL 지침은 변경하지 않았으며 PR #31은 미병합으로 유지한다.
