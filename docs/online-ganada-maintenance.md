@@ -1897,3 +1897,12 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - Python 3.14 Actions run `46319335323`, job `141523552127`은 completed/failure지만 steps 배열이 비어 있고 logs_url이 null이며 로그 다운로드는 404 `BlobNotFound`였다. 테스트 명령 실행이나 assertion 실패를 확인할 증거가 아니다. 컨테이너는 Python 3.13.5·uv 0.10.0이고 GitHub 원격 조회는 `github.com` DNS 해석 실패로 중단됐다. Python 3.14 locked 전체 unittest, `skill_structure_test.py`, `source_traceability_test.py`, `public_hygiene_test.sh`, 실제 `git diff --check`, 패키징은 최신 head에서 통과 증거가 없다.
 - DQ1–DQ5·LF1–LF3·ML1–ML5 등 기존 행동 진단의 독립 실행 0건·별도 채점 0건이다. 이번 parser 회귀 수정과 문서 판정 기준 보완은 전체 타당화나 일반 성능 향상 증거가 아니다. 일반 `SKILL.md` 행동 지침은 변경하지 않았다.
 - 최신 head의 새 제출 리뷰와 Python 3.14 전체 검사·패키징, 독립 평가가 충족되기 전 일반 병합하지 않는다. 병합 직전 head/base/reviews/Checks를 다시 읽고 `expected_head_sha`를 지정한다.
+
+
+## 2026-11-30 07:49 KST — Python 3.14 patch 호환성 및 최신 head 재확인
+
+- CPython 원문 `python/cpython`의 [v3.14.3 `Lib/html/parser.py`](https://github.com/python/cpython/blob/v3.14.3/Lib/html/parser.py)에는 `_pending`·`_pending_len`·`_parse_threshold` 버퍼가 없고, [v3.14.10 같은 파일](https://github.com/python/cpython/blob/v3.14.10/Lib/html/parser.py)에는 해당 지연 큐가 있다. 따라서 저장소의 Python 3.14 지원 코드는 두 패치 계열을 모두 처리하도록 `getattr` 기반으로 pending buffer를 읽고, close 시 존재할 때만 큐·길이 필드를 비운다. pending queue 전용 fork 회귀 테스트는 해당 런타임에서만 실행하고, 미완성 주석 테스트는 큐가 없는 런타임에서도 계속 실행한다.
+- 코드 커밋 [61301fce](https://github.com/ContextualWisdomLab/korean-writing-skills/commit/61301fceaf35afe130bc6766ed6c39aea072ee4b)와 테스트 커밋 [1e872d95](https://github.com/ContextualWisdomLab/korean-writing-skills/commit/1e872d9544bdcd0881f1b9f0db1b294302dd95ae)에서 위 호환성을 반영했다. Python 3.13.5 분석 환경에서 CommonMark CRLF/CR/LF 분리, U+2028 비분리, 미완성·완료 주석 상태, script/style 원문 무시, 같은 줄 반복 셀 cursor 순서 등 보조 함수 7개 격리 검사는 통과했다. 이는 저장소 unittest나 Python 3.14 실행을 대체하지 않는다.
+- 최신 PR #31 head는 `1e872d9544bdcd0881f1b9f0db1b294302dd95ae`, base/main은 `e6eda1432b938f0fa359e30aa35a225bc7276628`, Open·mergeable=true·merged=false다. inline thread 202/202 resolved다.
+- 07:45:52 KST의 새 head 전체 리뷰 요청에 CodeRabbit은 07:46:42 KST leaf 판정표 파일만 읽는 스크립트를 실행하고 `coderabbit-skip-review-comment-follow-up` 표시를 남겼다. GitHub 제출 리뷰 객체는 빈 COMMENTED body이며, 전체 PR 내용에 대한 리뷰로 계산하지 않는다. 새 head `1e872d95`의 실제 전체 제출 리뷰는 아직 없다. 다음 유효 요청은 08:45:52 KST 이후 한 번만 판단한다.
+- 현재 head Actions run `46319894371`, job `141525325003`은 failure·steps 미제공·logs_url null이다. 재실행을 요청했으며 결과는 별도 확인해야 한다. 로컬 Python 3.14 설치는 CPython 3.14.3 standalone 다운로드 중 DNS 실패로 끝났고, 설치된 버전은 Python 3.13.5·uv 0.10.0뿐이다. 따라서 전체 locked unittest·구조·출처·공개 위생 검사·실제 diff check·패키징은 여전히 통과 증거가 없다.
