@@ -1603,11 +1603,11 @@ PR에는 보완 이유, 원문 URL·날짜, 실제 변경, 검사 명령·결과
 
 ## 2026-11-29 20:08 KST 후속 확인
 
-기준 원격은 main@e6eda1432b938f0fa359e30aa35a225bc7276628, 이어간 PR은 [#31](https://github.com/ContextualWisdomLab/korean-writing-skills/pull/31) 83fc909c05d33d1aff2f7048cb3e7c739084322f이다. PR #29는 별도 후속 작업으로 여전히 열려 있어 수정하지 않았다.
+기준 원격은 main@e6eda1432b938f0fa359e30aa35a225bc7276628, 이어간 PR은 [#31](https://github.com/ContextualWisdomLab/korean-writing-skills/pull/31) 989b3fd1b5539345170313f48ff034482c667c29이다. PR #29는 별도 후속 작업으로 여전히 열려 있어 수정하지 않았다.
 
 ### 목록 첫 화면과 신규 질문
 
-[온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 **전체 30,069건**을 표시했다. 이번 확인은 첫 화면의 **339048–339039 10건**에 한정한다. 각 상세 페이지의 제목·질문 본문(174행 이후)과 답변 영역을 직접 열었으며, 모두 질문일은 2026-11-29이고 이번 회차 최초 직접 확인일·이번 확인일은 2026-11-29다. 답변 본문과 답변일은 표시되지 않았다.
+[온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 **전체 30,069건**을 표시했다. 이번 확인은 첫 화면의 **339048–339039 10건**에 한정한다. 각 상세 페이지의 제목·질문 본문(174행 이후)과 답변 영역을 직접 열었으며, 모두 질문일은 2026-11-29이고 이번 회차 최초 직접 확인일·이번 확인일은 2026-11-29다. 답변 본문과 답변일은 표시되지 않았다. 목록은 최근 2년 내 자료만 공개한다고 안내한다. qna_seq=319021(2025-08-01)과 qna_seq=338905(2026-11-26)은 이 공개 범위 안이며, 338905의 이번 접근 실패는 공개 기간 제한이 아니라 도구 내부 오류로 기록했다. 이 확인은 첫 화면 일부 조회이지 게시판 전수조사가 아니다.
 
 | qna_seq | 정확한 제목 | 질문일 | 답변일·상태 | 상세 URL |
 | --- | --- | --- | --- | --- |
@@ -1648,9 +1648,9 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 
 ### PR #31 리뷰·검증 상태
 
-- 현재 head 83fc909c05d33d1aff2f7048cb3e7c739084322f, base/main e6eda1432b938f0fa359e30aa35a225bc7276628, PR은 Open·mergeable이며 merged=false다.
-- CodeRabbit check 141314808789는 2026-11-29 10:35:09Z에 success로 끝났고 summary는 review completed다. 최신 GitHub 제출 리뷰 객체는 2026-11-29 06:24:17Z의 이전 head 리뷰에 머물러 있다. 해당 지적은 수정 후 thread가 resolved로 표시된다. 현재 thread는 178개이며 미해결은 0개다. Devin Review 상태는 success다.
-- Python 3.14 검증 run 46252935512의 네 번째 시도 job 141325055160은 failure, steps 0개, 로그 다운로드 404 BlobNotFound다. 재실행해도 명령 실행 단계에 진입하지 못했다. 로컬 git ls-remote도 github.com DNS 해석 실패로 막혀 대체 로컬 실행은 불가능했다. 따라서 전체 unittest, 구조·출처·공개 위생 검사, git diff --check, 두 스킬 패키징은 통과로 보고하지 않는다.
+- 현재 head 989b3fd1b5539345170313f48ff034482c667c29, base/main e6eda1432b938f0fa359e30aa35a225bc7276628, PR은 Open·mergeable이며 merged=false다. PR #29는 별도 Open 후속 작업(head 092623100897d21f3eeb58a0c25714237ff6af3d)으로 유지했고 수정하지 않았다.
+- 현재 head의 CodeRabbit check 141328924451은 2026-11-29 11:29:51Z success·review completed로 끝났다. 준비·저장소 작업공간·분석·피드백 생성·결과 게시 단계가 모두 완료됐고 annotations는 0건이다. 현재 head를 대상으로 한 별도 GitHub 제출 리뷰 객체와 새 inline comment는 없으며 기존 inline thread 178개는 모두 resolved다. Devin Review status도 success다.
+- Python 3.14 검증 run 46257292520, job 141328724762는 2026-11-29 11:27:04Z failure로 종료됐다. steps 0개, 로그 다운로드 404 BlobNotFound여서 테스트 명령이 실행되지 않았다. 직전 run 46252935512의 재시도도 같은 steps 0·logs 404였고, 로컬 git ls-remote는 github.com DNS 해석 실패로 중단됐다. 따라서 전체 unittest, 구조·출처·공개 위생 검사, git diff --check, 두 스킬 패키징은 통과로 보고하지 않는다.
 - 기존 독립 행동 평가 ML1–ML5·LF1–LF3의 새 독립 실행·별도 채점은 이번 회차에 수행되지 않았다. 이전 판정·해시를 새 결과로 바꾸지 않는다.
 
-새 근거 기록만 추가했고 SKILL의 일반 행동 지침은 변경하지 않았다. 다음 회차에는 이 새 head에서 자동 리뷰·Python 3.14 검사를 확인하고, 독립 평가 실행자를 확보한 뒤 남은 과제를 이어간다. 모든 필수 조건을 충족하기 전 일반 병합은 보류한다.
+새 근거 기록만 추가했고 SKILL의 일반 행동 지침은 변경하지 않았다. CodeRabbit 리뷰는 현재 head에서 완료됐지만 Python 3.14 검증과 독립 실행·채점은 미완료다. 모든 필수 조건을 충족하기 전 일반 병합은 보류한다.
