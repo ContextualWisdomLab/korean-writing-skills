@@ -231,6 +231,33 @@ class TraceabilityContracts(unittest.TestCase):
                 )
                 self.assertAccepted(korean_ledger=ledger)
 
+    def test_qna_sequence_preserves_source_linebreaks_between_block_tokens(self):
+        hidden = KOREAN_LEDGER + (
+            "\\n## N-Q4 · 상담\\n"
+            "<div><!--\\n"
+            "\\n--\\n"
+            "\\n### >\\n"
+            "\\nqna_seq=322400\\n"
+            "\\n--></div>\\n"
+            "\\n- URL: ?qna_seq=322401\\n"
+            "\\n## N-Q5 · 상담\\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\\n"
+        )
+        self.assertAccepted(korean_ledger=hidden)
+
+        duplicate_after_close = KOREAN_LEDGER + (
+            "\\n## N-Q4 · 상담\\n"
+            "<div><!--\\n"
+            "\\n--\\n"
+            "\\n### >\\n"
+            "\\nqna_seq=322400\\n"
+            "\\n--></div>\\n"
+            "\\n- URL: ?qna_seq=322400\\n"
+            "\\n## N-Q5 · 상담\\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\\n"
+        )
+        self.assertRejected(korean_ledger=duplicate_after_close)
+
     def test_qna_sequence_ignores_inline_code_after_html_comment_closes_in_same_token(self):
         ledger = KOREAN_LEDGER + (
             "\n## N-Q4 · 실제 상담\n"
