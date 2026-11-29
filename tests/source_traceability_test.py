@@ -33,6 +33,7 @@ entry was read correctly or that a rule is supported by its source.
 """
 from __future__ import annotations
 
+import copy
 import re
 from types import SimpleNamespace
 from html.parser import HTMLParser
@@ -91,8 +92,24 @@ def family_of(identifier: str) -> str:
     return re.sub(r"\d+$", "", identifier)
 
 
+def _commonmark_lines(text: str, *, keepends: bool = False) -> list[str]:
+    """Split only on CommonMark line endings (CRLF, CR, LF), not Unicode separators."""
+    if not text:
+        return []
+    parts = re.split(r"(\r\n|\r|\n)", text)
+    lines: list[str] = []
+    for index in range(0, len(parts), 2):
+        body = parts[index]
+        ending = parts[index + 1] if index + 1 < len(parts) else ""
+        if not body and not ending and index == len(parts) - 1:
+            continue
+        lines.append(body + ending if keepends else body)
+    return lines
+
+
 def ledger_definitions(ledger_text: str) -> tuple[dict[str, int], list[str]]:
     """Return definitions from rendered CommonMark blocks, with line numbers."""
+    lines = _commonmark_lines(ledger_text)
     defined: dict[str, int] = {}
     errors: list[str] = []
     env = {}
@@ -104,7 +121,7 @@ def ledger_definitions(ledger_text: str) -> tuple[dict[str, int], list[str]]:
         if token.type == "heading_open" and token.tag == "h2":
             # Reuse the prose run boundaries, not raw code/comment/destination
             # bytes. A non-text inline token cannot join two definition halves.
-            match = HEADING_DEFINITION.match(ledger_text.splitlines()[token.map[0]])
+            match = HEADING_DEFINITION.match(lines[token.map[0]])
             runs = prose_segments("## " + tokens[position + 1].content)
             found = [match.group(1)] if match else []
             if match:
@@ -117,11 +134,11 @@ def ledger_definitions(ledger_text: str) -> tuple[dict[str, int], list[str]]:
         elif token.type == "table_open" or token.type == "bullet_list_open":
             continue
         elif token.type == "tr_open" and token.map is not None:
-            row = ledger_text.splitlines()[token.map[0]]
+            row = lines[token.map[0]]
             match = TABLE_DEFINITION.match(row)
             found = [match.group(1)] if match else []
         elif token.type == "list_item_open" and token.map is not None:
-            line = ledger_text.splitlines()[token.map[0]]
+            line = lines[token.map[0]]
             match = BULLET_DEFINITION.match(line)
             found = [match.group(1)] if match else []
         else:
@@ -136,7 +153,7 @@ def ledger_definitions(ledger_text: str) -> tuple[dict[str, int], list[str]]:
 
 
 def _ledger_section(ledger_text: str, identifier: str) -> str:
-    lines = ledger_text.splitlines()
+    lines = _commonmark_lines(ledger_text)
     for index, line in enumerate(lines):
         match = HEADING_DEFINITION.match(line)
         if match and match.group(1) == identifier:
@@ -352,6 +369,42 @@ QNA_HEADING = re.compile(r"^##\s+(N-Q\d+)\s+·")
 QNA_SEQUENCE = re.compile(r"\bqna_seq\s*=\s*(\d+)\b")
 
 
+def _has_unclosed_html_comment(source: str, cdata_elem: str | None = None) -> bool:
+    """Find an unfinished comment in unparsed input, excluding script/style raw text."""
+    if cdata_elem in {"script", "style"}:
+        closing_rawtext = re.search(
+            rf"</\s*{re.escape(cdata_elem)}\b[^>]*>", source, re.IGNORECASE
+        )
+        if closing_rawtext is None:
+            return False
+        source = source[closing_rawtext.start():]
+
+    cursor = 0
+    while cursor < len(source):
+        comment_start = source.find("<!--", cursor)
+        rawtext_start = re.search(r"<\s*(script|style)\b[^>]*>", source[cursor:], re.IGNORECASE)
+        rawtext_position = cursor + rawtext_start.start() if rawtext_start else -1
+        if rawtext_start and (comment_start < 0 or rawtext_position < comment_start):
+            tag = rawtext_start.group(1)
+            rawtext_content_start = cursor + rawtext_start.end()
+            closing_rawtext = re.search(
+                rf"</\s*{re.escape(tag)}\b[^>]*>",
+                source[rawtext_content_start:],
+                re.IGNORECASE,
+            )
+            if closing_rawtext is None:
+                return False
+            cursor = rawtext_content_start + closing_rawtext.end()
+            continue
+        if comment_start < 0:
+            return False
+        comment_end = source.find("-->", comment_start + 4)
+        if comment_end < 0:
+            return True
+        cursor = comment_end + 3
+    return False
+
+
 class _AnchorHrefParser(HTMLParser):
     """Collect ordered visible-text and href events, excluding examples."""
 
@@ -368,13 +421,14 @@ class _AnchorHrefParser(HTMLParser):
         self.events: list[tuple[str, str]] = []
         self._literal_depth = 0
         self._non_visible_depth = 0
+        self._comment_open = False
 
     def fork(self) -> "_AnchorHrefParser":
-        """Copy the current HTML parser state without retaining earlier events."""
+        """Copy parser buffers, including the independent 3.14 pending queue."""
         clone = _AnchorHrefParser()
         for name, value in vars(self).items():
             if name != "events":
-                setattr(clone, name, value)
+                setattr(clone, name, copy.deepcopy(value))
         clone.events = []
         return clone
 
@@ -418,14 +472,23 @@ class _AnchorHrefParser(HTMLParser):
     def in_non_visible(self) -> bool:
         return self._non_visible_depth > 0
 
+    def feed(self, data: str) -> None:
+        """Track an unfinished comment across rawdata and CPython's pending queue."""
+        super().feed(data)
+        buffered = self.rawdata + "".join(self._pending)
+        self._comment_open = _has_unclosed_html_comment(buffered, self.cdata_elem)
+
     @property
     def in_comment(self) -> bool:
-        """Return whether HTMLParser is buffering an unfinished HTML comment."""
-        return self.rawdata.startswith("<!--")
+        """Return wrapper-tracked comment state, independent of rawdata buffering."""
+        return self._comment_open
 
     def close(self) -> None:
         if self.in_comment:
             self.rawdata = ""
+            self._pending.clear()
+            self._pending_len = 0
+            self._comment_open = False
             self._boundary()
         super().close()
 
@@ -473,23 +536,35 @@ def _source_block_separator(
     previous_content: str,
     next_start_line: int,
     next_content: str,
+    source_cursors: dict[int, int] | None = None,
 ) -> str:
-    """Preserve raw line endings and Markdown prefixes between block tokens."""
-    if previous_end_line is None:
+    """Preserve raw separators while consuming repeated fragments in source order."""
+    cursors = source_cursors if source_cursors is not None else {}
+    if next_start_line >= len(source_lines):
         return ""
+    next_line = source_lines[next_start_line].rstrip("\r\n")
+    next_content_lines = _commonmark_lines(next_content)
+    first_content_line = next_content_lines[0] if next_content_lines else ""
+
+    if previous_end_line is None:
+        if first_content_line:
+            position = next_line.find(first_content_line, cursors.get(next_start_line, 0))
+            if position >= 0:
+                cursors[next_start_line] = position + len(first_content_line)
+        return ""
+
     if next_start_line == previous_end_line - 1:
-        raw_line = source_lines[next_start_line].rstrip("\r\n")
-        previous_fragment = previous_content.splitlines()[-1].strip() if previous_content else ""
-        next_fragment = next_content.splitlines()[0].strip() if next_content else ""
-        if previous_fragment and next_fragment:
-            next_position = raw_line.find(next_fragment)
+        cursor = cursors.get(next_start_line, 0)
+        next_fragment = first_content_line.strip()
+        if next_fragment:
+            next_position = next_line.find(next_fragment, cursor)
             if next_position >= 0:
-                previous_position = raw_line.rfind(previous_fragment, 0, next_position)
-                if previous_position >= 0:
-                    return raw_line[previous_position + len(previous_fragment) : next_position]
+                cursors[next_start_line] = next_position + len(next_fragment)
+                return next_line[cursor:next_position]
         return ""
     if next_start_line < previous_end_line - 1:
         return ""
+
     separator = "".join(
         line[len(line.rstrip("\r\n")) :]
         for line in source_lines[previous_end_line - 1 : next_start_line]
@@ -504,21 +579,21 @@ def _source_block_separator(
                 break
         separator = separator[overlap:]
 
-    if next_start_line < len(source_lines):
-        next_line = source_lines[next_start_line].rstrip("\r\n")
-        first_content_line = next_content.splitlines()[0] if next_content else ""
-        position = next_line.find(first_content_line) if first_content_line else -1
+    if first_content_line:
+        cursor = cursors.get(next_start_line, 0)
+        position = next_line.find(first_content_line, cursor)
         marker = re.match(r"^\s*(?:#{1,6}\s+|>\s*|[-+*]\s+|\d+[.)]\s+)", next_line)
-        if position == 0 and marker:
+        if position == cursor and marker and cursor == 0:
             candidate = next_line.rfind(first_content_line)
             if candidate >= marker.end():
                 position = candidate
-        if position > 0:
-            separator += next_line[:position]
+        if position > cursor:
+            separator += next_line[cursor:position]
         elif position < 0 and marker:
             separator += marker.group(0)
+        if position >= 0:
+            cursors[next_start_line] = position + len(first_content_line)
     return separator
-
 
 def _normalized_inline_children(source: str, env) -> list:
     """Parse a Markdown suffix through core normalization using the document env."""
@@ -626,6 +701,7 @@ def _first_qna_sequence(
     """
     parser = initial_parser.fork() if initial_parser is not None else _AnchorHrefParser()
     events: list[tuple[str, str]] = []
+    source_cursors: dict[int, int] = {}
     previous_end_line = start_line if initial_parser is not None else None
     previous_content = ""
     for token in tokens:
@@ -636,7 +712,7 @@ def _first_qna_sequence(
             continue
         if token.type in {"html_block", "inline"} and source_lines is not None:
             separator = _source_block_separator(
-                source_lines, previous_end_line, previous_content, token_start, token.content
+                source_lines, previous_end_line, previous_content, token_start, token.content, source_cursors
             )
             if separator:
                 parser.feed(separator)
@@ -689,8 +765,8 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
     later mentions may be cross-references to related consultations. HTML
     state opened in a source heading is carried into that heading's body scan.
     """
-    lines = ledger_text.splitlines()
-    source_lines = ledger_text.splitlines(keepends=True)
+    lines = _commonmark_lines(ledger_text)
+    source_lines = _commonmark_lines(ledger_text, keepends=True)
     env = {}
     markdown = MarkdownIt("commonmark").enable("table")
     tokens = markdown.parse(ledger_text, env)
@@ -700,6 +776,7 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
     comment_parser = _AnchorHrefParser()
     previous_end_line = None
     previous_content = ""
+    source_cursors: dict[int, int] = {}
     for token in tokens:
         if token.type == "heading_open":
             pending_qna_heading = None
@@ -720,7 +797,7 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
         if token.type == "html_block":
             if token.map is not None:
                 separator = _source_block_separator(
-                    source_lines, previous_end_line, previous_content, token.map[0], token.content
+                    source_lines, previous_end_line, previous_content, token.map[0], token.content, source_cursors
                 )
                 if separator:
                     comment_parser.feed(separator)
@@ -730,7 +807,7 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
         elif token.type == "inline":
             if token.map is not None:
                 separator = _source_block_separator(
-                    source_lines, previous_end_line, previous_content, token.map[0], token.content
+                    source_lines, previous_end_line, previous_content, token.map[0], token.content, source_cursors
                 )
                 if separator:
                     comment_parser.feed(separator)
