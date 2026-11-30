@@ -771,7 +771,7 @@ def _first_qna_sequence(
     def consume_visible_text() -> tuple[bool, str | None]:
         visible_text = "".join(text_parts)
         text_parts.clear()
-        url_match = re.search(r"https?://[^\s<>]+", visible_text)
+        url_match = re.search(r"https?://[^\s<>]+", visible_text, flags=re.IGNORECASE | re.ASCII)
         if url_match is None:
             return False, None
         match = QNA_SEQUENCE.search(url_match.group(0))
@@ -788,7 +788,7 @@ def _first_qna_sequence(
             found, sequence = consume_visible_text()
             if found:
                 return sequence
-            if value.startswith(("http://", "https://")):
+            if re.match(r"https?://", value, flags=re.IGNORECASE | re.ASCII):
                 match = QNA_SEQUENCE.search(value)
                 return match.group(1) if match else None
     found, sequence = consume_visible_text()
