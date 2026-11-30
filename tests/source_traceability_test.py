@@ -373,7 +373,7 @@ def _has_unclosed_html_comment(source: str, cdata_elem: str | None = None) -> bo
     """Find an unfinished comment in unparsed input, excluding script/style raw text."""
     if cdata_elem in {"script", "style"}:
         closing_rawtext = re.search(
-            rf"</{re.escape(cdata_elem)}(?=[\t\n\r\f />])[^>]*>", source, re.IGNORECASE
+            rf"</{re.escape(cdata_elem)}(?=[\t\n\r\f />])[^>]*>", source, re.IGNORECASE | re.ASCII
         )
         if closing_rawtext is None:
             return False
@@ -382,7 +382,7 @@ def _has_unclosed_html_comment(source: str, cdata_elem: str | None = None) -> bo
     cursor = 0
     while cursor < len(source):
         comment_start = source.find("<!--", cursor)
-        rawtext_start = re.search(r"<\s*(script|style)(?=[\s/>])[^>]*>", source[cursor:], re.IGNORECASE)
+        rawtext_start = re.search(r"<\s*(script|style)(?=[\t\n\r\f />])[^>]*>", source[cursor:], re.IGNORECASE | re.ASCII)
         rawtext_position = cursor + rawtext_start.start() if rawtext_start else -1
         if rawtext_start and (comment_start < 0 or rawtext_position < comment_start):
             tag = rawtext_start.group(1)
@@ -390,7 +390,7 @@ def _has_unclosed_html_comment(source: str, cdata_elem: str | None = None) -> bo
             closing_rawtext = re.search(
                 rf"</{re.escape(tag)}(?=[\t\n\r\f />])[^>]*>",
                 source[rawtext_content_start:],
-                re.IGNORECASE,
+                re.IGNORECASE | re.ASCII,
             )
             if closing_rawtext is None:
                 return False
@@ -480,7 +480,7 @@ class _AnchorHrefParser(HTMLParser):
         rawtext_close_pending = bool(pending) and self.cdata_elem in {"script", "style"} and re.search(
             rf"</{re.escape(self.cdata_elem)}(?=[\t\n\r\f />])",
             buffered_input,
-            re.IGNORECASE,
+            re.IGNORECASE | re.ASCII,
         )
         comment_close_pending = self._comment_open and "-->" in buffered_input
         has_parse_threshold = hasattr(self, "_parse_threshold")
@@ -717,13 +717,15 @@ def _first_qna_sequence(
     initial_parser: _AnchorHrefParser | None = None,
     source_lines: list[str] | None = None,
 ) -> str | None:
-    """Return the first qna_seq in visible text or a link destination.
+    """Return qna_seq from the first visible HTTP(S) source URL in the section.
 
-    The full-document parse environment is reused when a comment closes and
-    its Markdown suffix is reparsed, preserving reference-link definitions.
-    HTML and Markdown events are collected in child-token order. Literal
-    code/pre state is checked at each token, not after the entire inline token.
-    The initial parser snapshot preserves HTML state opened in the H2 title.
+    The first URL identifies the primary source; later URLs may be cross-references
+    to related consultations and must not redefine the section identity. The
+    full-document parse environment is reused when a comment closes and its
+    Markdown suffix is reparsed, preserving reference-link definitions. HTML
+    and Markdown events are collected in child-token order. Literal code/pre
+    state is checked at each token. The initial parser snapshot preserves HTML
+    state opened in the H2 title.
     """
     parser = initial_parser.fork() if initial_parser is not None else _AnchorHrefParser()
     events: list[tuple[str, str]] = []
@@ -762,24 +764,16 @@ def _first_qna_sequence(
     parser.close()
     events.extend(parser.events[previous_count:])
 
-    pending_text = ""
     for kind, value in events:
-        if kind == "text":
-            pending_text += value
-            continue
-        if pending_text:
-            match = QNA_SEQUENCE.search(pending_text)
-            if match:
-                return match.group(1)
-            pending_text = ""
         if kind == "href":
-            match = QNA_SEQUENCE.search(value)
-            if match:
-                return match.group(1)
-    if pending_text:
-        match = QNA_SEQUENCE.search(pending_text)
-        if match:
-            return match.group(1)
+            if value.startswith(("http://", "https://")):
+                match = QNA_SEQUENCE.search(value)
+                return match.group(1) if match else None
+        elif kind == "text":
+            url_match = re.search(r"https?://[^\s<>]+", value)
+            if url_match:
+                match = QNA_SEQUENCE.search(url_match.group(0))
+                return match.group(1) if match else None
     return None
 
 
@@ -787,8 +781,9 @@ def qna_sequence_errors(ledger_text: str) -> list[str]:
     """Reject duplicate qna_seq values across canonical N-Q source entries.
 
     Section boundaries come from rendered CommonMark H2 tokens, not raw heading
-    text. The first visible qna_seq in each section identifies that source;
-    later mentions may be cross-references to related consultations. HTML
+    text. The first visible HTTP(S) URL in each section identifies its primary
+    source; later URLs may be cross-references to related consultations. A PDF
+    or other non-Q&A primary source therefore has no qna_seq identity. HTML
     state opened in a source heading is carried into that heading's body scan.
     """
     lines = _commonmark_lines(ledger_text)

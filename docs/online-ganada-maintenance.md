@@ -1929,8 +1929,8 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - [국립국어원 온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 20:26 KST 재확인 때 전체 **30,081건**을 표시했고 현재 첫 화면 최신 질문은 **qna_seq=339086–339077**이었다. 현재 첫 화면의 열 상세를 각각 열어 제목·질문 본문·답변 표시 영역을 읽었다. 질문일은 열 건 모두 **2026-11-30**이다. 이전 19:52 KST 확인의 마지막 행 339076도 이번에 다시 읽었으나 현재 첫 화면 행에는 포함되지 않는 이월 확인이다. 이 확인은 첫 화면 일부 조회이며 게시판 전수조사가 아니다. 목록은 최근 2년 내 자료만 공개한다고 안내한다.
 
 | qna_seq / URL | 정확한 제목 | 질문일 | 답변일 | 최초 직접 확인 | 이번 확인 | 읽은 범위·결과 |
-| [339086](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339086) | [재질문] 아주 오래전 | 2026-11-30 | 2026-11-23 (본문에 재수록된 2026-11-22 원질문); 2026-11-30 후속 답변 미표시 | 2026-11-30 20:26 KST | 2026-11-30 20:26 KST | 상세 174–184행; 11/30 질문은 ‘아주 어린아이’의 띄어쓰기 질문으로 답변 없음. 본문에 재수록된 11/22 원질문에는 11/23 답변이 ‘아주 오래전부터’를 설명하지만 새 질문의 답변으로 연결하지 않음 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [339086](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339086) | [재질문] 아주 오래전 | 2026-11-30 | 2026-11-23 (본문에 재수록된 2026-11-22 원질문); 2026-11-30 후속 답변 미표시 | 2026-11-30 20:26 KST | 2026-11-30 20:26 KST | 상세 174–184행; 11/30 질문은 ‘아주 어린아이’의 띄어쓰기 질문으로 답변 없음. 본문에 재수록된 11/22 원질문에는 11/23 답변이 ‘아주 오래전부터’를 설명하지만 새 질문의 답변으로 연결하지 않음 |
 | [339085](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339085) | '바쁘신 중에' | 2026-11-30 | 미표시 | 2026-11-30 19:52 KST | 2026-11-30 20:26 KST | 상세 174–192행, 질문 본문·답변 표시 영역; 답변 본문 없음 |
 | [339084](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339084) | [재질문] [재질문] [재질문] 실질형태소끼리 결합할때의 발음 | 2026-11-30 | 2026-11-25 (본문에 재수록된 2026-11-24 질문); 2026-11-30 후속 질문 답변 미표시 | 2026-11-30 19:52 KST | 2026-11-30 20:26 KST | 상세 174–197행, 11/12·11/18·11/24 질문과 11/13·11/20·11/25 답변 및 11/30 새 후속 질문; 11/25 답변은 본문 내 11/24 질문 뒤에 표시되고 11/30 질문에는 답변 없음 |
 | [339083](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339083) | 앰배서더 앰버서더 | 2026-11-30 | 미표시 | 2026-11-30 19:52 KST | 2026-11-30 20:26 KST | 상세 174–187행, 질문 본문·답변 표시 영역; 답변 본문 없음 |
@@ -1988,7 +1988,38 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 
 ## 2026-12-01 — PR #31 최신 head 검증 차단 기록
 
-- 최신 head 820ee3143fb7537eb10a982a357024d7168b145f의 Actions run [46461566304](https://github.com/ContextualWisdomLab/korean-writing-skills/actions/runs/46461566304)은 job 141998916421에서 실행 단계가 하나도 시작되지 않은 채 failure로 끝났다. GitHub Actions 페이지의 정확한 오류는 “The job was not started because your account is locked due to a billing issue.”이며 job steps와 logs URL도 제공되지 않았다. 결제 설정은 변경하지 않았다.
+- 최신 head 820ee3143fb7537eb10a982a357024d7168b145f의 Actions run [46461566304](https://github.com/ContextualWisdomLab/korean-writing-skills/actions/runs/46461566304)은 job 141998916421에서 failure로 끝났다. job steps와 logs URL은 제공되지 않았고, 별도 로그 다운로드는 404 BlobNotFound를 반환했다. 이 정보만으로 테스트 명령 실행 여부나 실패 원인을 확정하지 않는다.
 - 승인된 로컬 컨테이너는 Python 3.13.5 / uv 0.10.0이다. uv python install 3.14는 CPython 3.14.3 다운로드를 세 차례 재시도한 뒤 github.com DNS 해석 실패로 종료됐다. Python 3.14가 없는 상태에서 uv sync --locked --python 3.14나 3.14 전체 unittest를 실행하지 않았다.
 - Python 3.13.5에서 수정된 raw-text 정규식 코드 조각의 AST 구문 분석과 NBSP 구분자 회귀 정규식은 통과했다. 이는 전체 source-traceability 테스트나 CPython 3.14 pending-queue 동작의 검증이 아니다. 수정 파일의 공백·CR·충돌 표식 정적 스캔은 통과했지만 실제 git diff --check, skill_structure_test.py, source_traceability_test.py, public_hygiene_test.sh, Preview 패키징은 실행하지 못했다.
-- Devin Review check는 success 표시였으나 검토 페이지가 CSS preload 오류로 열리지 않아 실질적인 독립 내용 리뷰로 인정하지 않았다. 최신 head의 CodeRabbit 전체 리뷰도 아직 없다. 테스트 실행이 가능한 환경과 최신 head 실제 리뷰를 확보하기 전에는 일반 병합하지 않는다.
+- Devin Review check는 success 표시였으나 검토 페이지가 CSS preload 오류로 열리지 않아 실질적인 독립 내용 리뷰로 인정하지 않았다. 이후 CodeRabbit은 head `32ec2f09165b89edcf14db518c527647179fac81`에 실제 COMMENTED 리뷰를 제출했고, 2026-11-30 16:48:21Z에 여섯 개의 actionable inline 지적을 남겼다. check `142006736245`는 리뷰 완료를 표시했으며 CI 테스트 통과를 뜻하지 않는다. 이 지적은 새 head에서 수정했으므로 그 head의 새 리뷰가 필요하다.
+
+## 2026-12-01 03:09 KST — 온라인가나다 재열람·PR #31 리뷰 후속
+
+### 목록·상세 확인 범위
+
+- [국립국어원 온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 전체 **30,042건**, 첫 화면 **qna_seq=339094–339085**를 표시했다. 이 첫 화면의 상세 10건을 각각 열어 제목·질문 본문·답변 표시 영역을 직접 읽었다. 첫 화면 일부 확인이며 게시판 전수조사가 아니다. 최근 2년 자료만 공개한다는 목록 안내를 유지한다.
+- [339090 「[재질문] [재질문] 살구잎 / 살굿잎 / 살구 잎」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339090), qna_seq=339090: 질문일 2026-11-25·11-27·11-30, 답변일 2026-11-27·11-30. 최초 직접 확인 2026-12-01 00:25 KST, 재열람 01:03 KST, 이번 재열람 03:09 KST. 상세 174–196행의 제목·세 질문·두 답변 전체를 읽었다. 11/30 답변은 11/27 후속 질문에 대한 것이며, 같은 페이지 최상단 11/30 질문에는 답변 본문·답변일이 없다. 기존 N-Q57을 갱신하며 같은 qna_seq의 중복 항목은 만들지 않았다.
+- 11/30 답변은 한글 맞춤법 제30항의 같은 조건이 ‘포도+잎’과 ‘살구+잎’에 적용된다고 설명한다. 다만 ‘포돗잎’은 표준국어대사전 ‘장상맥’ 뜻풀이와 우리말샘 ‘포돗잎바구미’에서 확인된다고 답변이 전하는 반면, ‘살구+잎’의 사잇소리 실현·표기는 명확히 정해지지 않아 단정하기 어렵다고 한다. ‘볏잎’은 개별 표제어가 아니지만 ‘가위좀·나란히맥·메뚜기’ 뜻풀이에서 확인되고 별도 표준 발음은 제시되지 않는다고 설명한다. 사전 변경 확인 경로로 표준국어대사전의 분기별 ‘알립니다’와 우리말샘 개별 표제어의 ‘편집 이력’을 안내하지만 질문자가 말한 7월 수정일을 확인하지는 않는다. 이는 **개별 상담의 설명**으로 기록한다. 규정 제30항 원문은 이번 03:09 KST 재접근도 403 Forbidden이었고, 답변이 지시한 사전 항목도 직접 열지 못했다.
+- [339094 「[재질문] 부정칭 미지칭」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339094)은 질문일 2026-12-01, 답변 미표시. [339093 「'쥐다'와 '쥐이다'」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339093), [339092 「뉴스 기사 출처 표기 시 제목의 직접 인용 및 문장 부호 사용 문의」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339092), [339091 「시내를 관람 가능하다」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339091), [339089 「끝나가다 끝나 가다 무슨 차이가 있나요?」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339089), [339088 「한글 맞춤법 43항 잘문」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339088), [339087 「가장 적절하지 않은 것은?」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339087), [339085 「'바쁘신 중에'」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339085)은 질문일 2026-11-30, 답변 본문·답변일 미표시다. 이 여덟 건의 최초 직접 확인은 2026-12-01 01:31 KST, 이번 확인은 03:09 KST이며 상세의 표시된 질문 본문과 답변 영역을 읽었다.
+- [339086 「[재질문] 아주 오래전」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339086)은 질문일 2026-11-30, 최초 직접 확인 2026-11-30 20:26 KST, 이번 확인 2026-12-01 03:09 KST. 상세 174–184행에서 11/30 ‘아주 어린아이’ 후속 질문은 답변 미표시이며, 본문에 재수록된 11/22 원질문에 대한 11/23 답변은 ‘아주 오래전부터’를 설명한다. 이전 답변을 새 후속 질문의 답변으로 연결하지 않는다.
+
+### 수정 공지와 기존 인용 재열람
+
+- 수정 공지 [qna_seq=339063](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339063)은 2026-11-30 등록으로 기존 확인 기록에서 338686·337928의 고침을 표시한다. 이번 03:09 KST 공지 상세 재접근은 실패했으며 마지막 성공 직접 확인 2026-12-01 01:31 KST를 보존한다.
+- [338686 「본용언과 보조용언의 띄어쓰기」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338686)은 질문일 2026-11-19, 최초 답변일 2026-11-25, 이번 질문·답변·[고침] 전체 재열람 2026-12-01 03:09 KST. [고침]은 ‘말다’를 보조 동사로 정정하지만, 답변 2·3번의 제48항 인용은 그대로 남아 있다. N-WEB 제47항/제48항 직접 확인과의 상충은 해소되지 않았다.
+- [337928 「띄어쓰기(몇)」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337928)은 질문일 2026-11-02, 최초 답변일 2026-11-27, 이번 질문·답변·[고침] 전체 재열람 2026-12-01 03:09 KST. 정확한 수의 ‘몇’은 뒤 수량 표현과 띄고, ‘얼마 되지 않는 수’의 ‘몇’은 관형사로서 뒤 숫자와 붙인다는 고침의 조건을 유지한다. 이는 개별 상담의 정정이지 새 규정 발표가 아니다.
+- N-WEB 규정 페이지 재접근은 03:09 KST에도 403 Forbidden이었다. 2026-11-28 01:31 KST의 마지막 성공 직접 확인과 그 이후 접근 실패 이력을 보존한다.
+
+### PR #31 실제 리뷰·후속 수정
+
+- 리뷰 직전 head는 32ec2f09165b89edcf14db518c527647179fac81, base/main은 e6eda1432b938f0fa359e30aa35a225bc7276628이었다. CodeRabbit 실제 COMMENTED 리뷰는 2026-11-30 16:48:21Z에 해당 head를 대상으로 제출됐고, check 142006736245는 리뷰 완료(success)를 표시했다. 여섯 개의 actionable 지적은 (1) Actions 실행 여부를 steps 0·logs 404만으로 단정하지 말 것, (2) 339086 표 행을 머리행 아래로 이동, (3) LF 판정표 행 범위를 18–22로 수정, (4) raw-text 태그명 비교에 ASCII 대소문자 규칙 적용, (5) CPython 3.10의 HTMLParser 동작 차이를 반영, (6) 닫는 style 태그와 Markdown 참조 링크를 별도 블록으로 분리하는 것이다.
+- 별도 unverified 의견인 N-Q12는 실제 코드로 대조했다. N-Q12는 첫 원문 URL이 문장 부호 PDF이고 온라인가나다 상담이 아니다. 그러나 기존 중복 검사 함수는 섹션 안의 뒤쪽 qna_seq 교차 참조도 그 항목의 주 출처처럼 셌다. 중복 ID 판정을 첫 번째 가시 HTTP(S) 출처 URL로 제한하고, N-Q12 뒤에 N-Q10 교차 참조가 있어도 중복으로 오인하지 않는 회귀 테스트를 추가했다. 기존 N-Q4의 주 출처가 코드 예시 뒤에 오는 경우와 서로 다른 N-Q 항목의 실제 중복 탐지는 유지하도록 테스트한다.
+- 이 변경은 코드·회귀 테스트·출처 기록·평가 해시 범위 설명에 한정한다. SKILL.md 일반 행동 지침과 N-Q52/LF1–LF3 동결 입력·판정은 바꾸지 않았다.
+
+### 검증 한계와 다음 조건
+
+- 현재 Python 3.14 Actions run [46462291975](https://github.com/ContextualWisdomLab/korean-writing-skills/actions/runs/46462291975), job 142001484330은 failure, steps=null이며 로그 다운로드는 404 BlobNotFound였다. 이전 run [46461566304](https://github.com/ContextualWisdomLab/korean-writing-skills/actions/runs/46461566304), job 141998916421도 같은 형태다. 두 실행 모두 테스트 명령이 실행됐는지 또는 왜 실패했는지 확인할 증거가 없다. 로컬은 Python 3.13.5 / uv 0.10.0이고 GitHub 다운로드 호스트 DNS 오류로 Python 3.14 설치와 Git clone이 불가능했다.
+- 따라서 Python 3.14 uv locked 전체 unittest, skill_structure_test.py, source_traceability_test.py, public_hygiene_test.sh, 실제 git diff --check, Preview 패키징은 최신 head에서 통과 증거가 없다. Python 3.13.5의 제한된 격리 회귀는 전체 검증을 대체하지 않는다.
+- 관리 절차가 요구하는 N-20261126-malda ML1–ML5 독립 실행·별도 채점은 각각 0건이다. LF1–LF3도 설계만 있고 독립 실행·별도 채점은 0건이다. Notion enabled Skills는 빈 목록이며, 독립 실행자를 찾기 위한 Notion Custom Agents 검색은 Business plan 이상 권한을 요구해 실행되지 않았다. CodeRabbit 정적 리뷰는 행동 평가의 독립 실행·채점을 대체하지 않는다.
+- PR #31은 새 head의 실제 리뷰·필수 검증·독립 행동 평가를 모두 확보하기 전까지 병합하지 않는다. PR #29의 별도 작업은 계속 보존하며 수정하지 않는다.
+

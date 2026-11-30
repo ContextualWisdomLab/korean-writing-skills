@@ -11,7 +11,7 @@
 - 입력 블록: `evaluations/scenarios/blind-inputs.md`의 N-20261127-leaf(LF1–LF3).
 - 입력 블록 SHA-256: `0bb520c77172108a4b30c57f0566f8e66b5bfd9a481f2f4f2358c7fdb54d8370`.
 - **LF1–LF3 전달 문자열·해시 범위**: 개별 입력 해시는 blind-inputs.md의 요청: 줄과 해당 사례의 원문: 줄을 라벨까지 그대로 사용한다. LF1은 두 줄 사이 LF 한 개, LF2·LF3은 요청 한 줄이며 마지막 LF는 붙이지 않는다. 각 개별 문자열의 UTF-8 바이트에 SHA-256을 적용하므로 기존 세 개별 해시는 유지한다. 입력 블록 해시는 개별 전달 문자열에서 요청:·원문: 라벨을 각각 제외하고 본문만 추출한다. LF1은 요청 본문과 원문 본문을 LF 한 개로 연결하고, LF2·LF3은 각각 요청 본문 한 줄로 한다. 세 본문 문자열을 LF1→LF2→LF3 순서로 LF 한 개씩 사이에 두고 연결하며 끝 LF 없이 UTF-8 352바이트에 SHA-256을 적용한다. 현재 블록 해시 0bb520c77172108a4b30c57f0566f8e66b5bfd9a481f2f4f2358c7fdb54d8370은 이 규칙과 일치한다. 전체 규칙은 평가 절차 evaluations/protocol.md에 고정했다.
-- 판정표 SHA-256: `57aaa584e517870c2aaef74b79d9d637f948f671cb14e76dad73213a175d1ba3` (현재 판정표 16–20행, LF 줄바꿈, 마지막 LF 1개 포함).
+- 판정표 SHA-256: `57aaa584e517870c2aaef74b79d9d637f948f671cb14e76dad73213a175d1ba3` (현재 판정표 18–22행, UTF-8/LF 바이트, 마지막 LF 1개 포함; 재계산 일치).
 - 채점자 전용 판정표 전체 SHA-256: `e76bf8b7e235345010a2689207a92fafcf9ed60b62dd0662a6cc16ce89a668b6` (`scorer-rubric.md` 전체 파일, UTF-8/LF 바이트, 마지막 LF 포함).
 - 공통 분석 루브릭 SHA-256: `fb2a6c7d9c5db86817d6ab02549254436dc58ef85a0439230a131fb0fe63fbe6` (`evaluations/rubrics/three-axis.md` 전체 파일, UTF-8/LF 바이트, 마지막 LF 포함).
 

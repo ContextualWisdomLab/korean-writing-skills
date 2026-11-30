@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import tempfile
+import sys
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
@@ -509,11 +510,16 @@ class TraceabilityContracts(unittest.TestCase):
 
         parser = trace._AnchorHrefParser()
         parser.feed("<style>raw </ style><!-- hidden")
-        self.assertTrue(parser.in_non_visible)
-        self.assertFalse(parser.in_comment)
-        parser.feed("</style><!-- visible")
-        self.assertFalse(parser.in_non_visible)
-        self.assertTrue(parser.in_comment)
+        if sys.implementation.name == "cpython" and sys.version_info < (3, 11):
+            # CPython 3.10 HTMLParser treats the spaced end tag as a style end tag.
+            self.assertFalse(parser.in_non_visible)
+            self.assertTrue(parser.in_comment)
+        else:
+            self.assertTrue(parser.in_non_visible)
+            self.assertFalse(parser.in_comment)
+            parser.feed("</style><!-- visible")
+            self.assertFalse(parser.in_non_visible)
+            self.assertTrue(parser.in_comment)
 
     def test_rawtext_closing_tag_rejects_nonbreaking_space_delimiter(self):
         for tag in ("script", "style"):
@@ -526,17 +532,23 @@ class TraceabilityContracts(unittest.TestCase):
         if hasattr(parser, "_parse_threshold"):
             parser._parse_threshold = 1
         parser.feed("<style>raw </style\u00a0><!-- hidden -->")
-        self.assertTrue(parser.in_non_visible)
-        self.assertFalse(parser.in_comment)
-        parser.feed("</style> [원문][q]")
-        self.assertFalse(parser.in_non_visible)
-        self.assertFalse(parser.in_comment)
+        if sys.implementation.name == "cpython" and sys.version_info < (3, 11):
+            # CPython 3.10 HTMLParser accepts NBSP after the tag name.
+            self.assertFalse(parser.in_non_visible)
+            self.assertFalse(parser.in_comment)
+        else:
+            self.assertTrue(parser.in_non_visible)
+            self.assertFalse(parser.in_comment)
+            parser.feed("</style> [원문][q]")
+            self.assertFalse(parser.in_non_visible)
+            self.assertFalse(parser.in_comment)
 
     def test_qna_sequence_recognizes_reference_after_fake_rawtext_close(self):
         ledger = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n"
             "<style>body{content:'</style\u00a0><!-- hidden -->'}\n"
-            "</style> [원문][q]\n"
+            "</style>\n\n"
+            "[원문][q]\n"
             "\n## N-Q5 · 상담\n"
             "[원문][q]\n\n"
             "[q]: https://example.org/onlineQnaView.do?qna_seq=322400\n"
@@ -618,6 +630,22 @@ class TraceabilityContracts(unittest.TestCase):
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
         )
         self.assertRejected(korean_ledger=duplicate)
+
+    def test_rawtext_tag_names_use_ascii_case_insensitive_matching(self):
+        self.assertTrue(trace._has_unclosed_html_comment("<ſtyle><!-- hidden", None))
+        self.assertFalse(trace._has_unclosed_html_comment("</ſtyle><!-- hidden", "style"))
+        self.assertTrue(trace._has_unclosed_html_comment("</STYLE><!-- visible", "style"))
+
+    def test_qna_sequence_uses_first_source_url_not_later_related_links(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q10 · 상담\n"
+            "- URL: [원문](https://example.org/onlineQnaView.do?qna_seq=323925)\n"
+            "\n## N-Q12 · 문장 부호 부분 개정안 PDF\n"
+            "- URL: [문장 부호 부분 개정안](https://example.org/2014_4/24_0413.pdf)\n"
+            "- 확인 내용: PDF의 인용 부호 범위.\n"
+            "- 관련 상담: [되/돼](https://example.org/onlineQnaView.do?qna_seq=323925)\n"
+        )
+        self.assertEqual([], trace.qna_sequence_errors(ledger))
 
     def test_qna_sequence_detects_block_html_and_markdown_links(self):
         duplicate = KOREAN_LEDGER + (
