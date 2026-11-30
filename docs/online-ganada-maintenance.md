@@ -1968,3 +1968,10 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - tests/source_traceability_test.py에서 raw-text 종료 태그의 슬래시 뒤 공백 허용을 제거하고, Python 3.14 HTMLParser pending queue에 comment-close marker가 남은 경우 threshold를 임시로 낮춰 주석 종료와 뒤따르는 HTML/Markdown 이벤트를 순서대로 처리한 뒤 원래 threshold를 복구하도록 했다. tests/test_source_traceability.py에는 짧은 주석의 reference-link 문서 환경과 긴 주석의 HTML anchor 이벤트 순서를 각각 검증하는 회귀를 추가했다. code/comment 경계는 별도 테스트로 분리했다.
 - Python 3.14 Actions run 46406983540, job 141808968340은 3초 후 failure, steps 0, logs endpoint 404였다. 이는 테스트 assertion 실패나 테스트 실행의 증거가 아니다. 이 컨테이너의 git ls-remote와 uv python install 3.14는 모두 github.com DNS 해석 실패로 종료됐다. 확인된 로컬 런타임은 Python 3.13.5 / uv 0.10.0이다.
 - 따라서 Python 3.14 uv locked 전체 unittest, skill_structure_test.py, source_traceability_test.py, public_hygiene_test.sh, 실제 git diff --check, preview 패키징은 새 head에서 아직 실행·통과 증거가 없다. 독립 행동 평가 ML1–ML5 등도 별도 실행·채점 0건이다. SKILL.md 일반 행동 지침은 변경하지 않았다. PR #31은 새 head의 checks와 독립 평가가 확보되기 전 일반 병합하지 않는다.
+
+### Post-commit verification (2026-11-30 20:26 KST)
+
+- PR #31의 새 head는 75f9394b13fb2eadef920fee5d0ebc874ff014a5, base main은 e6eda1432b938f0fa359e30aa35a225bc7276628이다. CodeRabbit check 141826102842는 skipped이며 새 head의 제출 리뷰는 없다. 마지막 실제 내용 리뷰는 parent 44e5ea0d 대상 2026-11-30 11:21:49Z(20:21:49 KST) 제출분이다. 다섯 지적은 수정했고 inline thread는 216/216 resolved다.
+- Python 3.14 workflow run 46412228876의 최초 job 141825796716은 failure, steps=null, logs_url=null이었다. 한 차례 재실행 후 job 141827049213도 failure, steps=null, logs_url=null로 끝났다. 두 job 모두 로그 다운로드는 404 BlobNotFound였으므로 테스트 명령 실행이나 assertion 결과가 없다.
+- 로컬 git ls-remote와 uv python install 3.14는 github.com DNS 해석 실패로 종료됐다. 확인 가능한 런타임은 Python 3.13.5 / uv 0.10.0이며 Python 3.14 locked unittest, skill_structure_test.py, source_traceability_test.py, public_hygiene_test.sh, 실제 git diff --check, preview 패키징은 실행·통과 증거가 없다.
+- 현재 PR #31은 Open·mergeable=true·merged=false이며 병합 SHA가 없다. 다음 유효 CodeRabbit 요청은 21:21:49 KST 이후 현재 head를 다시 읽고 한 번만 판단한다. PR #29는 별도 Open 후속 작업으로 보존했다.
