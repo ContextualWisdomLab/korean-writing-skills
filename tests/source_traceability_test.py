@@ -373,7 +373,7 @@ def _has_unclosed_html_comment(source: str, cdata_elem: str | None = None) -> bo
     """Find an unfinished comment in unparsed input, excluding script/style raw text."""
     if cdata_elem in {"script", "style"}:
         closing_rawtext = re.search(
-            rf"</{re.escape(cdata_elem)}(?=[\t\n\r\f />])[^>]*>, source, re.IGNORECASE
+            rf"</{re.escape(cdata_elem)}(?=[\t\n\r\f />])[^>]*>", source, re.IGNORECASE
         )
         if closing_rawtext is None:
             return False
@@ -388,7 +388,7 @@ def _has_unclosed_html_comment(source: str, cdata_elem: str | None = None) -> bo
             tag = rawtext_start.group(1)
             rawtext_content_start = cursor + rawtext_start.end()
             closing_rawtext = re.search(
-                rf"</{re.escape(tag)}(?=[\t\n\r\f />])[^>]*>,
+                rf"</{re.escape(tag)}(?=[\t\n\r\f />])[^>]*>",
                 source[rawtext_content_start:],
                 re.IGNORECASE,
             )
@@ -478,7 +478,7 @@ class _AnchorHrefParser(HTMLParser):
         pending_text = "".join(pending or ())
         buffered_input = self.rawdata + pending_text + data
         rawtext_close_pending = bool(pending) and self.cdata_elem in {"script", "style"} and re.search(
-            rf"</{re.escape(self.cdata_elem)}(?=[\t\n\r\f />]),
+            rf"</{re.escape(self.cdata_elem)}(?=[\t\n\r\f />])",
             buffered_input,
             re.IGNORECASE,
         )

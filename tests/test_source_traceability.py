@@ -575,6 +575,7 @@ class TraceabilityContracts(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "forced feed failure"):
                 parser.feed("-->")
         self.assertEqual(previous_threshold, parser._parse_threshold)
+
     def test_qna_sequence_ignores_h2_inside_html_code_block(self):
         ledger = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n"
