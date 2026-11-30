@@ -719,12 +719,14 @@ def _first_qna_sequence(
 ) -> str | None:
     """Return qna_seq from the first visible HTTP(S) source URL in the section.
 
-    The first URL identifies the primary source; later URLs may be cross-references
-    to related consultations and must not redefine the section identity. The
-    full-document parse environment is reused when a comment closes and its
-    Markdown suffix is reparsed, preserving reference-link definitions. HTML
-    and Markdown events are collected in child-token order. Literal code/pre
-    state is checked at each token. The initial parser snapshot preserves HTML
+    The first complete visible HTTP(S) URL identifies the primary source;
+    later URLs may be cross-references and must not redefine the section
+    identity. Bare qna_seq text and query-only fragments are not source URLs.
+    Adjacent visible-text events are joined only within the same HTML/Markdown
+    boundary so a URL split by inline tags remains detectable. The full-document
+    parse environment is reused when a comment closes and its Markdown suffix
+    is reparsed, preserving reference-link definitions. Literal code/pre state
+    is checked at each token, and the initial parser snapshot preserves HTML
     state opened in the H2 title.
     """
     parser = initial_parser.fork() if initial_parser is not None else _AnchorHrefParser()
@@ -764,17 +766,33 @@ def _first_qna_sequence(
     parser.close()
     events.extend(parser.events[previous_count:])
 
+    text_parts: list[str] = []
+
+    def consume_visible_text() -> tuple[bool, str | None]:
+        visible_text = "".join(text_parts)
+        text_parts.clear()
+        url_match = re.search(r"https?://[^\s<>]+", visible_text)
+        if url_match is None:
+            return False, None
+        match = QNA_SEQUENCE.search(url_match.group(0))
+        return True, match.group(1) if match else None
+
     for kind, value in events:
-        if kind == "href":
+        if kind == "text":
+            text_parts.append(value)
+        elif kind == "boundary":
+            found, sequence = consume_visible_text()
+            if found:
+                return sequence
+        elif kind == "href":
+            found, sequence = consume_visible_text()
+            if found:
+                return sequence
             if value.startswith(("http://", "https://")):
                 match = QNA_SEQUENCE.search(value)
                 return match.group(1) if match else None
-        elif kind == "text":
-            url_match = re.search(r"https?://[^\s<>]+", value)
-            if url_match:
-                match = QNA_SEQUENCE.search(url_match.group(0))
-                return match.group(1) if match else None
-    return None
+    found, sequence = consume_visible_text()
+    return sequence if found else None
 
 
 def qna_sequence_errors(ledger_text: str) -> list[str]:
