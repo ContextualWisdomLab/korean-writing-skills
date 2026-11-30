@@ -2000,7 +2000,8 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - [국립국어원 온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 전체 **30,042건**, 첫 화면 **qna_seq=339094–339085**를 표시했다. 이 첫 화면의 상세 10건을 각각 열어 제목·질문 본문·답변 표시 영역을 직접 읽었다. 첫 화면 일부 확인이며 게시판 전수조사가 아니다. 최근 2년 자료만 공개한다는 목록 안내를 유지한다.
 - [339090 「[재질문] [재질문] 살구잎 / 살굿잎 / 살구 잎」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339090), qna_seq=339090: 질문일 2026-11-25·11-27·11-30, 답변일 2026-11-27·11-30. 최초 직접 확인 2026-12-01 00:25 KST, 재열람 01:03 KST, 이번 재열람 03:09 KST. 상세 174–196행의 제목·세 질문·두 답변 전체를 읽었다. 11/30 답변은 11/27 후속 질문에 대한 것이며, 같은 페이지 최상단 11/30 질문에는 답변 본문·답변일이 없다. 기존 N-Q57을 갱신하며 같은 qna_seq의 중복 항목은 만들지 않았다.
 - 11/30 답변은 한글 맞춤법 제30항의 같은 조건이 ‘포도+잎’과 ‘살구+잎’에 적용된다고 설명한다. 다만 ‘포돗잎’은 표준국어대사전 ‘장상맥’ 뜻풀이와 우리말샘 ‘포돗잎바구미’에서 확인된다고 답변이 전하는 반면, ‘살구+잎’의 사잇소리 실현·표기는 명확히 정해지지 않아 단정하기 어렵다고 한다. ‘볏잎’은 개별 표제어가 아니지만 ‘가위좀·나란히맥·메뚜기’ 뜻풀이에서 확인되고 별도 표준 발음은 제시되지 않는다고 설명한다. 사전 변경 확인 경로로 표준국어대사전의 분기별 ‘알립니다’와 우리말샘 개별 표제어의 ‘편집 이력’을 안내하지만 질문자가 말한 7월 수정일을 확인하지는 않는다. 이는 **개별 상담의 설명**으로 기록한다. 규정 제30항 원문은 이번 03:09 KST 재접근도 403 Forbidden이었고, 답변이 지시한 사전 항목도 직접 열지 못했다.
-- [339094 「[재질문] 부정칭 미지칭」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339094)은 질문일 2026-12-01, 답변 미표시. [339093 「'쥐다'와 '쥐이다'」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339093), [339092 「뉴스 기사 출처 표기 시 제목의 직접 인용 및 문장 부호 사용 문의」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339092), [339091 「시내를 관람 가능하다」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339091), [339089 「끝나가다 끝나 가다 무슨 차이가 있나요?」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339089), [339088 「한글 맞춤법 43항 잘문」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339088), [339087 「가장 적절하지 않은 것은?」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339087), [339085 「'바쁘신 중에'」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339085)은 질문일 2026-11-30, 답변 본문·답변일 미표시다. 이 여덟 건의 최초 직접 확인은 2026-12-01 01:31 KST, 이번 확인은 03:09 KST이며 상세의 표시된 질문 본문과 답변 영역을 읽었다.
+- [339094 「[재질문] 부정칭 미지칭」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339094)은 질문일 2026-12-01, 답변 미표시. [339093 「'쥐다'와 '쥐이다'」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339093), [339092 「뉴스 기사 출처 표기 시 제목의 직접 인용 및 문장 부호 사용 문의」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339092), [339091 「시내를 관람 가능하다」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339091), [339089 「끝나가다 끝나 가다 무슨 차이가 있나요?」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339089), [339088 「한글 맞춤법 43항 잘문」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339088), [339087 「가장 적절하지 않은 것은?」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339087)은 질문일 2026-11-30, 답변 본문·답변일 미표시다. 이 일곱 건의 최초 직접 확인은 2026-12-01 01:31 KST, 이번 재열람은 03:09 KST이며 상세의 표시된 질문 본문과 답변 표시 영역을 읽었다.
+- [339085 「'바쁘신 중에'」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339085)은 질문일 2026-11-30, 답변 본문·답변일 미표시다. 최초 직접 확인은 **2026-11-30 19:52 KST**, 재열람은 **20:26 KST, 2026-12-01 01:31 KST, 03:09 KST**다. 이 게시물은 앞의 일곱 건과 최초 확인 시각이 다르므로 같은 묶음의 01:31 KST 최초 확인으로 세지 않는다.
 - [339086 「[재질문] 아주 오래전」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339086)은 질문일 2026-11-30, 최초 직접 확인 2026-11-30 20:26 KST, 이번 확인 2026-12-01 03:09 KST. 상세 174–184행에서 11/30 ‘아주 어린아이’ 후속 질문은 답변 미표시이며, 본문에 재수록된 11/22 원질문에 대한 11/23 답변은 ‘아주 오래전부터’를 설명한다. 이전 답변을 새 후속 질문의 답변으로 연결하지 않는다.
 
 ### 수정 공지와 기존 인용 재열람
@@ -2023,3 +2024,44 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - 관리 절차가 요구하는 N-20261126-malda ML1–ML5 독립 실행·별도 채점은 각각 0건이다. LF1–LF3도 설계만 있고 독립 실행·별도 채점은 0건이다. Notion enabled Skills는 빈 목록이며, 독립 실행자를 찾기 위한 Notion Custom Agents 검색은 Business plan 이상 권한을 요구해 실행되지 않았다. CodeRabbit 정적 리뷰는 행동 평가의 독립 실행·채점을 대체하지 않는다.
 - PR #31은 새 head의 실제 리뷰·필수 검증·독립 행동 평가를 모두 확보하기 전까지 병합하지 않는다. PR #29의 별도 작업은 계속 보존하며 수정하지 않는다.
 
+
+
+## 2026-12-01 05:06 KST — 최신 목록·정정 공지·공식 해설 재확인, PR #31 리뷰 지적 수정
+
+### 목록·상세 확인 범위
+
+- [국립국어원 온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 전체 **30,044건**, 첫 화면 최신 10행 **qna_seq=339096–339087**을 표시했다. 각 상세의 제목·표시된 질문 본문·답변 영역을 직접 읽었다. 최근 2년 자료만 공개한다는 목록 안내가 표시된다. 이 첫 화면 10건의 선택 확인이며 게시판 전수조사가 아니다.
+
+| qna_seq / 원문 | 정확한 제목 | 질문일 | 답변일 | 최초 직접 확인 | 이번 확인 | 읽은 범위·상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [339096](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339096) | OO선생님 | 2026-12-01 | 미표시 | 2026-12-01 05:06 KST | 2026-12-01 05:06 KST | 상세 175–182행; 질문 본문, 답변 미표시 |
+| [339095](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339095) | 친화는 親和가 옳다 | 2026-12-01 | 미표시 | 2026-12-01 05:06 KST | 2026-12-01 05:06 KST | 상세 175–194행; 질문 본문, 답변 미표시; 질문자의 한자 표기 주장은 답변 근거로 채택하지 않음 |
+| [339094](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339094) | [재질문] 부정칭 미지칭 | 2026-12-01 | 미표시 | 2026-12-01 01:31 KST | 2026-12-01 05:06 KST | 상세 175–187행; 질문 본문, 답변 미표시 |
+| [339093](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339093) | '쥐다'와 '쥐이다' | 2026-11-30 | 미표시 | 2026-12-01 01:31 KST | 2026-12-01 05:06 KST | 상세 175–187행; 질문 본문, 답변 미표시 |
+| [339092](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339092) | 뉴스 기사 출처 표기 시 제목의 직접 인용 및 문장 부호 사용 문의 | 2026-11-30 | 미표시 | 2026-12-01 01:31 KST | 2026-12-01 05:06 KST | 상세 175–190행; 질문 본문, 답변 미표시 |
+| [339091](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339091) | 시내를 관람 가능하다 | 2026-11-30 | 미표시 | 2026-12-01 01:31 KST | 2026-12-01 05:06 KST | 상세 175–183행; 질문 본문, 답변 미표시 |
+| [339090](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339090) | [재질문] [재질문] 살구잎 / 살굿잎 / 살구 잎 | 2026-11-25·11-27·11-30 | 2026-11-27·11-30 | 2026-12-01 00:25 KST | 2026-12-01 05:06 KST | 상세 174–196행; 11/30 답변은 11/27 후속 질문에 대한 것이며 최상단 11/30 질문은 미답변; 기존 N-Q57 갱신 |
+| [339089](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339089) | 끝나가다 끝나 가다 무슨 차이가 있나요? | 2026-11-30 | 미표시 | 2026-12-01 01:31 KST | 2026-12-01 05:06 KST | 상세 175–179행; 질문 본문, 답변 미표시 |
+| [339088](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339088) | 한글 맞춤법 43항 잘문 | 2026-11-30 | 미표시 | 2026-12-01 01:31 KST | 2026-12-01 05:06 KST | 상세 175–181행; 질문 본문, 답변 미표시 |
+| [339087](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339087) | 가장 적절하지 않은 것은? | 2026-11-30 | 미표시 | 2026-12-01 01:31 KST | 2026-12-01 05:06 KST | 상세 175–183행; 질문 본문, 답변 미표시 |
+
+### 수정 공지·기존 답변과 공식 해설 대조
+
+- [수정 공지 339063](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339063), 제목 「[11.23.~29. 온라인가나다 답변 수정 사항 등 공지」, 등록일 **2026-11-30**, 상세 175–189행을 직접 읽었다. 공지는 [338686](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338686)의 [고침] 처리 시각 **2026-11-25 21:03:33**, [337928](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337928)의 [고침] 처리 시각 **2026-11-27 19:39:11**을 표시한다. 이는 공지 등록일·답변일·처리 시각을 구별한 기록이다.
+- [338686 「본용언과 보조용언의 띄어쓰기」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338686)은 질문일 2026-11-19, 최초 답변일 2026-11-25, [고침] 처리 시각 2026-11-25 21:03:33이다. 상세 174–216행의 질문·최초 답변·[고침] 전체를 읽었다. [고침]은 ‘말다’를 보조 동사로 바로잡지만 2·3번의 제48항 인용은 그대로 남아 있다.
+- [337928 「띄어쓰기(몇)」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337928)은 질문일 2026-11-02, 최초 답변일 2026-11-27, [고침] 처리 시각 2026-11-27 19:39:11이다. 상세 174–216행의 질문·최초 답변·[고침] 전체를 읽었다. 정확한 수의 ‘몇’은 뒤 수량 표현과 띄고, ‘얼마 되지 않는 수’의 ‘몇’은 관형사로서 뒤 숫자와 붙인다는 조건을 유지한다.
+- 별도 [국립국어원 「한글 맞춤법·표준어 규정 해설」 공식 PDF](https://www.korean.go.kr/common/download.do;front=FF04D10EA5BADCEB9D64D133D4888168?c_file_name=0528a905-2eb3-4c5a-978c-f424dd6a6c47_0.pdf&file_path=reportData&o_file_name=한글맞춤법+표준어규정+해설.pdf)을 2026-12-01 05:06 KST 직접 열어 파일 페이지 110–115(인쇄 쪽수 109–114)의 제47항·제48항 본문·해설을 읽었다. 표지 메타데이터는 `국립국어원 2018-01-08`, 발간 등록 번호 `11-1371028-000712-01`, 머리말 서명일 `2018-12-21`이다. 공식 해설은 제47항을 보조 용언 띄어쓰기, 제48항을 성명·호칭어·관직명 표기로 구분한다. 따라서 338686의 2·3번 제48항 인용은 공식 해설과 상충한다. 이는 개별 상담 답변에 남은 조항 번호 오류이며 새 규정 발표가 아니다.
+- 현행 규범 포털 HTML [한글 맞춤법](https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001&regltn_no=346)은 이번 2026-12-01 05:06 KST 재접근에서 **403 Forbidden**이었다. 포털 화면의 마지막 성공 직접 재열람 2026-11-28 01:31 KST는 보존한다. 공식 해설 PDF의 성공을 현행 포털 HTML이나 관보 원파일·전체 개정 연혁 확인으로 확대하지 않는다.
+- 새 답변이 표시된 질문은 이번 선택 범위에서 확인되지 않았다. 339096·339095·339094 등 미답변 질문과 질문자 주장은 근거로 쓰지 않았고, 같은 qna_seq=339090의 기존 N-Q57을 갱신했다. 새 source ID나 일반 `SKILL.md` 행동 규칙은 추가하지 않았다.
+
+### PR #31 리뷰 지적 반영
+
+- CodeRabbit의 실제 COMMENTED 리뷰는 parent head `80b664af0f94c07b9a0de92b1a480ddbf76748ca`를 대상으로 2026-11-30 18:47:34Z 제출되었고 actionable 지적 3건을 남겼다. (1) 첫 출처 식별은 완전한 HTTP(S) URL에만 한정하고 `boundary`/`href` 사이 인접 텍스트 이벤트를 합쳐 inline tag로 분리된 URL을 처리, (2) naked `qna_seq=` 및 `?qna_seq=`만 있는 거부 기대 fixture를 완전한 HTTP(S) URL 기준으로 수정, (3) 339085를 이전 8건 묶음에서 분리해 최초 직접 확인 2026-11-30 19:52 KST와 후속 재열람 시각을 구별했다.
+- 코드 변경은 첫 HTTP(S) URL의 순서, `href` 우선 순서, 첫 URL이 PDF일 때 뒤의 상담 링크로 섹션 ID를 바꾸지 않는 동작을 보존하도록 제한했다. 새 회귀는 naked sequence/query-only 텍스트를 출처로 취급하지 않는 경우와 inline HTML 태그 사이에 분리된 완전한 URL을 포함한다.
+- 이 변경은 출처 ID 파서의 정체성 기준과 테스트 fixture를 바로잡은 것이며, `SKILL.md`의 문장 교정 행동 지침은 바꾸지 않았다. 고정된 행동 평가 입력·기준을 변경하지 않았고 독립 평가 결과를 새로 주장하지 않는다.
+
+### 검증·병합 상태
+
+- 로컬 컨테이너는 Python 3.13.5 / uv 0.10.0이다. `uv python install 3.14`는 CPython 3.14.3 다운로드를 세 차례 재시도한 뒤 `github.com` DNS 조회의 `Temporary failure in name resolution`으로 실패했다. Python 3.14가 없는 상태에서 `uv sync --locked --python 3.14`와 전체 unittest를 실행하지 않았다.
+- 새 head에서 필수 전체 unittest, `skill_structure_test.py`, `source_traceability_test.py`, `public_hygiene_test.sh`, 실제 `git diff --check`, Preview 패키징, 독립 행동 평가의 통과 증거는 아직 없다. GitHub Actions 재실행은 새 head에서 확인하며, steps가 비어 있거나 로그 404인 경우 테스트 실패·성공 어느 쪽으로도 계산하지 않는다.
+- 최신 head에 대한 새 실제 독립 리뷰와 검사 완료 뒤에만 head/base/reviews/Checks를 직전 재조회하고 `expected_head_sha` 일반 병합을 시도한다. PR #29는 별도 작업으로 보존한다.
