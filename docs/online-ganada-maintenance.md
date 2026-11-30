@@ -1985,3 +1985,10 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - **이력 시각 정정**: 이전 관리 기록의 qna_seq=339061–339055 두 재열람 표에서 최초 확인 시각을 05:35로 잘못 적은 14개 행을 **05:07 KST**로 고쳤다. 05:35와 07:31은 각 표의 재열람 시각으로 보존한다. 최초 확인과 재열람을 분리한다.
 - **PR #31 실제 리뷰 반영**: CodeRabbit의 최신 실제 제출 리뷰는 head a0fe2b82112b8d7522568a1eb62260040eac5d63를 대상으로 했고 8개 inline 지적을 남겼다. 이 변경은 (1) 339061–339055 최초 확인 시각, (2) DQ5 기대 행동 해시 대상, (3) LF 판정표·공통 분석 루브릭의 전체 파일 해시, (4) 별도 채점자용 기준 전달 경로, (5) N-Q56 예문 귀속, (6) CPython HTMLParser의 raw-text 종료 구분자, (7) source_traceability_test.py 구문 오류, (8) 성공한 feed 뒤 임계값 보존과 예외 시 복구를 수정한다. 별도 unverified 의견인 ‘한 사례가 여러 문장을 요청한다’는 항목은 각 사례가 하나의 완전한 입력이며 그 입력 안에 여러 문장이 있을 수 있으므로 프로토콜 위반으로 확인되지 않아 수정하지 않았다.
 - **지침·평가 경계**: SKILL.md 일반 행동 지침은 변경하지 않았다. N-Q57은 기존 LF1–LF3 동결 입력·판정 기준을 소급 변경하지 않는 후속 근거다. 새 독립 실행·채점 결과를 만들지 않았고 기존 설계 상태를 성공으로 바꾸지 않는다. Python 3.14 locked 전체 검사·구조·출처·공개 위생·패키징은 새 head의 실제 Actions 결과를 확인해야 한다.
+
+## 2026-12-01 — PR #31 최신 head 검증 차단 기록
+
+- 최신 head 820ee3143fb7537eb10a982a357024d7168b145f의 Actions run [46461566304](https://github.com/ContextualWisdomLab/korean-writing-skills/actions/runs/46461566304)은 job 141998916421에서 실행 단계가 하나도 시작되지 않은 채 failure로 끝났다. GitHub Actions 페이지의 정확한 오류는 “The job was not started because your account is locked due to a billing issue.”이며 job steps와 logs URL도 제공되지 않았다. 결제 설정은 변경하지 않았다.
+- 승인된 로컬 컨테이너는 Python 3.13.5 / uv 0.10.0이다. uv python install 3.14는 CPython 3.14.3 다운로드를 세 차례 재시도한 뒤 github.com DNS 해석 실패로 종료됐다. Python 3.14가 없는 상태에서 uv sync --locked --python 3.14나 3.14 전체 unittest를 실행하지 않았다.
+- Python 3.13.5에서 수정된 raw-text 정규식 코드 조각의 AST 구문 분석과 NBSP 구분자 회귀 정규식은 통과했다. 이는 전체 source-traceability 테스트나 CPython 3.14 pending-queue 동작의 검증이 아니다. 수정 파일의 공백·CR·충돌 표식 정적 스캔은 통과했지만 실제 git diff --check, skill_structure_test.py, source_traceability_test.py, public_hygiene_test.sh, Preview 패키징은 실행하지 못했다.
+- Devin Review check는 success 표시였으나 검토 페이지가 CSS preload 오류로 열리지 않아 실질적인 독립 내용 리뷰로 인정하지 않았다. 최신 head의 CodeRabbit 전체 리뷰도 아직 없다. 테스트 실행이 가능한 환경과 최신 head 실제 리뷰를 확보하기 전에는 일반 병합하지 않는다.
