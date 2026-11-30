@@ -408,7 +408,7 @@ class TraceabilityContracts(unittest.TestCase):
     def test_qna_sequence_scans_entity_decoded_suffix_after_open_comment_block(self):
         ledger = KOREAN_LEDGER + (
             "\n## N-Q4 · 실제 상담\n"
-            "<div><!--\n\n--></div> qna_seq&#61;322400\n"
+            "<div><!--\n\n--></div> https://example.org/onlineQnaView.do?qna_seq&#61;322400\n"
             "\n## N-Q5 · 실제 상담\n"
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
         )
@@ -416,6 +416,32 @@ class TraceabilityContracts(unittest.TestCase):
         self.assertEqual(1, len(errors))
         self.assertIn("duplicate qna_seq 322400 in N-Q5", errors[0])
         self.assertIn("first defined in N-Q4", errors[0])
+
+    def test_qna_sequence_treats_http_scheme_as_ascii_case_insensitive(self):
+        for first_scheme, second_scheme in (
+            ("https", "HTTPS"),
+            ("HTTP", "http"),
+            ("HtTpS", "hTtPs"),
+        ):
+            with self.subTest(first_scheme=first_scheme, second_scheme=second_scheme):
+                first_url = f"{first_scheme}://example.org/onlineQnaView.do?qna_seq=322400"
+                second_url = f"{second_scheme}://example.org/onlineQnaView.do?qna_seq=322400"
+
+                visible_urls = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 상담\n"
+                    f"- URL: {first_url}\n"
+                    "\n## N-Q5 · 상담\n"
+                    f"- URL: {second_url}\n"
+                )
+                self.assertRejected(korean_ledger=visible_urls)
+
+                href_urls = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 상담\n"
+                    f'- URL: <a href="{first_url}">원문</a>\n'
+                    "\n## N-Q5 · 상담\n"
+                    f"- URL: {second_url}\n"
+                )
+                self.assertRejected(korean_ledger=href_urls)
 
     def test_inline_comment_suffix_uses_normalized_markdown_text(self):
         parser = trace._AnchorHrefParser()
@@ -821,8 +847,9 @@ class TraceabilityContracts(unittest.TestCase):
 
                 visible_sequence = KOREAN_LEDGER + (
                     f"\n## N-Q4 · 상담 <{tag}>\n"
-                    "https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                    "qna_seq=322400\n"
                     f"</{tag}>\n"
+                    "https://example.org/onlineQnaView.do?qna_seq=322400\n"
                     "- URL: ?qna_seq=322401\n"
                     "\n## N-Q5 · 상담\n"
                     "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
