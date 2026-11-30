@@ -2064,4 +2064,43 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 
 - 로컬 컨테이너는 Python 3.13.5 / uv 0.10.0이다. `uv python install 3.14`는 CPython 3.14.3 다운로드를 세 차례 재시도한 뒤 `github.com` DNS 조회의 `Temporary failure in name resolution`으로 실패했다. Python 3.14가 없는 상태에서 `uv sync --locked --python 3.14`와 전체 unittest를 실행하지 않았다.
 - 새 head에서 필수 전체 unittest, `skill_structure_test.py`, `source_traceability_test.py`, `public_hygiene_test.sh`, 실제 `git diff --check`, Preview 패키징, 독립 행동 평가의 통과 증거는 아직 없다. GitHub Actions 재실행은 새 head에서 확인하며, steps가 비어 있거나 로그 404인 경우 테스트 실패·성공 어느 쪽으로도 계산하지 않는다.
-- 최신 head에 대한 새 실제 독립 리뷰와 검사 완료 뒤에만 head/base/reviews/Checks를 직전 재조회하고 `expected_head_sha` 일반 병합을 시도한다. PR #29는 별도 작업으로 보존한다.
+- 최신 head에 대한 새 실제 독립 리뷰와 검사 완료 뒤에만 head/base/reviews/Checks를 직전 재조회하고 `expected_head_sha` 일반 병합을 시도한다. PR #29는 별도 작업으로 보존한다. 
+
+## 2026-12-01 07:05 KST — 최신 목록 재열람과 출처 파서 리뷰 수정
+
+### 목록·상세 확인 범위
+
+- [국립국어원 온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 전체 **30,044건**, 첫 화면 최신 10행 **qna_seq=339096–339087**을 표시했다. 이 10건의 상세 제목·표시된 질문 본문·답변 영역을 다시 직접 읽었다. 이는 첫 화면의 선택 확인이며 게시판 전수조사가 아니다. 목록의 최근 2년 공개 제한 안내를 그대로 적용하며, 날짜가 표시되지 않은 답변일은 추정하지 않는다.
+
+| qna_seq / 원문 | 정확한 제목 | 질문일 | 답변일 | 이번 확인 | 읽은 범위·상태 |
+| --- | --- | --- | --- | --- | --- |
+| [339096](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339096) | OO선생님 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
+| [339095](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339095) | 친화는 親和가 옳다 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시; 질문자의 한자 표기 주장은 근거로 채택하지 않음 |
+| [339094](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339094) | [재질문] 부정칭 미지칭 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
+| [339093](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339093) | '쥐다'와 '쥐이다' | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
+| [339092](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339092) | 뉴스 기사 출처 표기 시 제목의 직접 인용 및 문장 부호 사용 문의 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
+| [339091](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339091) | 시내를 관람 가능하다 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 상세 174–183행; 질문 본문, 답변 미표시 |
+| [339090](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339090) | [재질문] [재질문] 살구잎 / 살굿잎 / 살구 잎 | 2026-11-25·11-27·11-30 | 2026-11-27·11-30 | 2026-12-01 07:05 KST | 상세 174–196행; 11/30 답변은 11/27 후속 질문에 대한 것이며 최상단 11/30 질문은 미답변; 기존 N-Q57 재열람 |
+| [339089](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339089) | 끝나가다 끝나 가다 무슨 차이가 있나요? | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
+| [339088](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339088) | 한글 맞춤법 43항 잘문 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
+| [339087](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339087) | 가장 적절하지 않은 것은? | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
+
+### 기존 수정 공지·공식 근거 재열람
+
+- [수정 공지 339063](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339063)은 2026-11-30 등록이며 상세 174–189행을 읽었다. [338686](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338686)의 [고침] 처리 시각은 2026-11-25 21:03:33, [337928](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337928)는 2026-11-27 19:39:11이다. 공지 등록일·질문일·최초 답변일·고침 처리 시각을 서로 바꾸어 기록하지 않는다.
+- [338686 「본용언과 보조용언의 띄어쓰기」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338686)은 질문일 2026-11-19, 최초 답변일 2026-11-25, 상세 174–216행의 질문·최초 답변·[고침] 전체를 읽었다. ‘말다’의 보조 동사 정정은 유지된다. 답변 2·3번의 제48항 인용은 여전히 남아 있다.
+- [337928 「띄어쓰기(몇)」](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337928)은 질문일 2026-11-02, 최초 답변일 2026-11-27, 상세 174–216행의 질문·최초 답변·[고침] 전체를 읽었다. 정확한 수를 물을 때는 뒤 수량 표현과 띄고, ‘얼마 되지 않는 수’일 때는 뒤 숫자와 붙인다는 조건을 유지한다.
+- [국립국어원 공식 「한글 맞춤법·표준어 규정 해설」 PDF](https://www.korean.go.kr/attachFile/%ED%95%9C%EA%B8%80%EB%A7%9E%EC%B6%A4%EB%B2%95%20%ED%91%9C%EC%A4%80%EC%96%B4%EA%B7%9C%EC%A0%95%20%ED%95%B4%EC%84%A4.pdf)를 2026-12-01 07:05 KST 다시 열어 제47항(인쇄 쪽 109–111)과 제48항(112–113)을 대조했다. 표지 메타데이터는 국립국어원 2018-01-08, 발간 등록 번호 11-1371028-000712-01, 머리말 서명일 2018-12-21이다. 이 자료는 공식 **해설**이며 규정 본문과 구별한다. 국가법령정보센터의 2017-12 고시 페이지도 열었으나 이 실행에서 본문 조문 텍스트를 직접 추출하지 못했으므로 이를 별도 조문 원문 열람 성공으로 계산하지 않는다. 현행 N-WEB HTML의 마지막 성공 직접 열람은 2026-11-28 01:31 KST이며, 그 이후의 403·접근 실패는 성공 기록을 덮어쓰지 않는다.
+- 같은 qna_seq=339090의 11월 30일 답변은 11월 27일 후속 질문에 대한 것이고 최상단 11월 30일 질문은 미답변이다. 기존 N-Q57을 갱신하며 새 source ID를 만들지 않는다. 339096–339087에서 새 답변이 표시된 항목은 확인하지 못했으며 질문자의 주장은 근거로 채택하지 않았다.
+
+### PR #31 리뷰 지적 반영
+
+- CodeRabbit의 실제 COMMENTED 리뷰는 parent head a84d9ade7b7e91705fe53b8920fa45d43910a81e에 대해 2026-11-30 20:27:54Z 제출되었고 HTTP(S) 스킴 대소문자 판정과 raw-text 태그 안에 놓인 보이는 URL 대조군의 actionable 지적 2건을 남겼다. 20:34:14Z에는 엔티티 디코딩 회귀의 선행값도 완전한 HTTP(S) URL이어야 한다는 인라인 지적이 추가됐다.
+- 최신 변경은 tests/source_traceability_test.py에서 URL 스킴을 re.IGNORECASE | re.ASCII로 판정해 RFC URI 스킴의 ASCII 대소문자만 무시하고 URL 전체나 쿼리를 소문자화하지 않는다. tests/test_source_traceability.py에는 소문자·대문자·혼합 스킴의 표시 URL 및 href 중복 회귀, 엔티티 디코딩된 완전한 URL, raw-text 닫는 태그 뒤의 완전한 URL 대조군을 추가·수정했다. 숨겨진 URL 제외 테스트는 별도로 유지했다.
+- 변경 커밋은 parser ec14de63f3e5c5b7bc19b90bb8d666a414691acb, test cf26cfd93e3cfad38d0de04cd887ac10fd19374d이다. 최신 head에서 실제 리뷰 스레드와 회신·해결 상태를 재확인하며, CodeRabbit의 다음 전체 리뷰 요청은 한 번만 한다.
+
+### 검증·병합 상태
+
+- 컨테이너는 Python 3.13.5 / uv 0.10.0이다. git clone은 github.com DNS 조회 실패(Could not resolve host)로 실패했고, 설치된 CPython 3.14는 없다. 따라서 Python 3.14 locked 전체 unittest, 구조·출처·공개 위생 검사, Preview 패키징은 아직 통과 증거가 없다.
+- 최신 head cf26cfd93e3cfad38d0de04cd887ac10fd19374d의 Actions run 46524206126은 failure, job 142220759685의 steps는 null이며 로그 다운로드는 404 BlobNotFound다. 실행 명령이 실제 시작됐는지와 실패 원인은 확인되지 않았으므로 테스트 실패나 성공으로 계산하지 않는다.
+- git diff --check와 독립 행동 평가 실행·별도 채점도 아직 검증되지 않았다. 이전 head 결과를 승계하지 않는다. 최신 head의 실제 독립 리뷰와 필수 검증이 끝난 뒤 직전 head/base/reviews/Checks를 재조회하고 expected_head_sha 일반 병합을 시도한다. PR #29는 별도 Open 작업으로 보존한다.
