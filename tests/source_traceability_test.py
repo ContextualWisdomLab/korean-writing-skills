@@ -373,7 +373,7 @@ def _has_unclosed_html_comment(source: str, cdata_elem: str | None = None) -> bo
     """Find an unfinished comment in unparsed input, excluding script/style raw text."""
     if cdata_elem in {"script", "style"}:
         closing_rawtext = re.search(
-            rf"</\s*{re.escape(cdata_elem)}\b[^>]*>", source, re.IGNORECASE
+            rf"</\s*{re.escape(cdata_elem)}(?=[\s/>])[^>]*>", source, re.IGNORECASE
         )
         if closing_rawtext is None:
             return False
@@ -382,13 +382,13 @@ def _has_unclosed_html_comment(source: str, cdata_elem: str | None = None) -> bo
     cursor = 0
     while cursor < len(source):
         comment_start = source.find("<!--", cursor)
-        rawtext_start = re.search(r"<\s*(script|style)\b[^>]*>", source[cursor:], re.IGNORECASE)
+        rawtext_start = re.search(r"<\s*(script|style)(?=[\s/>])[^>]*>", source[cursor:], re.IGNORECASE
         rawtext_position = cursor + rawtext_start.start() if rawtext_start else -1
         if rawtext_start and (comment_start < 0 or rawtext_position < comment_start):
             tag = rawtext_start.group(1)
             rawtext_content_start = cursor + rawtext_start.end()
             closing_rawtext = re.search(
-                rf"</\s*{re.escape(tag)}\b[^>]*>",
+                rf"</\s*{re.escape(tag)}(?=[\s/>])[^>]*>",
                 source[rawtext_content_start:],
                 re.IGNORECASE,
             )
@@ -473,7 +473,19 @@ class _AnchorHrefParser(HTMLParser):
         return self._non_visible_depth > 0
 
     def feed(self, data: str) -> None:
-        """Track an unfinished comment across rawdata and CPython's pending queue."""
+        """Flush a pending raw-text close tag before later tokens inspect visibility."""
+        pending = getattr(self, "_pending", None)
+        if (
+            pending
+            and self.cdata_elem in {"script", "style"}
+            and hasattr(self, "_parse_threshold")
+            and re.search(
+                rf"</\s*{re.escape(self.cdata_elem)}(?=[\s/>])",
+                data,
+                re.IGNORECASE,
+            )
+        ):
+            self._parse_threshold = 1
         super().feed(data)
         buffered = self.rawdata + "".join(getattr(self, "_pending", ()))
         self._comment_open = _has_unclosed_html_comment(buffered, self.cdata_elem)
@@ -564,6 +576,10 @@ def _source_block_separator(
             if next_position >= 0:
                 cursors[next_start_line] = next_position + len(next_fragment)
                 return next_line[cursor:next_position]
+            # Markdown may normalize escaped table pipes, so the rendered cell
+            # text is not always searchable in the raw source line. Keep a
+            # harmless boundary rather than concatenating adjacent cell text.
+            return " "
         return ""
     if next_start_line < previous_end_line - 1:
         return ""
