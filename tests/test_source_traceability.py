@@ -4,6 +4,7 @@ from __future__ import annotations
 import importlib.util
 import tempfile
 import unittest
+from unittest.mock import patch
 from types import SimpleNamespace
 from pathlib import Path
 
@@ -514,6 +515,66 @@ class TraceabilityContracts(unittest.TestCase):
         self.assertFalse(parser.in_non_visible)
         self.assertTrue(parser.in_comment)
 
+    def test_rawtext_closing_tag_rejects_nonbreaking_space_delimiter(self):
+        for tag in ("script", "style"):
+            with self.subTest(tag=tag):
+                self.assertFalse(
+                    trace._has_unclosed_html_comment(f"</{tag}\u00a0><!-- hidden", tag)
+                )
+
+        parser = trace._AnchorHrefParser()
+        if hasattr(parser, "_parse_threshold"):
+            parser._parse_threshold = 1
+        parser.feed("<style>raw </style\u00a0><!-- hidden -->")
+        self.assertTrue(parser.in_non_visible)
+        self.assertFalse(parser.in_comment)
+        parser.feed("</style> [원문][q]")
+        self.assertFalse(parser.in_non_visible)
+        self.assertFalse(parser.in_comment)
+
+    def test_qna_sequence_recognizes_reference_after_fake_rawtext_close(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<style>body{content:'</style\u00a0><!-- hidden -->'}\n"
+            "</style> [원문][q]\n"
+            "\n## N-Q5 · 상담\n"
+            "[원문][q]\n\n"
+            "[q]: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        errors = trace.qna_sequence_errors(ledger)
+        self.assertEqual(1, len(errors))
+        self.assertIn("duplicate qna_seq 322400 in N-Q5", errors[0])
+
+    def test_successful_pending_comment_close_keeps_cpython_parse_threshold(self):
+        parser = trace._AnchorHrefParser()
+        if not hasattr(parser, "_pending") or not hasattr(parser, "_parse_threshold"):
+            self.skipTest("CPython 3.14 runtime has no deferred HTMLParser pending queue")
+        parser._parse_threshold = 100
+        parser.feed("<!-- hidden comment")
+        self.assertTrue(parser._pending)
+        self.assertTrue(parser.in_comment)
+
+        parser.feed(
+            '--> <a href="https://example.org/onlineQnaView.do?qna_seq=322400">원문</a>'
+        )
+        self.assertEqual(1, parser._parse_threshold)
+        self.assertTrue(
+            any(kind == "href" and "qna_seq=322400" in value for kind, value in parser.events)
+        )
+
+    def test_failed_pending_comment_flush_restores_cpython_parse_threshold(self):
+        parser = trace._AnchorHrefParser()
+        if not hasattr(parser, "_pending") or not hasattr(parser, "_parse_threshold"):
+            self.skipTest("CPython 3.14 runtime has no deferred HTMLParser pending queue")
+        parser._parse_threshold = 100
+        parser.feed("<!-- hidden comment")
+        previous_threshold = parser._parse_threshold
+        self.assertTrue(parser.in_comment)
+
+        with patch.object(trace.HTMLParser, "feed", side_effect=RuntimeError("forced feed failure")):
+            with self.assertRaisesRegex(RuntimeError, "forced feed failure"):
+                parser.feed("-->")
+        self.assertEqual(previous_threshold, parser._parse_threshold)
     def test_qna_sequence_ignores_h2_inside_html_code_block(self):
         ledger = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n"

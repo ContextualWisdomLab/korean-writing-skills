@@ -373,7 +373,7 @@ def _has_unclosed_html_comment(source: str, cdata_elem: str | None = None) -> bo
     """Find an unfinished comment in unparsed input, excluding script/style raw text."""
     if cdata_elem in {"script", "style"}:
         closing_rawtext = re.search(
-            rf"</{re.escape(cdata_elem)}(?=[\s/>])[^>]*>", source, re.IGNORECASE
+            rf"</{re.escape(cdata_elem)}(?=[\t\n\r\f />])[^>]*>, source, re.IGNORECASE
         )
         if closing_rawtext is None:
             return False
@@ -382,13 +382,13 @@ def _has_unclosed_html_comment(source: str, cdata_elem: str | None = None) -> bo
     cursor = 0
     while cursor < len(source):
         comment_start = source.find("<!--", cursor)
-        rawtext_start = re.search(r"<\s*(script|style)(?=[\s/>])[^>]*>", source[cursor:], re.IGNORECASE
+        rawtext_start = re.search(r"<\s*(script|style)(?=[\s/>])[^>]*>", source[cursor:], re.IGNORECASE)
         rawtext_position = cursor + rawtext_start.start() if rawtext_start else -1
         if rawtext_start and (comment_start < 0 or rawtext_position < comment_start):
             tag = rawtext_start.group(1)
             rawtext_content_start = cursor + rawtext_start.end()
             closing_rawtext = re.search(
-                rf"</{re.escape(tag)}(?=[\s/>])[^>]*>",
+                rf"</{re.escape(tag)}(?=[\t\n\r\f />])[^>]*>,
                 source[rawtext_content_start:],
                 re.IGNORECASE,
             )
@@ -478,7 +478,7 @@ class _AnchorHrefParser(HTMLParser):
         pending_text = "".join(pending or ())
         buffered_input = self.rawdata + pending_text + data
         rawtext_close_pending = bool(pending) and self.cdata_elem in {"script", "style"} and re.search(
-            rf"</{re.escape(self.cdata_elem)}(?=[\s/>])",
+            rf"</{re.escape(self.cdata_elem)}(?=[\t\n\r\f />]),
             buffered_input,
             re.IGNORECASE,
         )
@@ -490,9 +490,10 @@ class _AnchorHrefParser(HTMLParser):
             self._parse_threshold = 1
         try:
             super().feed(data)
-        finally:
+        except BaseException:
             if flush_pending:
                 self._parse_threshold = previous_threshold
+            raise
         buffered = self.rawdata + "".join(getattr(self, "_pending", ()))
         self._comment_open = _has_unclosed_html_comment(buffered, self.cdata_elem)
 
