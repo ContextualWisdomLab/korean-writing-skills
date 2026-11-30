@@ -154,7 +154,7 @@ class TraceabilityContracts(unittest.TestCase):
     def test_qna_sequence_preserves_visible_text_before_inline_html_anchor(self):
         duplicate = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n"
-            '- URL: qna_seq=322400 <a href="https://example.org/onlineQnaView.do?qna_seq=322401">관련</a>\n'
+            '- URL: https://example.org/onlineQnaView.do?qna_seq=322400 <a href="https://example.org/onlineQnaView.do?qna_seq=322401">관련</a>\n'
             "\n## N-Q5 · 상담\n"
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
         )
@@ -197,7 +197,7 @@ class TraceabilityContracts(unittest.TestCase):
     def test_qna_sequence_scans_visible_text_and_links_after_style_and_script(self):
         visible_text = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n"
-            "<style>qna_seq=322400</style> visible qna_seq=322401\n"
+            "<style>qna_seq=322400</style> visible https://example.org/onlineQnaView.do?qna_seq=322401\n"
             "<script>qna_seq=322402</script>\n"
             "\n## N-Q5 · 상담\n"
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
@@ -266,7 +266,7 @@ class TraceabilityContracts(unittest.TestCase):
             "\n### >\n"
             "\nqna_seq=322400\n"
             "\n--></div>\n"
-            "\n- URL: ?qna_seq=322400\n"
+            "\n- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
             "\n## N-Q5 · 상담\n"
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
         )
@@ -677,10 +677,20 @@ class TraceabilityContracts(unittest.TestCase):
         )
         self.assertAccepted(korean_ledger=ledger)
 
+    def test_qna_sequence_ignores_naked_sequence_text_and_query_only_fragments(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "qna_seq=322400\n"
+            "- URL: ?qna_seq=322401\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=ledger)
+
     def test_qna_sequence_merges_tag_split_visible_html_text(self):
         duplicate = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n\n"
-            "<div>qna_seq=<span>322400</span></div>\n"
+            "<div>https://example.org/onlineQnaView.do?qna_seq=<span>322400</span></div>\n"
             "\n## N-Q5 · 상담\n"
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
         )
@@ -688,9 +698,9 @@ class TraceabilityContracts(unittest.TestCase):
 
         inline_duplicate = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n"
-            "- URL: qna_seq=<span>322400</span>\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=<span>322400</span>\n"
             "\n## N-Q5 · 상담\n"
-            "- URL: qna_seq=322400\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
         )
         self.assertRejected(korean_ledger=inline_duplicate)
 
@@ -744,7 +754,7 @@ class TraceabilityContracts(unittest.TestCase):
     def test_qna_sequence_preserves_html_href_and_visible_text_order(self):
         text_before_href = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n\n"
-            '<div>qna_seq=322400 <a href="https://example.org/onlineQnaView.do?qna_seq=322401">다른 원문</a></div>\n'
+            '<div>https://example.org/onlineQnaView.do?qna_seq=322400 <a href="https://example.org/onlineQnaView.do?qna_seq=322401">다른 원문</a></div>\n'
             "\n## N-Q5 · 상담\n"
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
         )
@@ -811,11 +821,11 @@ class TraceabilityContracts(unittest.TestCase):
 
                 visible_sequence = KOREAN_LEDGER + (
                     f"\n## N-Q4 · 상담 <{tag}>\n"
-                    "qna_seq=322400\n"
+                    "https://example.org/onlineQnaView.do?qna_seq=322400\n"
                     f"</{tag}>\n"
                     "- URL: ?qna_seq=322401\n"
                     "\n## N-Q5 · 상담\n"
-                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
                 )
                 self.assertRejected(korean_ledger=visible_sequence)
 
