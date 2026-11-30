@@ -320,15 +320,33 @@ class TraceabilityContracts(unittest.TestCase):
                 self.assertIn("duplicate qna_seq 322400 in N-Q6", errors[0])
                 self.assertIn("first defined in N-Q4", errors[0])
 
+    def test_qna_sequence_flushes_pending_style_close_before_next_markdown_token(self):
+        css = "body{" + "x" * 8192 + "}"
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<div><style>" + css + "\n\n"
+            "</style> [원문][q]\n\n"
+            "## N-Q5 · 상담\n"
+            "[원문][q]\n\n"
+            "[q]: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        errors = trace.qna_sequence_errors(ledger)
+        self.assertEqual(1, len(errors))
+        self.assertIn("duplicate qna_seq 322400 in N-Q5", errors[0])
+        self.assertIn("first defined in N-Q4", errors[0])
+
+        unclosed = ledger.replace("</style> [원문][q]", "[원문][q]", 1)
+        self.assertEqual([], trace.qna_sequence_errors(unclosed))
+
     def test_qna_sequence_preserves_same_line_table_cell_delimiters_in_html_comment(self):
         comment = (
-            "<div><!--\n"
+            "<div><!--\n\n"
             "## N-Q5 · 주석 안의 가짜 항목\n"
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
-            "| > | -- | > |\n"
-            "| --- | --- | --- |\n"
-            "| qna_seq=322400 | hidden | hidden |\n"
-            "| --> | close | close |\n"
+            "| -- | >a\\|b |\n"
+            "| --- | --- |\n"
+            "| qna_seq=322400 | hidden |\n"
+            "| --> | close |\n"
             "</div>\n"
         )
         duplicate = KOREAN_LEDGER + (
@@ -338,6 +356,8 @@ class TraceabilityContracts(unittest.TestCase):
             "\n## N-Q6 · 실제 상담\n"
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
         )
+        parsed = trace.MarkdownIt("commonmark").enable("table").parse(duplicate)
+        self.assertIn("table_open", [token.type for token in parsed])
         errors = trace.qna_sequence_errors(duplicate)
         self.assertEqual(1, len(errors))
         self.assertIn("duplicate qna_seq 322400 in N-Q6", errors[0])
@@ -440,6 +460,19 @@ class TraceabilityContracts(unittest.TestCase):
         skill = (ROOT / "skills/korean-editing/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("N-Q12는 온라인가나다 상담 항목이 아니며", skill)
 
+    def test_html_comment_detector_requires_rawtext_tag_name_boundary(self):
+        for tag in ("script", "style"):
+            with self.subTest(tag=tag):
+                self.assertFalse(
+                    trace._has_unclosed_html_comment(f"</{tag}-x><!-- hidden", tag)
+                )
+                self.assertTrue(
+                    trace._has_unclosed_html_comment(f"<{tag}-x><!-- visible", None)
+                )
+                self.assertTrue(
+                    trace._has_unclosed_html_comment(f"</{tag}><!-- visible", tag)
+                )
+
     def test_qna_sequence_ignores_h2_inside_html_code_block(self):
         ledger = KOREAN_LEDGER + (
             "\n## N-Q4 · 상담\n"
@@ -451,7 +484,17 @@ class TraceabilityContracts(unittest.TestCase):
             "\n## N-Q6 · 상담\n"
             "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
         )
-        self.assertRejected(korean_ledger=ledger)
+        errors = trace.qna_sequence_errors(ledger)
+        self.assertEqual(1, len(errors))
+        self.assertIn("duplicate qna_seq 322400 in N-Q6", errors[0])
+        self.assertIn("first defined in N-Q4", errors[0])
+
+        control = ledger.replace(
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n\n## N-Q6",
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n\n## N-Q6",
+        )
+        self.assertAccepted(korean_ledger=control)
+        self.assertEqual([], trace.qna_sequence_errors(control))
 
     def test_qna_sequence_ignores_inline_code_and_html_comment_examples(self):
         first_source = KOREAN_LEDGER + (
