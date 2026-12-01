@@ -443,6 +443,22 @@ class TraceabilityContracts(unittest.TestCase):
                 )
                 self.assertRejected(korean_ledger=href_urls)
 
+    def test_qna_sequence_keeps_unicode_whitespace_as_url_separator(self):
+        for separator in (" ", "\u00a0"):
+            with self.subTest(separator=repr(separator)):
+                first_pdf = (
+                    "https://example.org/manual.pdf"
+                    f"{separator}https://example.org/onlineQnaView.do?qna_seq=322400"
+                )
+                ledger = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 문장 부호 부분 개정안 PDF\n"
+                    f"- URL: {first_pdf}\n"
+                    "\n## N-Q5 · 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertAccepted(korean_ledger=ledger)
+                self.assertEqual([], trace.qna_sequence_errors(ledger))
+
     def test_inline_comment_suffix_uses_normalized_markdown_text(self):
         parser = trace._AnchorHrefParser()
         token = SimpleNamespace(

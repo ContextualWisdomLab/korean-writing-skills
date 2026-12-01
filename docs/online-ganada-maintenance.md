@@ -2064,9 +2064,9 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 
 - 로컬 컨테이너는 Python 3.13.5 / uv 0.10.0이다. `uv python install 3.14`는 CPython 3.14.3 다운로드를 세 차례 재시도한 뒤 `github.com` DNS 조회의 `Temporary failure in name resolution`으로 실패했다. Python 3.14가 없는 상태에서 `uv sync --locked --python 3.14`와 전체 unittest를 실행하지 않았다.
 - 새 head에서 필수 전체 unittest, `skill_structure_test.py`, `source_traceability_test.py`, `public_hygiene_test.sh`, 실제 `git diff --check`, Preview 패키징, 독립 행동 평가의 통과 증거는 아직 없다. GitHub Actions 재실행은 새 head에서 확인하며, steps가 비어 있거나 로그 404인 경우 테스트 실패·성공 어느 쪽으로도 계산하지 않는다.
-- 최신 head에 대한 새 실제 독립 리뷰와 검사 완료 뒤에만 head/base/reviews/Checks를 직전 재조회하고 `expected_head_sha` 일반 병합을 시도한다. PR #29는 별도 작업으로 보존한다. 
+- 최신 head에 대한 새 실제 독립 리뷰와 검사 완료 뒤에만 head/base/reviews/Checks를 직전 재조회하고 `expected_head_sha` 일반 병합을 시도한다. PR #29는 별도 작업으로 보존한다.
 
-## 2026-12-01 07:05 KST — 최신 목록 재열람과 출처 파서 리뷰 수정
+## 2026-12-01 07:05–09:09 KST — 최신 목록 재열람과 출처 파서 리뷰 수정
 
 ### 목록·상세 확인 범위
 
@@ -2074,16 +2074,16 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 
 | qna_seq / 원문 | 정확한 제목 | 질문일 | 답변일 | 이번 확인 | 읽은 범위·상태 |
 | --- | --- | --- | --- | --- | --- |
-| [339096](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339096) | OO선생님 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
-| [339095](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339095) | 친화는 親和가 옳다 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시; 질문자의 한자 표기 주장은 근거로 채택하지 않음 |
-| [339094](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339094) | [재질문] 부정칭 미지칭 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
-| [339093](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339093) | '쥐다'와 '쥐이다' | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
-| [339092](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339092) | 뉴스 기사 출처 표기 시 제목의 직접 인용 및 문장 부호 사용 문의 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
-| [339091](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339091) | 시내를 관람 가능하다 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 상세 174–183행; 질문 본문, 답변 미표시 |
-| [339090](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339090) | [재질문] [재질문] 살구잎 / 살굿잎 / 살구 잎 | 2026-11-25·11-27·11-30 | 2026-11-27·11-30 | 2026-12-01 07:05 KST | 상세 174–196행; 11/30 답변은 11/27 후속 질문에 대한 것이며 최상단 11/30 질문은 미답변; 기존 N-Q57 재열람 |
-| [339089](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339089) | 끝나가다 끝나 가다 무슨 차이가 있나요? | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
-| [339088](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339088) | 한글 맞춤법 43항 잘문 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
-| [339087](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339087) | 가장 적절하지 않은 것은? | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 상세 174행 이후의 질문 본문, 답변 미표시 |
+| [339096](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339096) | OO선생님 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–180행; 질문 본문, 답변 미표시 
+| [339095](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339095) | 친화는 親和가 옳다 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–193행; 질문 본문, 답변 미표시; 질문자의 한자 표기 주장은 근거로 채택하지 않음 
+| [339094](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339094) | [재질문] 부정칭 미지칭 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–187행; 질문 본문, 답변 미표시 
+| [339093](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339093) | '쥐다'와 '쥐이다' | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–187행; 질문 본문, 답변 미표시 
+| [339092](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339092) | 뉴스 기사 출처 표기 시 제목의 직접 인용 및 문장 부호 사용 문의 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–190행; 질문 본문, 답변 미표시 
+| [339091](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339091) | 시내를 관람 가능하다 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–183행; 질문 본문, 답변 미표시 
+| [339090](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339090) | [재질문] [재질문] 살구잎 / 살굿잎 / 살구 잎 | 2026-11-25·11-27·11-30 | 2026-11-27·11-30 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–196행; 11/30 답변은 11/27 후속 질문에 대한 것이며 최상단 11/30 질문은 미답변; 기존 N-Q57 갱신 
+| [339089](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339089) | 끝나가다 끝나 가다 무슨 차이가 있나요? | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–179행; 질문 본문, 답변 미표시 
+| [339088](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339088) | 한글 맞춤법 43항 잘문 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–181행; 질문 본문, 답변 미표시 
+| [339087](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339087) | 가장 적절하지 않은 것은? | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–183행; 질문 본문, 답변 미표시 
 
 ### 기존 수정 공지·공식 근거 재열람
 
@@ -2104,3 +2104,25 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - 컨테이너는 Python 3.13.5 / uv 0.10.0이다. git clone은 github.com DNS 조회 실패(Could not resolve host)로 실패했고, 설치된 CPython 3.14는 없다. 따라서 Python 3.14 locked 전체 unittest, 구조·출처·공개 위생 검사, Preview 패키징은 아직 통과 증거가 없다.
 - 최신 head cf26cfd93e3cfad38d0de04cd887ac10fd19374d의 Actions run 46524206126은 failure, job 142220759685의 steps는 null이며 로그 다운로드는 404 BlobNotFound다. 실행 명령이 실제 시작됐는지와 실패 원인은 확인되지 않았으므로 테스트 실패나 성공으로 계산하지 않는다.
 - git diff --check와 독립 행동 평가 실행·별도 채점도 아직 검증되지 않았다. 이전 head 결과를 승계하지 않는다. 최신 head의 실제 독립 리뷰와 필수 검증이 끝난 뒤 직전 head/base/reviews/Checks를 재조회하고 expected_head_sha 일반 병합을 시도한다. PR #29는 별도 Open 작업으로 보존한다.
+
+## 2026-12-01 09:09 KST — 수정 공지·상담 재열람과 URL 구분자 회귀 수정
+
+### 목록·상세 확인 범위
+
+- [국립국어원 온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 전체 **30,044건**, 첫 화면 최신 10행 **qna_seq=339096–339087**을 표시했다. 위 07:05–09:09 표의 열 건을 각각 다시 열어 제목·질문 본문·답변 영역을 읽고 이번 확인 시각과 정확한 행 범위를 갱신했다. 질문별 최초 확인 시각은 보존했다. 새 답변은 이번 선택 범위에서 확인되지 않았다. 최근 2년 공개 제한 안내가 표시되며, 이는 첫 화면 10건의 선택 확인이지 게시판 전수조사가 아니다.
+
+- [수정 공지 339063](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339063), 제목 「[11.23.~29. 온라인가나다 답변 수정 사항 등 공지」, 등록일 **2026-11-30**, 상세 **175–189행**을 다시 읽었다. 공지는 [338686](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338686)의 [고침] 처리 시각 **2026-11-25 21:03:33**과 [337928](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337928)의 [고침] 처리 시각 **2026-11-27 19:39:11**을 표시한다. 두 상세의 질문·최초 답변·[고침] 전체(**174–216행**)도 다시 읽었다. 338686의 ‘말다’ 보조 동사 정정은 유지되지만 답변 2·3번의 제48항 인용은 그대로 남아 공식 해설의 제47항(보조 용언)·제48항(성명·호칭) 구분과 상충한다. 337928의 정확한 수·대략적 수 조건과 두 용법 모두 관형사라는 정정도 유지한다. 공지 등록일, 질문일, 답변일, 고침 처리 시각은 서로 구별한다.
+
+- 같은 qna_seq의 기존 N-Q55(338686), N-Q56(337928), N-Q57(339090) 항목에 이번 재열람을 추가했다. 새 source ID는 만들지 않았다. qna_seq=339090의 상세 **175–196행**에서 11/30 답변은 11/27 후속 질문에 대한 것이며 최상단 11/30 질문에는 답변 본문·답변일이 여전히 표시되지 않는 점을 재확인했다. ‘포돗잎’·‘살구+잎’·‘볏잎’의 기존 조건과 불확실성을 그대로 유지했다.
+
+### PR #31 실제 리뷰 지적과 수정
+
+- PR #31의 수정 전 head는 \`5f864c166b43d9eeeab4c2335a96e6409d70074b\`, base/main은 \`e6eda1432b938f0fa359e30aa35a225bc7276628\`이었다. CodeRabbit 실제 inline finding \`PRRC_kwDOUiIin88AAAABGudbxw\`(thread \`PRRT_kwDOUiIin869w3WZ\`)는 2026-11-30 22:24Z 제출 리뷰에서 \`re.ASCII\`가 \`\\\\s\`에도 적용되어 U+00A0을 URL 구분자로 인식하지 않는 문제를 지적했다. 첫 URL이 PDF인 경우 뒤의 상담 URL까지 한 URL로 읽어 잘못된 qna_seq를 얻을 수 있는 재현 가능한 문제다.
+
+- \`tests/source_traceability_test.py\`의 패턴을 \`(?ai:https?://)[^\\\\s<>]+\`로 바꾸어 ASCII 대소문자 비구분을 HTTP(S) 스킴 부분에만 제한하고, URL 본문에서는 유니코드 공백을 계속 구분자로 처리한다. \`tests/test_source_traceability.py\`에는 일반 공백과 U+00A0으로 나눈 PDF URL·후속 상담 URL을 각각 확인하는 회귀 테스트를 추가했다. 기존 소문자·대문자·혼합 스킴 중복 테스트는 유지한다. 문서의 기존 후행 공백도 제거했다.
+
+### 검증·병합 경계
+
+- 컨테이너는 Python **3.13.5**, uv **0.10.0**만 설치되어 있다. \`git ls-remote\`는 \`github.com\` DNS 조회 실패로 중단됐고 설치된 Python 3.14는 없다. 따라서 저장소를 clone해 Python 3.14 locked 전체 unittest, \`skill_structure_test.py\`, \`source_traceability_test.py\`, \`public_hygiene_test.sh\`, 실제 \`git diff --check\`, Preview 패키징을 실행하지 않았다.
+- Python 3.13.5 표준 라이브러리의 정규식 격리 재현은 일반 공백·U+00A0 경계에서 첫 PDF URL만 일치하고, 소문자·대문자·혼합 스킴을 인식하는 것을 확인했다. 이는 저장소 전체 테스트나 Python 3.14 검증을 대체하지 않는다.
+- 수정 전 head의 Actions run \`46525467860\`, job \`142225190514\`는 failure로 표시되지만 steps가 null이고 로그 URL 다운로드는 404 \`BlobNotFound\`였다. 이 결과만으로 테스트 명령의 실행 여부나 실패 원인을 확정하지 않는다. 새 head의 Actions·실제 독립 리뷰를 다시 확인한 뒤 일반 병합 가능 여부를 판단한다. PR #29는 별도 Open 작업으로 보존한다.
