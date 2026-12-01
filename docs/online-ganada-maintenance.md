@@ -2117,12 +2117,16 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 
 ### PR #31 실제 리뷰 지적과 수정
 
-- PR #31의 수정 전 head는 \`5f864c166b43d9eeeab4c2335a96e6409d70074b\`, base/main은 \`e6eda1432b938f0fa359e30aa35a225bc7276628\`이었다. CodeRabbit 실제 inline finding \`PRRC_kwDOUiIin88AAAABGudbxw\`(thread \`PRRT_kwDOUiIin869w3WZ\`)는 2026-11-30 22:24Z 제출 리뷰에서 \`re.ASCII\`가 \`\\\\s\`에도 적용되어 U+00A0을 URL 구분자로 인식하지 않는 문제를 지적했다. 첫 URL이 PDF인 경우 뒤의 상담 URL까지 한 URL로 읽어 잘못된 qna_seq를 얻을 수 있는 재현 가능한 문제다.
+- PR #31의 수정 전 head는 `5f864c166b43d9eeeab4c2335a96e6409d70074b`, base/main은 `e6eda1432b938f0fa359e30aa35a225bc7276628`이었다. CodeRabbit 실제 inline finding `PRRC_kwDOUiIin88AAAABGudbxw`(thread `PRRT_kwDOUiIin869w3WZ`)는 2026-11-30 22:24Z 제출 리뷰에서 `re.ASCII`가 `\\\s`에도 적용되어 U+00A0을 URL 구분자로 인식하지 않는 문제를 지적했다. 첫 URL이 PDF인 경우 뒤의 상담 URL까지 한 URL로 읽어 잘못된 qna_seq를 얻을 수 있는 재현 가능한 문제다.
 
-- \`tests/source_traceability_test.py\`의 패턴을 \`(?ai:https?://)[^\\\\s<>]+\`로 바꾸어 ASCII 대소문자 비구분을 HTTP(S) 스킴 부분에만 제한하고, URL 본문에서는 유니코드 공백을 계속 구분자로 처리한다. \`tests/test_source_traceability.py\`에는 일반 공백과 U+00A0으로 나눈 PDF URL·후속 상담 URL을 각각 확인하는 회귀 테스트를 추가했다. 기존 소문자·대문자·혼합 스킴 중복 테스트는 유지한다. 문서의 기존 후행 공백도 제거했다.
+- `tests/source_traceability_test.py`의 패턴을 `(?ai:https?://)[^\\\s<>]+`로 바꾸어 ASCII 대소문자 비구분을 HTTP(S) 스킴 부분에만 제한하고, URL 본문에서는 유니코드 공백을 계속 구분자로 처리한다. `tests/test_source_traceability.py`에는 일반 공백과 U+00A0으로 나눈 PDF URL·후속 상담 URL을 각각 확인하는 회귀 테스트를 추가했다. 기존 소문자·대문자·혼합 스킴 중복 테스트는 유지한다. 문서의 기존 후행 공백도 제거했다.
+- 코드·회귀 테스트·출처 장부·관리 기록·CHANGELOG 변경 커밋: `62dad445cf2c03f00561a5a22f5459f36762379f`.
 
 ### 검증·병합 경계
 
-- 컨테이너는 Python **3.13.5**, uv **0.10.0**만 설치되어 있다. \`git ls-remote\`는 \`github.com\` DNS 조회 실패로 중단됐고 설치된 Python 3.14는 없다. 따라서 저장소를 clone해 Python 3.14 locked 전체 unittest, \`skill_structure_test.py\`, \`source_traceability_test.py\`, \`public_hygiene_test.sh\`, 실제 \`git diff --check\`, Preview 패키징을 실행하지 않았다.
+- 컨테이너는 Python **3.13.5**, uv **0.10.0**만 설치되어 있다. `git ls-remote`는 `github.com` DNS 조회 실패로 중단됐고 설치된 Python 3.14는 없다. 따라서 저장소를 clone해 Python 3.14 locked 전체 unittest, `skill_structure_test.py`, `source_traceability_test.py`, `public_hygiene_test.sh`, 실제 `git diff --check`, Preview 패키징을 실행하지 않았다.
 - Python 3.13.5 표준 라이브러리의 정규식 격리 재현은 일반 공백·U+00A0 경계에서 첫 PDF URL만 일치하고, 소문자·대문자·혼합 스킴을 인식하는 것을 확인했다. 이는 저장소 전체 테스트나 Python 3.14 검증을 대체하지 않는다.
-- 수정 전 head의 Actions run \`46525467860\`, job \`142225190514\`는 failure로 표시되지만 steps가 null이고 로그 URL 다운로드는 404 \`BlobNotFound\`였다. 이 결과만으로 테스트 명령의 실행 여부나 실패 원인을 확정하지 않는다. 새 head의 Actions·실제 독립 리뷰를 다시 확인한 뒤 일반 병합 가능 여부를 판단한다. PR #29는 별도 Open 작업으로 보존한다.
+- 수정 전 head의 Actions run `46525467860`, job `142225190514`는 failure로 표시되지만 steps가 null이고 로그 URL 다운로드는 404 `BlobNotFound`였다. 이 결과만으로 테스트 명령의 실행 여부나 실패 원인을 확정하지 않는다.
+- 코드 수정 commit `62dad445cf2c03f00561a5a22f5459f36762379f`의 새 Actions run `46543960806`도 completed/failure로 표시됐다. job `142289644289`는 steps와 logs_url이 모두 null이므로 테스트 명령 실행 여부나 실패 원인은 확인할 수 없다. 이 결과를 assertion 실패로 계산하지 않는다.
+- 새 head `62dad445cf2c03f00561a5a22f5459f36762379f`에 대한 독립 리뷰는 아직 제출되지 않았다. 마지막 CodeRabbit 제출 리뷰는 부모 head `5f864c166b43d9eeeab4c2335a96e6409d70074b` 대상이며, U+00A0 구분자 지적을 수정한 뒤 인라인 회신·해결과 새 head 리뷰를 진행한다.
+- 새 head의 Actions·실제 독립 리뷰를 다시 확인한 뒤 일반 병합 가능 여부를 판단한다. PR #29는 별도 Open 작업으로 보존한다.
