@@ -2117,9 +2117,9 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 
 ### PR #31 실제 리뷰 지적과 수정
 
-- PR #31의 수정 전 head는 `5f864c166b43d9eeeab4c2335a96e6409d70074b`, base/main은 `e6eda1432b938f0fa359e30aa35a225bc7276628`이었다. CodeRabbit 실제 inline finding `PRRC_kwDOUiIin88AAAABGudbxw`(thread `PRRT_kwDOUiIin869w3WZ`)는 2026-11-30 22:24Z 제출 리뷰에서 `re.ASCII`가 `\\\s`에도 적용되어 U+00A0을 URL 구분자로 인식하지 않는 문제를 지적했다. 첫 URL이 PDF인 경우 뒤의 상담 URL까지 한 URL로 읽어 잘못된 qna_seq를 얻을 수 있는 재현 가능한 문제다.
+- PR #31의 수정 전 head는 `5f864c166b43d9eeeab4c2335a96e6409d70074b`, base/main은 `e6eda1432b938f0fa359e30aa35a225bc7276628`이었다. CodeRabbit 실제 inline finding `PRRC_kwDOUiIin88AAAABGudbxw`(thread `PRRT_kwDOUiIin869w3WZ`)는 2026-11-30 22:24Z 제출 리뷰에서 `re.ASCII`가 `\s`에도 적용되어 U+00A0을 URL 구분자로 인식하지 않는 문제를 지적했다. 첫 URL이 PDF인 경우 뒤의 상담 URL까지 한 URL로 읽어 잘못된 qna_seq를 얻을 수 있는 재현 가능한 문제다.
 
-- `tests/source_traceability_test.py`의 패턴을 `(?ai:https?://)[^\\\s<>]+`로 바꾸어 ASCII 대소문자 비구분을 HTTP(S) 스킴 부분에만 제한하고, URL 본문에서는 유니코드 공백을 계속 구분자로 처리한다. `tests/test_source_traceability.py`에는 일반 공백과 U+00A0으로 나눈 PDF URL·후속 상담 URL을 각각 확인하는 회귀 테스트를 추가했다. 기존 소문자·대문자·혼합 스킴 중복 테스트는 유지한다. 문서의 기존 후행 공백도 제거했다.
+- `tests/source_traceability_test.py`의 패턴을 `(?ai:https?://)[^\s<>]+`로 바꾸어 ASCII 대소문자 비구분을 HTTP(S) 스킴 부분에만 제한하고, URL 본문에서는 유니코드 공백을 계속 구분자로 처리한다. `tests/test_source_traceability.py`에는 일반 공백과 U+00A0으로 나눈 PDF URL·후속 상담 URL을 각각 확인하는 회귀 테스트를 추가했다. 기존 소문자·대문자·혼합 스킴 중복 테스트는 유지한다. 문서의 기존 후행 공백도 제거했다.
 - 코드·회귀 테스트·출처 장부·관리 기록·CHANGELOG 변경 커밋: `62dad445cf2c03f00561a5a22f5459f36762379f`.
 
 ### 검증·병합 경계
