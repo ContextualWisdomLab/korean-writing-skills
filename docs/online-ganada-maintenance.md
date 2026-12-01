@@ -2072,18 +2072,18 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 
 - [국립국어원 온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 전체 **30,044건**, 첫 화면 최신 10행 **qna_seq=339096–339087**을 표시했다. 이 10건의 상세 제목·표시된 질문 본문·답변 영역을 다시 직접 읽었다. 이는 첫 화면의 선택 확인이며 게시판 전수조사가 아니다. 목록의 최근 2년 공개 제한 안내를 그대로 적용하며, 날짜가 표시되지 않은 답변일은 추정하지 않는다.
 
-| qna_seq / 원문 | 정확한 제목 | 질문일 | 답변일 | 이번 확인 | 읽은 범위·상태 |
-| --- | --- | --- | --- | --- | --- |
-| [339096](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339096) | OO선생님 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–180행; 질문 본문, 답변 미표시 
-| [339095](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339095) | 친화는 親和가 옳다 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–193행; 질문 본문, 답변 미표시; 질문자의 한자 표기 주장은 근거로 채택하지 않음 
-| [339094](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339094) | [재질문] 부정칭 미지칭 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–187행; 질문 본문, 답변 미표시 
-| [339093](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339093) | '쥐다'와 '쥐이다' | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–187행; 질문 본문, 답변 미표시 
-| [339092](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339092) | 뉴스 기사 출처 표기 시 제목의 직접 인용 및 문장 부호 사용 문의 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–190행; 질문 본문, 답변 미표시 
-| [339091](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339091) | 시내를 관람 가능하다 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–183행; 질문 본문, 답변 미표시 
-| [339090](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339090) | [재질문] [재질문] 살구잎 / 살굿잎 / 살구 잎 | 2026-11-25·11-27·11-30 | 2026-11-27·11-30 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–196행; 11/30 답변은 11/27 후속 질문에 대한 것이며 최상단 11/30 질문은 미답변; 기존 N-Q57 갱신 
-| [339089](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339089) | 끝나가다 끝나 가다 무슨 차이가 있나요? | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–179행; 질문 본문, 답변 미표시 
-| [339088](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339088) | 한글 맞춤법 43항 잘문 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–181행; 질문 본문, 답변 미표시 
-| [339087](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339087) | 가장 적절하지 않은 것은? | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–183행; 질문 본문, 답변 미표시 
+| qna_seq / 원문 | 정확한 제목 | 질문일 | 답변일 | 최초 직접 확인 | 이번 확인 | 읽은 범위·상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [339096](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339096) | OO선생님 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–180행; 질문 본문, 답변 미표시 |
+| [339095](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339095) | 친화는 親和가 옳다 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–193행; 질문 본문, 답변 미표시; 질문자의 한자 표기 주장은 근거로 채택하지 않음 |
+| [339094](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339094) | [재질문] 부정칭 미지칭 | 2026-12-01 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–187행; 질문 본문, 답변 미표시 |
+| [339093](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339093) | '쥐다'와 '쥐이다' | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–187행; 질문 본문, 답변 미표시 |
+| [339092](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339092) | 뉴스 기사 출처 표기 시 제목의 직접 인용 및 문장 부호 사용 문의 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–190행; 질문 본문, 답변 미표시 |
+| [339091](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339091) | 시내를 관람 가능하다 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–183행; 질문 본문, 답변 미표시 |
+| [339090](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339090) | [재질문] [재질문] 살구잎 / 살굿잎 / 살구 잎 | 2026-11-25·11-27·11-30 | 2026-11-27·11-30 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–196행; 11/30 답변은 11/27 후속 질문에 대한 것이며 최상단 11/30 질문은 미답변; 기존 N-Q57 갱신 |
+| [339089](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339089) | 끝나가다 끝나 가다 무슨 차이가 있나요? | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–179행; 질문 본문, 답변 미표시 |
+| [339088](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339088) | 한글 맞춤법 43항 잘문 | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–181행; 질문 본문, 답변 미표시 |
+| [339087](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339087) | 가장 적절하지 않은 것은? | 2026-11-30 | 미표시 | 2026-12-01 07:05 KST | 2026-12-01 09:09 KST | 상세 175–183행; 질문 본문, 답변 미표시 |
 
 ### 기존 수정 공지·공식 근거 재열람
 
@@ -2110,12 +2110,14 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 ### 목록·상세 확인 범위
 
 - [국립국어원 온라인가나다 목록](https://www.korean.go.kr/front/onlineQna/onlineQnaList.do?mn_id=201)은 전체 **30,044건**, 첫 화면 최신 10행 **qna_seq=339096–339087**을 표시했다. 위 07:05–09:09 표의 열 건을 각각 다시 열어 제목·질문 본문·답변 영역을 읽고 이번 확인 시각과 정확한 행 범위를 갱신했다. 질문별 최초 확인 시각은 보존했다. 새 답변은 이번 선택 범위에서 확인되지 않았다. 최근 2년 공개 제한 안내가 표시되며, 이는 첫 화면 10건의 선택 확인이지 게시판 전수조사가 아니다.
+- 목록의 마지막 행은 qna_seq=339087이며 목록의 작성일 표시값은 **2026. 11. 30.**이다. 이는 상세 페이지의 질문일과 구별해 기록한다.
 
 - [수정 공지 339063](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=201&pageIndex=1&qna_seq=339063), 제목 「[11.23.~29. 온라인가나다 답변 수정 사항 등 공지」, 등록일 **2026-11-30**, 상세 **175–189행**을 다시 읽었다. 공지는 [338686](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=338686)의 [고침] 처리 시각 **2026-11-25 21:03:33**과 [337928](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=337928)의 [고침] 처리 시각 **2026-11-27 19:39:11**을 표시한다. 두 상세의 질문·최초 답변·[고침] 전체(**174–216행**)도 다시 읽었다. 338686의 ‘말다’ 보조 동사 정정은 유지되지만 답변 2·3번의 제48항 인용은 그대로 남아 공식 해설의 제47항(보조 용언)·제48항(성명·호칭) 구분과 상충한다. 337928의 정확한 수·대략적 수 조건과 두 용법 모두 관형사라는 정정도 유지한다. 공지 등록일, 질문일, 답변일, 고침 처리 시각은 서로 구별한다.
 
 - 같은 qna_seq의 기존 N-Q55(338686), N-Q56(337928), N-Q57(339090) 항목에 이번 재열람을 추가했다. 새 source ID는 만들지 않았다. qna_seq=339090의 상세 **175–196행**에서 11/30 답변은 11/27 후속 질문에 대한 것이며 최상단 11/30 질문에는 답변 본문·답변일이 여전히 표시되지 않는 점을 재확인했다. ‘포돗잎’·‘살구+잎’·‘볏잎’의 기존 조건과 불확실성을 그대로 유지했다.
 
 ### PR #31 실제 리뷰 지적과 수정
+- CodeRabbit의 실제 COMMENTED 리뷰는 head `1c7d11045940b0a3bc180a808ae34089c8f3dd60`에 대해 **2026-12-01 00:21:05Z** 제출됐고 세 가지 문서 지적을 남겼다. 표 머리글의 6열/자료행 7값 불일치와 마지막 파이프 누락, 목록 마지막 행 339087의 작성일 누락은 유효해 수정했다. 정규식 Markdown 이스케이프 지적은 현재 head의 두 코드 구간에 각각 백슬래시가 정확히 하나 있음을 원문에서 확인했으며 해당 스레드도 이미 resolved였다. 이 세 번째 항목은 추가 변경하지 않았다.
 
 - PR #31의 수정 전 head는 `5f864c166b43d9eeeab4c2335a96e6409d70074b`, base/main은 `e6eda1432b938f0fa359e30aa35a225bc7276628`이었다. CodeRabbit 실제 inline finding `PRRC_kwDOUiIin88AAAABGudbxw`(thread `PRRT_kwDOUiIin869w3WZ`)는 2026-11-30 22:24Z 제출 리뷰에서 `re.ASCII`가 `\s`에도 적용되어 U+00A0을 URL 구분자로 인식하지 않는 문제를 지적했다. 첫 URL이 PDF인 경우 뒤의 상담 URL까지 한 URL로 읽어 잘못된 qna_seq를 얻을 수 있는 재현 가능한 문제다.
 
@@ -2128,5 +2130,6 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - Python 3.13.5 표준 라이브러리의 정규식 격리 재현은 일반 공백·U+00A0 경계에서 첫 PDF URL만 일치하고, 소문자·대문자·혼합 스킴을 인식하는 것을 확인했다. 이는 저장소 전체 테스트나 Python 3.14 검증을 대체하지 않는다.
 - 수정 전 head의 Actions run `46525467860`, job `142225190514`는 failure로 표시되지만 steps가 null이고 로그 URL 다운로드는 404 `BlobNotFound`였다. 이 결과만으로 테스트 명령의 실행 여부나 실패 원인을 확정하지 않는다.
 - 코드 수정 commit `62dad445cf2c03f00561a5a22f5459f36762379f`의 새 Actions run `46543960806`도 completed/failure로 표시됐다. job `142289644289`는 steps와 logs_url이 모두 null이므로 테스트 명령 실행 여부나 실패 원인은 확인할 수 없다. 이 결과를 assertion 실패로 계산하지 않는다.
+- 문서 수정 전 head `1c7d11045940b0a3bc180a808ae34089c8f3dd60`의 Actions run `46544335588`도 completed/failure이며 job `142290962864`의 steps와 logs_url은 null이다. 테스트 실행 여부·실패 원인은 확인할 수 없으므로 assertion 실패로 계산하지 않는다.
 - 새 head `62dad445cf2c03f00561a5a22f5459f36762379f`에 대한 독립 리뷰는 아직 제출되지 않았다. 마지막 CodeRabbit 제출 리뷰는 부모 head `5f864c166b43d9eeeab4c2335a96e6409d70074b` 대상이며, U+00A0 구분자 지적을 수정한 뒤 인라인 회신·해결과 새 head 리뷰를 진행한다.
 - 새 head의 Actions·실제 독립 리뷰를 다시 확인한 뒤 일반 병합 가능 여부를 판단한다. PR #29는 별도 Open 작업으로 보존한다.
