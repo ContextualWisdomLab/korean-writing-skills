@@ -2124,6 +2124,8 @@ qna_seq=338905의 [mn_id=201 상세](https://www.korean.go.kr/front/onlineQna/on
 - `tests/source_traceability_test.py`의 패턴을 `(?ai:https?://)[^\s<>]+`로 바꾸어 ASCII 대소문자 비구분을 HTTP(S) 스킴 부분에만 제한하고, URL 본문에서는 유니코드 공백을 계속 구분자로 처리한다. `tests/test_source_traceability.py`에는 일반 공백과 U+00A0으로 나눈 PDF URL·후속 상담 URL을 각각 확인하는 회귀 테스트를 추가했다. 기존 소문자·대문자·혼합 스킴 중복 테스트는 유지한다. 문서의 기존 후행 공백도 제거했다.
 - 코드·회귀 테스트·출처 장부·관리 기록·CHANGELOG 변경 커밋: `62dad445cf2c03f00561a5a22f5459f36762379f`.
 
+- CodeRabbit의 2026-12-01 00:21:05Z 실제 COMMENTED 리뷰는 parent head `1c7d11045940b0a3bc180a808ae34089c8f3dd60` 대상이다. 유효한 표·목록 날짜 지적은 `2d9972f67ecca3c388a94984f9a56a93e3b26ee3`에서 고쳤고, 정규식 Markdown 이스케이프 지적은 원문에 백슬래시가 하나씩 있음을 확인한 뒤 CodeRabbit이 00:26:49Z에 철회했다. `2d9972f` 대상 전체 리뷰 요청은 00:26:33Z에 `Review rate limited`로 거부됐으므로 완료 리뷰로 계산하지 않는다. 기존 1시간 재요청 간격을 적용하면 다음 요청은 **2026-12-01 10:21:05 KST 이후**에만 시도한다.
+
 ### 검증·병합 경계
 
 - 컨테이너는 Python **3.13.5**, uv **0.10.0**만 설치되어 있다. `git ls-remote`는 `github.com` DNS 조회 실패로 중단됐고 설치된 Python 3.14는 없다. 따라서 저장소를 clone해 Python 3.14 locked 전체 unittest, `skill_structure_test.py`, `source_traceability_test.py`, `public_hygiene_test.sh`, 실제 `git diff --check`, Preview 패키징을 실행하지 않았다.
