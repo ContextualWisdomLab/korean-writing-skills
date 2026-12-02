@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import importlib.util
 import tempfile
+import sys
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +104,773 @@ class TraceabilityContracts(unittest.TestCase):
 
     def test_duplicate_definition_is_rejected(self):
         self.assertRejected(korean_ledger=KOREAN_LEDGER + "\n## G1 · 다른 저자\n")
+
+    def test_duplicate_qna_sequence_is_rejected(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "- URL: https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?qna_seq=322400\n"
+            "## N-Q5 · 상담\n"
+            "- URL: https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=ledger)
+
+    def test_qna_sequence_repeated_within_one_source_is_not_a_duplicate(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "- URL: https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?qna_seq=322400\n"
+            "- 재열람: qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=ledger)
+
+    def test_qna_sequence_reference_links_keep_document_level_definitions(self):
+        duplicate = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "- URL: [원문][q]\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: [원문][q]\n"
+            "\n[q]: https://example.org/front/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=duplicate)
+
+        repeated = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "- URL: [원문][q]\n"
+            "- 재열람: [같은 원문][q]\n"
+            "\n[q]: https://example.org/front/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=repeated)
+
+    def test_qna_sequence_reference_links_after_html_comment_keep_document_definitions(self):
+        duplicate = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<div><!--\n\n"
+            "--></div> [원문][q]\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: [원문][q]\n"
+            "\n[q]: https://example.org/front/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=duplicate)
+
+    def test_qna_sequence_preserves_visible_text_before_inline_html_anchor(self):
+        duplicate = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            '- URL: https://example.org/onlineQnaView.do?qna_seq=322400 <a href="https://example.org/onlineQnaView.do?qna_seq=322401">관련</a>\n'
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=duplicate)
+
+    def test_qna_sequence_ignores_inline_html_code_and_pre_text_in_token_order(self):
+        for tag in ("code", "pre"):
+            with self.subTest(tag=tag):
+                ledger = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 상담\n"
+                    f"- 예시: <{tag}>qna_seq=322400</{tag}>\n"
+                    "- URL: ?qna_seq=322401\n"
+                    "\n## N-Q5 · 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertAccepted(korean_ledger=ledger)
+
+    def test_qna_sequence_ignores_style_and_script_data(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "- 예시: <style>/* qna_seq=322400 */</style>"
+            "<script>const example = 'qna_seq=322401';</script>\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322402\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=ledger)
+
+        for tag, hidden_sequence in (("style", "322400"), ("script", "322401")):
+            with self.subTest(tag=tag):
+                hidden = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 상담\n"
+                    f"<{tag}>qna_seq={hidden_sequence}</{tag}>\n"
+                    "\n## N-Q6 · 상담\n"
+                    f"- URL: https://example.org/onlineQnaView.do?qna_seq={hidden_sequence}\n"
+                )
+                self.assertAccepted(korean_ledger=hidden)
+                self.assertEqual([], trace.qna_sequence_errors(hidden))
+
+    def test_qna_sequence_scans_visible_text_and_links_after_style_and_script(self):
+        visible_text = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<style>qna_seq=322400</style> visible https://example.org/onlineQnaView.do?qna_seq=322401\n"
+            "<script>qna_seq=322402</script>\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
+        )
+        self.assertRejected(korean_ledger=visible_text)
+
+        linked = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<style>qna_seq=322400</style><script>qna_seq=322401</script>"
+            '<a href="https://example.org/onlineQnaView.do?qna_seq=322402">원문</a>\n'
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322402\n"
+        )
+        self.assertRejected(korean_ledger=linked)
+
+    def test_qna_sequence_examples_in_code_blocks_and_html_comments_are_ignored(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "- URL: [원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?qna_seq=322400)\n"
+            "\n```markdown\n"
+            "## N-Q5 · 예시\n"
+            "- URL: https://example.org/front/onlineQnaView.do?qna_seq=322400\n"
+            "```\n"
+            "\n<!--\n"
+            "## N-Q6 · 예시\n"
+            "- URL: https://example.org/front/onlineQnaView.do?qna_seq=322400\n"
+            "-->\n"
+        )
+        self.assertAccepted(korean_ledger=ledger)
+
+    def test_qna_sequence_ignores_html_comments_split_across_markdown_blocks(self):
+        comment_cases = (
+            ("blank lines", "<div><!--\n\nqna_seq=322400\n\n--></div>\n"),
+            ("no blank lines", "<div><!--\nqna_seq=322400\n--></div>\n"),
+            ("entity-encoded closer", "<div><!--\n\n--&gt;\n\nqna_seq=322400\n\n--></div>\n"),
+        )
+        for label, comment in comment_cases:
+            with self.subTest(label=label):
+                ledger = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 상담\n\n"
+                    f"{comment}"
+                    "\n- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
+                    "\n## N-Q5 · 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertAccepted(korean_ledger=ledger)
+
+    def test_qna_sequence_preserves_source_linebreaks_between_block_tokens(self):
+        hidden = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<div><!--\n"
+            "\n--\n"
+            "\n### >\n"
+            "\nqna_seq=322400\n"
+            "\n--></div>\n"
+            "\n- URL: ?qna_seq=322401\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=hidden)
+
+        duplicate_after_close = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<div><!--\n"
+            "\n--\n"
+            "\n### >\n"
+            "\nqna_seq=322400\n"
+            "\n--></div>\n"
+            "\n- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=duplicate_after_close)
+
+    def test_qna_sequence_ignores_inline_code_after_html_comment_closes_in_same_token(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 실제 상담\n"
+            "<div><!--\n\n--></div> `qna_seq=322400`\n\n"
+            "- URL: ?qna_seq=322401\n"
+            "\n## N-Q5 · 실제 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=ledger)
+
+        linked = KOREAN_LEDGER + (
+            "\n## N-Q4 · 실제 상담\n"
+            "<div><!--\n\n--></div> "
+            "<a href=\"https://example.org/onlineQnaView.do?qna_seq=322401\">원문</a> "
+            " `qna_seq=322400`\n"
+            "\n## N-Q5 · 실제 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=linked)
+
+    def test_qna_sequence_ignores_headings_inside_html_comments(self):
+        comment_cases = (
+            ("blank lines", "<div><!--\n\n## N-Q5 · 주석 안의 가짜 항목\n- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n\n--></div>\n"),
+            ("no blank lines", "<div><!--\n## N-Q5 · 주석 안의 가짜 항목\n- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n--></div>\n"),
+        )
+        for label, comment in comment_cases:
+            with self.subTest(label=label):
+                unique = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 실제 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
+                    f"{comment}"
+                    "\n## N-Q6 · 실제 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertAccepted(korean_ledger=unique)
+                self.assertEqual([], trace.qna_sequence_errors(unique))
+
+                duplicate = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 실제 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                    f"{comment}"
+                    "\n## N-Q6 · 실제 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertRejected(korean_ledger=duplicate)
+                errors = trace.qna_sequence_errors(duplicate)
+                self.assertEqual(1, len(errors))
+                self.assertIn("duplicate qna_seq 322400 in N-Q6", errors[0])
+                self.assertIn("first defined in N-Q4", errors[0])
+
+    def test_qna_sequence_flushes_pending_style_close_before_next_markdown_token(self):
+        css = "body{" + "x" * 8192 + "}"
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<div><style>" + css + "\n\n"
+            "</style> [원문][q]\n\n"
+            "## N-Q5 · 상담\n"
+            "[원문][q]\n\n"
+            "[q]: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        errors = trace.qna_sequence_errors(ledger)
+        self.assertEqual(1, len(errors))
+        self.assertIn("duplicate qna_seq 322400 in N-Q5", errors[0])
+        self.assertIn("first defined in N-Q4", errors[0])
+
+        unclosed = ledger.replace("</style> [원문][q]", "[원문][q]", 1)
+        self.assertEqual([], trace.qna_sequence_errors(unclosed))
+
+    def test_qna_sequence_flushes_pending_comment_close_before_suffix_events(self):
+        cases = (
+            (
+                "short-comment-reference-link",
+                "ignored",
+                "[원문][q]",
+                "\n[q]: https://example.org/onlineQnaView.do?qna_seq=322400\n",
+            ),
+            (
+                "long-comment-html-anchor",
+                "x" * 8192,
+                '<a href="https://example.org/onlineQnaView.do?qna_seq=322400">원문</a>',
+                "",
+            ),
+        )
+        for name, comment_body, suffix_link, definition in cases:
+            with self.subTest(name=name):
+                ledger = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 상담\n"
+                    "<div><!--\n" + comment_body + "\n\n"
+                    "--></div> " + suffix_link + " qna_seq=322401\n"
+                    "\n## N-Q5 · 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                    + definition
+                )
+                errors = trace.qna_sequence_errors(ledger)
+                self.assertEqual(1, len(errors))
+                self.assertIn("duplicate qna_seq 322400 in N-Q5", errors[0])
+                self.assertIn("first defined in N-Q4", errors[0])
+
+    def test_qna_sequence_preserves_same_line_table_cell_delimiters_in_html_comment(self):
+        comment = (
+            "<div><!--\n\n"
+            "## N-Q5 · 주석 안의 가짜 항목\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+            "| -- | >a\\|b |\n"
+            "| --- | --- |\n"
+            "| qna_seq=322400 | hidden |\n"
+            "| --> | close |\n"
+            "</div>\n"
+        )
+        duplicate = KOREAN_LEDGER + (
+            "\n## N-Q4 · 실제 상담\n"
+            f"{comment}"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+            "\n## N-Q6 · 실제 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        parsed = trace.MarkdownIt("commonmark").enable("table").parse(duplicate)
+        self.assertIn("table_open", [token.type for token in parsed])
+        errors = trace.qna_sequence_errors(duplicate)
+        self.assertEqual(1, len(errors))
+        self.assertIn("duplicate qna_seq 322400 in N-Q6", errors[0])
+        self.assertIn("first defined in N-Q4", errors[0])
+
+        control = KOREAN_LEDGER + (
+            "\n## N-Q4 · 실제 상담\n"
+            f"{comment}"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
+            "\n## N-Q6 · 실제 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=control)
+        self.assertEqual([], trace.qna_sequence_errors(control))
+
+    def test_qna_sequence_scans_entity_decoded_suffix_after_open_comment_block(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 실제 상담\n"
+            "<div><!--\n\n--></div> https://example.org/onlineQnaView.do?qna_seq&#61;322400\n"
+            "\n## N-Q5 · 실제 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        errors = trace.qna_sequence_errors(ledger)
+        self.assertEqual(1, len(errors))
+        self.assertIn("duplicate qna_seq 322400 in N-Q5", errors[0])
+        self.assertIn("first defined in N-Q4", errors[0])
+
+    def test_qna_sequence_treats_http_scheme_as_ascii_case_insensitive(self):
+        for first_scheme, second_scheme in (
+            ("https", "HTTPS"),
+            ("HTTP", "http"),
+            ("HtTpS", "hTtPs"),
+        ):
+            with self.subTest(first_scheme=first_scheme, second_scheme=second_scheme):
+                first_url = f"{first_scheme}://example.org/onlineQnaView.do?qna_seq=322400"
+                second_url = f"{second_scheme}://example.org/onlineQnaView.do?qna_seq=322400"
+
+                visible_urls = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 상담\n"
+                    f"- URL: {first_url}\n"
+                    "\n## N-Q5 · 상담\n"
+                    f"- URL: {second_url}\n"
+                )
+                self.assertRejected(korean_ledger=visible_urls)
+
+                href_urls = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 상담\n"
+                    f'- URL: <a href="{first_url}">원문</a>\n'
+                    "\n## N-Q5 · 상담\n"
+                    f"- URL: {second_url}\n"
+                )
+                self.assertRejected(korean_ledger=href_urls)
+
+    def test_qna_sequence_keeps_unicode_whitespace_as_url_separator(self):
+        for separator in (" ", "\u00a0"):
+            with self.subTest(separator=repr(separator)):
+                first_pdf = (
+                    "https://example.org/manual.pdf"
+                    f"{separator}https://example.org/onlineQnaView.do?qna_seq=322400"
+                )
+                ledger = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 문장 부호 부분 개정안 PDF\n"
+                    f"- URL: {first_pdf}\n"
+                    "\n## N-Q5 · 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertAccepted(korean_ledger=ledger)
+                self.assertEqual([], trace.qna_sequence_errors(ledger))
+
+    def test_inline_comment_suffix_uses_normalized_markdown_text(self):
+        parser = trace._AnchorHrefParser()
+        token = SimpleNamespace(
+            content="<!-- hidden --> qna_seq&#61;322400",
+            children=[SimpleNamespace(type="html_inline", content="<!-- hidden")],
+        )
+        events = trace._advance_inline_html_state(parser, token, {})
+        visible = "".join(value for kind, value in events if kind == "text")
+        self.assertIn("qna_seq=322400", visible)
+
+    def test_incomplete_html_comment_tracks_pending_queue_and_close_discards_it(self):
+        parser = trace._AnchorHrefParser()
+        has_pending_queue = hasattr(parser, "_pending")
+        if has_pending_queue:
+            parser._parse_threshold = 100
+        parser.feed("<!-- hidden qna_seq=322400")
+        if has_pending_queue:
+            self.assertEqual("", parser.rawdata)
+            self.assertTrue(parser._pending)
+        else:
+            self.assertTrue(parser.rawdata)
+        self.assertTrue(parser.in_comment)
+
+        parser.close()
+        self.assertEqual("", parser.rawdata)
+        if has_pending_queue:
+            self.assertEqual([], parser._pending)
+            self.assertEqual(0, parser._pending_len)
+        self.assertFalse(parser.in_comment)
+        self.assertFalse(any("qna_seq=322400" in value for kind, value in parser.events))
+
+    def test_comment_detector_respects_current_script_style_rawtext_state(self):
+        self.assertFalse(trace._has_unclosed_html_comment("script text <!-- hidden", "script"))
+        self.assertFalse(trace._has_unclosed_html_comment("style text <!-- hidden", "style"))
+        self.assertTrue(trace._has_unclosed_html_comment("</script><!-- visible comment"))
+        self.assertTrue(trace._has_unclosed_html_comment("</style><!-- visible comment"))
+
+    def test_parser_fork_copies_python_314_pending_queue_independently(self):
+        parser = trace._AnchorHrefParser()
+        if not hasattr(parser, "_pending"):
+            self.skipTest("CPython 3.14 runtime has no deferred HTMLParser pending queue")
+        parser.feed("<style>")
+        parser.feed("<span><strong>")
+        parser.feed("</style>")
+        self.assertTrue(parser._pending)
+
+        snapshot = parser.fork()
+        self.assertIsNot(parser._pending, snapshot._pending)
+        pending_snapshot = list(snapshot._pending)
+
+        parser.feed("<div>qna_seq=322400</div>")
+        self.assertEqual(pending_snapshot, snapshot._pending)
+
+        snapshot.feed("<div>qna_seq=322400</div>")
+        snapshot.close()
+        self.assertTrue(
+            any(kind == "text" and "qna_seq=322400" in value for kind, value in snapshot.events)
+        )
+
+    def test_qna_sequence_uses_commonmark_line_endings_not_unicode_separators(self):
+        ledger = KOREAN_LEDGER + (
+            "\r\n## N-Q4 · 상담\u2028제목 이어짐\r\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\r\n"
+            "\r\n## N-Q5 · 상담\r\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\r\n"
+        )
+        errors = trace.qna_sequence_errors(ledger)
+        self.assertEqual(1, len(errors))
+        self.assertIn("duplicate qna_seq 322400 in N-Q5", errors[0])
+        self.assertIn("first defined in N-Q4", errors[0])
+
+    def test_nq12_is_not_classified_as_an_online_ganada_consultation(self):
+        skill = (ROOT / "skills/korean-editing/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("N-Q12는 온라인가나다 상담 항목이 아니며", skill)
+
+    def test_html_comment_detector_requires_exact_rawtext_closing_tag(self):
+        for tag in ("script", "style"):
+            with self.subTest(tag=tag):
+                self.assertFalse(
+                    trace._has_unclosed_html_comment(f"</{tag}-x><!-- hidden", tag)
+                )
+                self.assertFalse(
+                    trace._has_unclosed_html_comment(f"<{tag}>raw </ {tag}><!-- hidden", tag)
+                )
+                self.assertTrue(
+                    trace._has_unclosed_html_comment(f"<{tag}-x><!-- visible", None)
+                )
+                self.assertTrue(
+                    trace._has_unclosed_html_comment(f"</{tag}><!-- visible", tag)
+                )
+
+        parser = trace._AnchorHrefParser()
+        parser.feed("<style>raw </ style><!-- hidden")
+        if sys.implementation.name == "cpython" and sys.version_info < (3, 11):
+            # CPython 3.10 HTMLParser treats the spaced end tag as a style end tag.
+            self.assertFalse(parser.in_non_visible)
+            self.assertTrue(parser.in_comment)
+        else:
+            self.assertTrue(parser.in_non_visible)
+            self.assertFalse(parser.in_comment)
+            parser.feed("</style><!-- visible")
+            self.assertFalse(parser.in_non_visible)
+            self.assertTrue(parser.in_comment)
+
+    def test_rawtext_closing_tag_rejects_nonbreaking_space_delimiter(self):
+        for tag in ("script", "style"):
+            with self.subTest(tag=tag):
+                self.assertFalse(
+                    trace._has_unclosed_html_comment(f"</{tag}\u00a0><!-- hidden", tag)
+                )
+
+        parser = trace._AnchorHrefParser()
+        if hasattr(parser, "_parse_threshold"):
+            parser._parse_threshold = 1
+        parser.feed("<style>raw </style\u00a0><!-- hidden -->")
+        if sys.implementation.name == "cpython" and sys.version_info < (3, 11):
+            # CPython 3.10 HTMLParser accepts NBSP after the tag name.
+            self.assertFalse(parser.in_non_visible)
+            self.assertFalse(parser.in_comment)
+        else:
+            self.assertTrue(parser.in_non_visible)
+            self.assertFalse(parser.in_comment)
+            parser.feed("</style> [원문][q]")
+            self.assertFalse(parser.in_non_visible)
+            self.assertFalse(parser.in_comment)
+
+    def test_qna_sequence_recognizes_reference_after_fake_rawtext_close(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<style>body{content:'</style\u00a0><!-- hidden -->'}\n"
+            "</style>\n\n"
+            "[원문][q]\n"
+            "\n## N-Q5 · 상담\n"
+            "[원문][q]\n\n"
+            "[q]: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        errors = trace.qna_sequence_errors(ledger)
+        self.assertEqual(1, len(errors))
+        self.assertIn("duplicate qna_seq 322400 in N-Q5", errors[0])
+
+    def test_successful_pending_comment_close_keeps_cpython_parse_threshold(self):
+        parser = trace._AnchorHrefParser()
+        if not hasattr(parser, "_pending") or not hasattr(parser, "_parse_threshold"):
+            self.skipTest("CPython 3.14 runtime has no deferred HTMLParser pending queue")
+        parser._parse_threshold = 100
+        parser.feed("<!-- hidden comment")
+        self.assertTrue(parser._pending)
+        self.assertTrue(parser.in_comment)
+
+        parser.feed(
+            '--> <a href="https://example.org/onlineQnaView.do?qna_seq=322400">원문</a>'
+        )
+        self.assertEqual(1, parser._parse_threshold)
+        self.assertTrue(
+            any(kind == "href" and "qna_seq=322400" in value for kind, value in parser.events)
+        )
+
+    def test_failed_pending_comment_flush_restores_cpython_parse_threshold(self):
+        parser = trace._AnchorHrefParser()
+        if not hasattr(parser, "_pending") or not hasattr(parser, "_parse_threshold"):
+            self.skipTest("CPython 3.14 runtime has no deferred HTMLParser pending queue")
+        parser._parse_threshold = 100
+        parser.feed("<!-- hidden comment")
+        previous_threshold = parser._parse_threshold
+        self.assertTrue(parser.in_comment)
+
+        with patch.object(trace.HTMLParser, "feed", side_effect=RuntimeError("forced feed failure")):
+            with self.assertRaisesRegex(RuntimeError, "forced feed failure"):
+                parser.feed("-->")
+        self.assertEqual(previous_threshold, parser._parse_threshold)
+
+    def test_qna_sequence_ignores_h2_inside_html_code_block(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "<div><code>\n\n"
+            "## N-Q5 · 예시\n\n"
+            "qna_seq=322400\n\n"
+            "</code></div>\n\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+            "\n## N-Q6 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        errors = trace.qna_sequence_errors(ledger)
+        self.assertEqual(1, len(errors))
+        self.assertIn("duplicate qna_seq 322400 in N-Q6", errors[0])
+        self.assertIn("first defined in N-Q4", errors[0])
+
+        control = ledger.replace(
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n\n## N-Q6",
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n\n## N-Q6",
+        )
+        self.assertAccepted(korean_ledger=control)
+        self.assertEqual([], trace.qna_sequence_errors(control))
+
+    def test_qna_sequence_ignores_inline_code_and_html_comment_examples(self):
+        first_source = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "- 예시: `qna_seq=322399` <!-- qna_seq=322398 -->\n"
+            "- URL: [원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?qna_seq=322400)\n"
+        )
+        for example_sequence in ("322399", "322398"):
+            with self.subTest(example_sequence=example_sequence):
+                other = first_source + (
+                    "\n## N-Q5 · 상담\n"
+                    f"- URL: https://example.org/onlineQnaView.do?qna_seq={example_sequence}\n"
+                )
+                self.assertAccepted(korean_ledger=other)
+
+        duplicate = first_source + (
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=duplicate)
+
+    def test_rawtext_tag_names_use_ascii_case_insensitive_matching(self):
+        self.assertTrue(trace._has_unclosed_html_comment("<ſtyle><!-- hidden", None))
+        self.assertFalse(trace._has_unclosed_html_comment("</ſtyle><!-- hidden", "style"))
+        self.assertTrue(trace._has_unclosed_html_comment("</STYLE><!-- visible", "style"))
+
+    def test_qna_sequence_uses_first_source_url_not_later_related_links(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q10 · 상담\n"
+            "- URL: [원문](https://example.org/onlineQnaView.do?qna_seq=323925)\n"
+            "\n## N-Q12 · 문장 부호 부분 개정안 PDF\n"
+            "- URL: [문장 부호 부분 개정안](https://example.org/2014_4/24_0413.pdf)\n"
+            "- 확인 내용: PDF의 인용 부호 범위.\n"
+            "- 관련 상담: [되/돼](https://example.org/onlineQnaView.do?qna_seq=323925)\n"
+        )
+        self.assertEqual([], trace.qna_sequence_errors(ledger))
+
+    def test_qna_sequence_detects_block_html_and_markdown_links(self):
+        duplicate = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n\n"
+            '<div><a href="https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?qna_seq=322400">원문</a></div>\n'
+            "\n## N-Q5 · 상담\n"
+            "- URL: [같은 원문](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?qna_seq=322400)\n"
+        )
+        self.assertRejected(korean_ledger=duplicate)
+
+        ignored = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n\n"
+            '<div><!-- <a href="https://example.org/onlineQnaView.do?qna_seq=322400">원문</a> -->'
+            '<code><a href="https://example.org/onlineQnaView.do?qna_seq=322400">예시</a></code></div>\n'
+            "\n## N-Q5 · 상담\n"
+            "- URL: [다른 원문](https://example.org/onlineQnaView.do?qna_seq=322400)\n"
+        )
+        self.assertAccepted(korean_ledger=ignored)
+
+    def test_qna_sequence_keeps_html_code_state_across_markdown_blocks(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n\n"
+            "<div><code>\n\n"
+            '<a href="https://example.org/onlineQnaView.do?qna_seq=322400">예시</a>\n'
+            "</code></div>\n\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=ledger)
+
+    def test_qna_sequence_ignores_naked_sequence_text_and_query_only_fragments(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "qna_seq=322400\n"
+            "- URL: ?qna_seq=322401\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=ledger)
+
+    def test_qna_sequence_merges_tag_split_visible_html_text(self):
+        duplicate = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n\n"
+            "<div>https://example.org/onlineQnaView.do?qna_seq=<span>322400</span></div>\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=duplicate)
+
+        inline_duplicate = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=<span>322400</span>\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=inline_duplicate)
+
+    def test_qna_sequence_keeps_details_and_summary_boundaries(self):
+        markup_cases = (
+            ("details start", "<div>qna_seq=<details open>322400</details></div>"),
+            ("details end", "<div><details open>qna_seq=</details>322400</div>"),
+            ("summary start", "<div><details open>qna_seq=<summary>322400</summary></details></div>"),
+            ("summary end", "<div><details open><summary>qna_seq=</summary>322400</details></div>"),
+        )
+        for boundary, markup in markup_cases:
+            with self.subTest(boundary=boundary):
+                ledger = KOREAN_LEDGER + (
+                    "\n## N-Q4 · 상담\n\n"
+                    f"{markup}\n"
+                    "\n## N-Q5 · 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertAccepted(korean_ledger=ledger)
+
+    def test_qna_sequence_does_not_join_code_text_across_inline_html(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n\n"
+            "<div>qna_seq=<code>ignored</code>322400</div>\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=ledger)
+        self.assertEqual([], trace.qna_sequence_errors(ledger))
+
+    def test_qna_sequence_does_not_join_comment_text_across_inline_html(self):
+        ledger = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n\n"
+            "<div>qna_seq=<!-- ignored -->322401</div>\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322401\n"
+        )
+        self.assertAccepted(korean_ledger=ledger)
+        self.assertEqual([], trace.qna_sequence_errors(ledger))
+
+    def test_qna_sequence_keeps_block_text_boundaries(self):
+        block_split = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n\n"
+            "<div>qna_seq=</div>\n"
+            "322400\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertAccepted(korean_ledger=block_split)
+
+    def test_qna_sequence_preserves_html_href_and_visible_text_order(self):
+        text_before_href = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n\n"
+            '<div>https://example.org/onlineQnaView.do?qna_seq=322400 <a href="https://example.org/onlineQnaView.do?qna_seq=322401">다른 원문</a></div>\n'
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=text_before_href)
+
+        href_before_text = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n\n"
+            '<div><a href="https://example.org/onlineQnaView.do?qna_seq=322400">qna_seq=322401</a></div>\n'
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=href_before_text)
+
+    def test_qna_sequence_ignores_inline_html_code_and_pre_tokens_across_boundaries(self):
+        inline_html = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            '- 예시: <code><a href="https://example.org/onlineQnaView.do?qna_seq=322400">예시</a></code> '
+            '<pre>qna_seq=322400</pre>\n'
+            '- URL: <a href="https://example.org/onlineQnaView.do?qna_seq=322401">실제 원문</a>\n'
+            "\n## N-Q5 · 상담\n"
+            "- URL: [다른 원문](https://example.org/onlineQnaView.do?qna_seq=322400)\n"
+        )
+        self.assertAccepted(korean_ledger=inline_html)
+
+    def test_qna_sequence_preserves_inline_html_anchor_order_before_text_and_markdown_links(self):
+        anchor_before_text = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            '- URL: <a href="https://example.org/onlineQnaView.do?qna_seq=322400">원문</a>; 관련 qna_seq=322401\n'
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=anchor_before_text)
+
+        anchor_before_markdown = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            '- URL: <a href="https://example.org/onlineQnaView.do?qna_seq=322400">원문</a> '
+            "[관련](https://example.org/onlineQnaView.do?qna_seq=322401)\n"
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=anchor_before_markdown)
+
+    def test_qna_sequence_detects_duplicate_from_single_inline_html_anchor(self):
+        single_anchor = KOREAN_LEDGER + (
+            "\n## N-Q4 · 상담\n"
+            '- URL: <a href="https://example.org/onlineQnaView.do?qna_seq=322400">원문</a>\n'
+            "\n## N-Q5 · 상담\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+        )
+        self.assertRejected(korean_ledger=single_anchor)
+
+    def test_qna_sequence_carries_open_html_state_from_heading_into_body(self):
+        for tag in ("style", "script", "code", "pre"):
+            with self.subTest(tag=tag):
+                hidden_sequence = KOREAN_LEDGER + (
+                    f"\n## N-Q4 · 상담 <{tag}>\n"
+                    "qna_seq=322400\n"
+                    f"</{tag}>\n"
+                    "- URL: ?qna_seq=322401\n"
+                    "\n## N-Q5 · 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertAccepted(korean_ledger=hidden_sequence)
+
+                visible_sequence = KOREAN_LEDGER + (
+                    f"\n## N-Q4 · 상담 <{tag}>\n"
+                    "qna_seq=322400\n"
+                    f"</{tag}>\n"
+                    "https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                    "- URL: ?qna_seq=322401\n"
+                    "\n## N-Q5 · 상담\n"
+                    "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+                )
+                self.assertRejected(korean_ledger=visible_sequence)
 
     # GREEN controls.
     def test_ranges_lists_and_aliases_are_accepted(self):

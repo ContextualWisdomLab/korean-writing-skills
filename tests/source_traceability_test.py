@@ -7,8 +7,10 @@ allowed only when the IDs are qualified with that skill name in the same prose
 run, e.g. ``korean-editing K2`` or ``korean-editing M-HANI1–4, M-HEO1``.
 Run: uv run --locked python tests/source_traceability_test.py
 
-Recognized citation forms (prose only; CommonMark code, HTML, link
-destinations and bare URLs are skipped, and prose runs break at line ends):
+Recognized source-ID citations are prose-only; CommonMark code, HTML text, link
+destinations and bare URLs are skipped, and prose runs break at line ends.
+The qna_seq duplicate guard reads Markdown destinations plus visible HTML text
+and anchor hrefs in document order, preserving code/comment state across blocks:
 
 - a ledger family followed by a number, e.g. ``N-Q3``, ``S8``, ``P-SONG2008``.
   Families are derived from the IDs the two ledgers define, plus the committed
@@ -31,7 +33,10 @@ entry was read correctly or that a rule is supported by its source.
 """
 from __future__ import annotations
 
+import copy
 import re
+from types import SimpleNamespace
+from html.parser import HTMLParser
 from pathlib import Path
 
 from markdown_it import MarkdownIt
@@ -87,18 +92,36 @@ def family_of(identifier: str) -> str:
     return re.sub(r"\d+$", "", identifier)
 
 
+def _commonmark_lines(text: str, *, keepends: bool = False) -> list[str]:
+    """Split only on CommonMark line endings (CRLF, CR, LF), not Unicode separators."""
+    if not text:
+        return []
+    parts = re.split(r"(\r\n|\r|\n)", text)
+    lines: list[str] = []
+    for index in range(0, len(parts), 2):
+        body = parts[index]
+        ending = parts[index + 1] if index + 1 < len(parts) else ""
+        if not body and not ending and index == len(parts) - 1:
+            continue
+        lines.append(body + ending if keepends else body)
+    return lines
+
+
 def ledger_definitions(ledger_text: str) -> tuple[dict[str, int], list[str]]:
     """Return definitions from rendered CommonMark blocks, with line numbers."""
+    lines = _commonmark_lines(ledger_text)
     defined: dict[str, int] = {}
     errors: list[str] = []
-    tokens = MarkdownIt("commonmark").enable("table").parse(ledger_text)
+    env = {}
+    markdown = MarkdownIt("commonmark").enable("table")
+    tokens = markdown.parse(ledger_text, env)
     for position, token in enumerate(tokens):
         if token.type == "fence" or token.type == "html_block" or token.map is None:
             continue
         if token.type == "heading_open" and token.tag == "h2":
             # Reuse the prose run boundaries, not raw code/comment/destination
             # bytes. A non-text inline token cannot join two definition halves.
-            match = HEADING_DEFINITION.match(ledger_text.splitlines()[token.map[0]])
+            match = HEADING_DEFINITION.match(lines[token.map[0]])
             runs = prose_segments("## " + tokens[position + 1].content)
             found = [match.group(1)] if match else []
             if match:
@@ -111,11 +134,11 @@ def ledger_definitions(ledger_text: str) -> tuple[dict[str, int], list[str]]:
         elif token.type == "table_open" or token.type == "bullet_list_open":
             continue
         elif token.type == "tr_open" and token.map is not None:
-            row = ledger_text.splitlines()[token.map[0]]
+            row = lines[token.map[0]]
             match = TABLE_DEFINITION.match(row)
             found = [match.group(1)] if match else []
         elif token.type == "list_item_open" and token.map is not None:
-            line = ledger_text.splitlines()[token.map[0]]
+            line = lines[token.map[0]]
             match = BULLET_DEFINITION.match(line)
             found = [match.group(1)] if match else []
         else:
@@ -130,7 +153,7 @@ def ledger_definitions(ledger_text: str) -> tuple[dict[str, int], list[str]]:
 
 
 def _ledger_section(ledger_text: str, identifier: str) -> str:
-    lines = ledger_text.splitlines()
+    lines = _commonmark_lines(ledger_text)
     for index, line in enumerate(lines):
         match = HEADING_DEFINITION.match(line)
         if match and match.group(1) == identifier:
@@ -342,6 +365,522 @@ def check_document(text: str, skill: str, index: _Index) -> list[tuple[int, str]
     return errors
 
 
+QNA_HEADING = re.compile(r"^##\s+(N-Q\d+)\s+·")
+QNA_SEQUENCE = re.compile(r"\bqna_seq\s*=\s*(\d+)\b")
+
+
+def _has_unclosed_html_comment(source: str, cdata_elem: str | None = None) -> bool:
+    """Find an unfinished comment in unparsed input, excluding script/style raw text."""
+    if cdata_elem in {"script", "style"}:
+        closing_rawtext = re.search(
+            rf"</{re.escape(cdata_elem)}(?=[\t\n\r\f />])[^>]*>", source, re.IGNORECASE | re.ASCII
+        )
+        if closing_rawtext is None:
+            return False
+        source = source[closing_rawtext.start():]
+
+    cursor = 0
+    while cursor < len(source):
+        comment_start = source.find("<!--", cursor)
+        rawtext_start = re.search(r"<\s*(script|style)(?=[\t\n\r\f />])[^>]*>", source[cursor:], re.IGNORECASE | re.ASCII)
+        rawtext_position = cursor + rawtext_start.start() if rawtext_start else -1
+        if rawtext_start and (comment_start < 0 or rawtext_position < comment_start):
+            tag = rawtext_start.group(1)
+            rawtext_content_start = cursor + rawtext_start.end()
+            closing_rawtext = re.search(
+                rf"</{re.escape(tag)}(?=[\t\n\r\f />])[^>]*>",
+                source[rawtext_content_start:],
+                re.IGNORECASE | re.ASCII,
+            )
+            if closing_rawtext is None:
+                return False
+            cursor = rawtext_content_start + closing_rawtext.end()
+            continue
+        if comment_start < 0:
+            return False
+        comment_end = source.find("-->", comment_start + 4)
+        if comment_end < 0:
+            return True
+        cursor = comment_end + 3
+    return False
+
+
+class _AnchorHrefParser(HTMLParser):
+    """Collect ordered visible-text and href events, excluding examples."""
+
+    _BLOCK_TAGS = {
+        "address", "article", "aside", "blockquote", "body", "dd", "details", "div",
+        "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form",
+        "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "li", "main",
+        "nav", "ol", "p", "section", "summary", "table", "tbody", "td", "tfoot",
+        "th", "thead", "tr", "ul",
+    }
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.events: list[tuple[str, str]] = []
+        self._literal_depth = 0
+        self._non_visible_depth = 0
+        self._comment_open = False
+
+    def fork(self) -> "_AnchorHrefParser":
+        """Copy parser buffers, including the independent 3.14 pending queue."""
+        clone = _AnchorHrefParser()
+        for name, value in vars(self).items():
+            if name != "events":
+                setattr(clone, name, copy.deepcopy(value))
+        clone.events = []
+        return clone
+
+    def _boundary(self) -> None:
+        self.events.append(("boundary", ""))
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        normalized = tag.casefold()
+        if self._literal_depth:
+            if normalized in {"code", "pre"}:
+                self._boundary()
+                self._literal_depth += 1
+            return
+        if normalized in {"style", "script"}:
+            self._boundary()
+            self._non_visible_depth += 1
+            return
+        if self._non_visible_depth:
+            return
+        if normalized in {"code", "pre"}:
+            self._boundary()
+            self._literal_depth = 1
+            return
+        if normalized in self._BLOCK_TAGS:
+            self._boundary()
+        if normalized == "a":
+            for name, value in attrs:
+                if name and name.casefold() == "href" and value:
+                    self._boundary()
+                    self.events.append(("href", value))
+                    self._boundary()
+                    break
+        elif normalized in {"br", "hr"}:
+            self._boundary()
+
+    @property
+    def in_literal(self) -> bool:
+        return self._literal_depth > 0
+
+    @property
+    def in_non_visible(self) -> bool:
+        return self._non_visible_depth > 0
+
+    def feed(self, data: str) -> None:
+        """Flush deferred raw-text and comment closes before later tokens inspect visibility."""
+        pending = getattr(self, "_pending", None)
+        pending_text = "".join(pending or ())
+        buffered_input = self.rawdata + pending_text + data
+        rawtext_close_pending = bool(pending) and self.cdata_elem in {"script", "style"} and re.search(
+            rf"</{re.escape(self.cdata_elem)}(?=[\t\n\r\f />])",
+            buffered_input,
+            re.IGNORECASE | re.ASCII,
+        )
+        comment_close_pending = self._comment_open and "-->" in buffered_input
+        has_parse_threshold = hasattr(self, "_parse_threshold")
+        previous_threshold = getattr(self, "_parse_threshold", None)
+        flush_pending = has_parse_threshold and (rawtext_close_pending or comment_close_pending)
+        if flush_pending:
+            self._parse_threshold = 1
+        try:
+            super().feed(data)
+        except BaseException:
+            if flush_pending:
+                self._parse_threshold = previous_threshold
+            raise
+        buffered = self.rawdata + "".join(getattr(self, "_pending", ()))
+        self._comment_open = _has_unclosed_html_comment(buffered, self.cdata_elem)
+
+    @property
+    def in_comment(self) -> bool:
+        """Return wrapper-tracked comment state, independent of rawdata buffering."""
+        return self._comment_open
+
+    def close(self) -> None:
+        if self.in_comment:
+            self.rawdata = ""
+            pending = getattr(self, "_pending", None)
+            if pending is not None:
+                pending.clear()
+            if hasattr(self, "_pending_len"):
+                self._pending_len = 0
+            self._comment_open = False
+            self._boundary()
+        super().close()
+
+    def handle_endtag(self, tag: str) -> None:
+        normalized = tag.casefold()
+        if self._literal_depth:
+            if normalized in {"code", "pre"}:
+                self._literal_depth -= 1
+                self._boundary()
+            return
+        if normalized in {"style", "script"}:
+            if self._non_visible_depth:
+                self._non_visible_depth -= 1
+                if not self._non_visible_depth:
+                    self._boundary()
+            return
+        if self._non_visible_depth:
+            return
+        if normalized in self._BLOCK_TAGS or normalized in {"br", "hr"}:
+            self._boundary()
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        normalized = tag.casefold()
+        if normalized in {"code", "pre", "style", "script"}:
+            if self._literal_depth or self._non_visible_depth:
+                return
+            self._boundary()
+            self._boundary()
+            return
+        self.handle_starttag(tag, attrs)
+        if normalized in self._BLOCK_TAGS or normalized in {"br", "hr"}:
+            self._boundary()
+
+    def handle_data(self, data: str) -> None:
+        if not self.in_literal and not self.in_non_visible and data:
+            self.events.append(("text", data))
+
+    def handle_comment(self, data: str) -> None:
+        self._boundary()
+
+
+def _source_block_separator(
+    source_lines: list[str],
+    previous_end_line: int | None,
+    previous_content: str,
+    next_start_line: int,
+    next_content: str,
+    source_cursors: dict[int, int] | None = None,
+) -> str:
+    """Preserve raw separators while consuming repeated fragments in source order."""
+    cursors = source_cursors if source_cursors is not None else {}
+    if next_start_line >= len(source_lines):
+        return ""
+    next_line = source_lines[next_start_line].rstrip("\r\n")
+    next_content_lines = _commonmark_lines(next_content)
+    first_content_line = next_content_lines[0] if next_content_lines else ""
+
+    if previous_end_line is None:
+        if first_content_line:
+            position = next_line.find(first_content_line, cursors.get(next_start_line, 0))
+            if position >= 0:
+                cursors[next_start_line] = position + len(first_content_line)
+        return ""
+
+    if next_start_line == previous_end_line - 1:
+        cursor = cursors.get(next_start_line, 0)
+        next_fragment = first_content_line.strip()
+        if next_fragment:
+            next_position = next_line.find(next_fragment, cursor)
+            if next_position >= 0:
+                cursors[next_start_line] = next_position + len(next_fragment)
+                return next_line[cursor:next_position]
+            # Markdown may normalize escaped table pipes, so the rendered cell
+            # text is not always searchable in the raw source line. Keep a
+            # harmless boundary rather than concatenating adjacent cell text.
+            return " "
+        return ""
+    if next_start_line < previous_end_line - 1:
+        return ""
+
+    separator = "".join(
+        line[len(line.rstrip("\r\n")) :]
+        for line in source_lines[previous_end_line - 1 : next_start_line]
+    )
+    trailing = re.search(r"(?:\r\n|\n|\r)+$", previous_content)
+    if trailing:
+        existing = trailing.group(0)
+        overlap = 0
+        for size in range(min(len(existing), len(separator)), 0, -1):
+            if existing.endswith(separator[:size]):
+                overlap = size
+                break
+        separator = separator[overlap:]
+
+    if first_content_line:
+        cursor = cursors.get(next_start_line, 0)
+        position = next_line.find(first_content_line, cursor)
+        marker = re.match(r"^\s*(?:#{1,6}\s+|>\s*|[-+*]\s+|\d+[.)]\s+)", next_line)
+        if position == cursor and marker and cursor == 0:
+            candidate = next_line.rfind(first_content_line)
+            if candidate >= marker.end():
+                position = candidate
+        if position > cursor:
+            separator += next_line[cursor:position]
+        elif position < 0 and marker:
+            separator += marker.group(0)
+        if position >= 0:
+            cursors[next_start_line] = position + len(first_content_line)
+    return separator
+
+def _normalized_inline_children(source: str, env) -> list:
+    """Parse a Markdown suffix through core normalization using the document env."""
+    inline_markdown = MarkdownIt("commonmark")
+    parsed = inline_markdown.parseInline(source, env)
+    return parsed[0].children or [] if parsed else []
+
+
+def _advance_inline_html_state(parser: _AnchorHrefParser, token, env) -> list[tuple[str, str]]:
+    """Return HTML and Markdown events in source order, preserving parser state."""
+    source = token.content
+    children = token.children or []
+    events: list[tuple[str, str]] = []
+
+    if parser.in_comment:
+        closing = source.find("-->")
+        if closing < 0:
+            previous_count = len(parser.events)
+            parser.feed(source)
+            events.extend(parser.events[previous_count:])
+            return events
+        previous_count = len(parser.events)
+        parser.feed(source[:closing + 3])
+        events.extend(parser.events[previous_count:])
+        suffix = source[closing + 3:]
+        if suffix:
+            suffix_children = _normalized_inline_children(suffix, env)
+            events.extend(
+                _advance_inline_html_state(
+                    parser,
+                    SimpleNamespace(content=suffix, children=suffix_children),
+                    env,
+                )
+            )
+        return events
+
+    raw_cursor = 0
+    for child in children:
+        if child.type == "html_inline":
+            position = source.find(child.content, raw_cursor)
+            if position < 0:
+                position = raw_cursor
+            else:
+                raw_cursor = position + len(child.content)
+            previous_count = len(parser.events)
+            parser.feed(child.content)
+            events.extend(parser.events[previous_count:])
+
+            if parser.in_comment:
+                after_child = position + len(child.content)
+                closing = source.find("-->", after_child)
+                if closing < 0:
+                    previous_count = len(parser.events)
+                    parser.feed(source[after_child:])
+                    events.extend(parser.events[previous_count:])
+                    return events
+
+                previous_count = len(parser.events)
+                parser.feed(source[after_child:closing + 3])
+                events.extend(parser.events[previous_count:])
+                suffix = source[closing + 3:]
+                if suffix:
+                    suffix_children = _normalized_inline_children(suffix, env)
+                    events.extend(
+                        _advance_inline_html_state(
+                            parser,
+                            SimpleNamespace(content=suffix, children=suffix_children),
+                            env,
+                        )
+                    )
+                return events
+            continue
+
+        if parser.in_comment or parser.in_literal or parser.in_non_visible:
+            continue
+        if child.type == "link_open":
+            events.extend(
+                (("boundary", ""), ("href", child.attrGet("href") or ""), ("boundary", ""))
+            )
+        elif child.type == "text":
+            events.append(("text", child.content))
+        elif child.type in {"code_inline", "hardbreak"}:
+            events.append(("boundary", ""))
+        elif child.type == "softbreak":
+            events.append(("text", " "))
+
+    return events
+
+
+def _first_qna_sequence(
+    tokens,
+    start_line: int,
+    end_line: int,
+    env,
+    initial_parser: _AnchorHrefParser | None = None,
+    source_lines: list[str] | None = None,
+) -> str | None:
+    """Return qna_seq from the first visible HTTP(S) source URL in the section.
+
+    The first complete visible HTTP(S) URL identifies the primary source;
+    later URLs may be cross-references and must not redefine the section
+    identity. Bare qna_seq text and query-only fragments are not source URLs.
+    Adjacent visible-text events are joined only within the same HTML/Markdown
+    boundary so a URL split by inline tags remains detectable. The full-document
+    parse environment is reused when a comment closes and its Markdown suffix
+    is reparsed, preserving reference-link definitions. Literal code/pre state
+    is checked at each token, and the initial parser snapshot preserves HTML
+    state opened in the H2 title.
+    """
+    parser = initial_parser.fork() if initial_parser is not None else _AnchorHrefParser()
+    events: list[tuple[str, str]] = []
+    source_cursors: dict[int, int] = {}
+    previous_end_line = start_line if initial_parser is not None else None
+    previous_content = ""
+    for token in tokens:
+        if token.map is None:
+            continue
+        token_start, token_end = token.map
+        if token_end <= start_line or token_start >= end_line:
+            continue
+        if token.type in {"html_block", "inline"} and source_lines is not None:
+            separator = _source_block_separator(
+                source_lines, previous_end_line, previous_content, token_start, token.content, source_cursors
+            )
+            if separator:
+                parser.feed(separator)
+        if token.type == "html_block":
+            events.append(("boundary", ""))
+            previous_count = len(parser.events)
+            parser.feed(token.content)
+            events.extend(parser.events[previous_count:])
+            events.append(("boundary", ""))
+        elif token.type == "inline":
+            events.append(("boundary", ""))
+            events.extend(_advance_inline_html_state(parser, token, env))
+            events.append(("boundary", ""))
+        else:
+            events.append(("boundary", ""))
+        if token.type in {"html_block", "inline"}:
+            previous_end_line = token_end
+            previous_content = token.content
+
+    previous_count = len(parser.events)
+    parser.close()
+    events.extend(parser.events[previous_count:])
+
+    text_parts: list[str] = []
+
+    def consume_visible_text() -> tuple[bool, str | None]:
+        visible_text = "".join(text_parts)
+        text_parts.clear()
+        url_match = re.search(r"(?ai:https?://)[^\s<>]+", visible_text)
+        if url_match is None:
+            return False, None
+        match = QNA_SEQUENCE.search(url_match.group(0))
+        return True, match.group(1) if match else None
+
+    for kind, value in events:
+        if kind == "text":
+            text_parts.append(value)
+        elif kind == "boundary":
+            found, sequence = consume_visible_text()
+            if found:
+                return sequence
+        elif kind == "href":
+            found, sequence = consume_visible_text()
+            if found:
+                return sequence
+            if re.match(r"https?://", value, flags=re.IGNORECASE | re.ASCII):
+                match = QNA_SEQUENCE.search(value)
+                return match.group(1) if match else None
+    found, sequence = consume_visible_text()
+    return sequence if found else None
+
+
+def qna_sequence_errors(ledger_text: str) -> list[str]:
+    """Reject duplicate qna_seq values across canonical N-Q source entries.
+
+    Section boundaries come from rendered CommonMark H2 tokens, not raw heading
+    text. The first visible HTTP(S) URL in each section identifies its primary
+    source; later URLs may be cross-references to related consultations. A PDF
+    or other non-Q&A primary source therefore has no qna_seq identity. HTML
+    state opened in a source heading is carried into that heading's body scan.
+    """
+    lines = _commonmark_lines(ledger_text)
+    source_lines = _commonmark_lines(ledger_text, keepends=True)
+    env = {}
+    markdown = MarkdownIt("commonmark").enable("table")
+    tokens = markdown.parse(ledger_text, env)
+    h2_starts = []
+    qna_headings: list[tuple[str, int, int, _AnchorHrefParser]] = []
+    pending_qna_heading: tuple[str, int, int] | None = None
+    comment_parser = _AnchorHrefParser()
+    previous_end_line = None
+    previous_content = ""
+    source_cursors: dict[int, int] = {}
+    for token in tokens:
+        if token.type == "heading_open":
+            pending_qna_heading = None
+            if (
+                token.tag == "h2"
+                and token.map is not None
+                and not comment_parser.in_comment
+                and not comment_parser.in_literal
+                and not comment_parser.in_non_visible
+            ):
+                heading_start = token.map[0]
+                h2_starts.append(heading_start)
+                match = QNA_HEADING.match(lines[heading_start])
+                if match:
+                    pending_qna_heading = (match.group(1), heading_start, token.map[1])
+            continue
+
+        if token.type == "html_block":
+            if token.map is not None:
+                separator = _source_block_separator(
+                    source_lines, previous_end_line, previous_content, token.map[0], token.content, source_cursors
+                )
+                if separator:
+                    comment_parser.feed(separator)
+                previous_end_line = token.map[1]
+                previous_content = token.content
+            comment_parser.feed(token.content)
+        elif token.type == "inline":
+            if token.map is not None:
+                separator = _source_block_separator(
+                    source_lines, previous_end_line, previous_content, token.map[0], token.content, source_cursors
+                )
+                if separator:
+                    comment_parser.feed(separator)
+                previous_end_line = token.map[1]
+                previous_content = token.content
+            _advance_inline_html_state(comment_parser, token, env)
+            if pending_qna_heading is not None:
+                qna_headings.append((*pending_qna_heading, comment_parser.fork()))
+                pending_qna_heading = None
+        elif token.type == "heading_close":
+            pending_qna_heading = None
+    comment_parser.close()
+
+    seen: dict[str, tuple[str, int]] = {}
+    errors: list[str] = []
+    for source_id, heading_start, body_start, initial_parser in qna_headings:
+        end_line = next((start for start in h2_starts if start > heading_start), len(lines))
+        sequence = _first_qna_sequence(
+            tokens, body_start, end_line, env, initial_parser, source_lines
+        )
+        if sequence is None:
+            continue
+        line_number = heading_start + 1
+        if sequence in seen:
+            first_id, first_line = seen[sequence]
+            errors.append(
+                f"duplicate qna_seq {sequence} in {source_id} at line {line_number}; "
+                f"first defined in {first_id} at line {first_line}"
+            )
+        else:
+            seen[sequence] = (source_id, line_number)
+    return errors
+
+
 def validate_repository(root: Path) -> list[str]:
     """Validate both skills under ``root`` and return human-readable errors."""
     texts: dict[str, str] = {}
@@ -355,6 +894,7 @@ def validate_repository(root: Path) -> list[str]:
         texts[skill] = ledger_path.read_text(encoding="utf-8")
         ledgers[skill], duplicate_errors = ledger_definitions(texts[skill])
         errors.extend(f"{skill}: {error}" for error in duplicate_errors)
+        errors.extend(f"{skill}: {error}" for error in qna_sequence_errors(texts[skill]))
     for skill, ledger_text in texts.items():
         for alias, target in ALIASES.get(skill, {}).items():
             if ALIAS_DEFINITION_TEXT[(skill, target)] not in _ledger_section(ledger_text, target):
