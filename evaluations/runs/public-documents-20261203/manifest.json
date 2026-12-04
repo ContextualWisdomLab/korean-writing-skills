@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-03",
+  "case": "public notice editing",
+  "attempts": 1,
+  "result": "PASS",
+  "internal_acceptance_boundary": "Each axis >= 2; not a validated cut score",
+  "runner": "Fresh independent context; saw the request and scoped skill/reference only; no author answer or diff",
+  "scorer": "Separate context; saw request, candidate output, and rubric only; no skill or source ledger",
+  "limitations": "The skill files were read from the shared read-only checkout rather than copied into a separate filesystem. One case does not establish general effectiveness.",
+  "sha256": {
+    "input.md": "b476272cb98ea4a892139dd4ac46213adf4374caf76f330e6b3a69fa9f123636",
+    "output.md": "f4973e54918b3a95508102c20e9a0d7ac67a1f3ec5174ff3b0cf02faeedb049c",
+    "review.md": "b75ee5f30df84298cb3c98e120b44d9a74586bfe044bc4d86baa28248272246e",
+    "skill_entrypoint": "9e1a42fa5bfe5b0dba42b9aeb54aa44d22a6e4a45f92d180dbb797edf8bb985f",
+    "public_document_reference": "cc3b86e5e0f1028f97221843b45c45abaf08f0f0871317c2c8de9f1c99cf3096",
+    "source_ledger": "f11aaf3a61cc4b351b611fd040e32188d587f5637dba4bf44f9b371a953a4483",
+    "scoring_rubric": "0d42c968dc51887afebc053e039597da6448c0baeb4db9b570991863edcd65a3",
+    "scoring_axes": "fb2a6c7d9c5db86817d6ab02549254436dc58ef85a0439230a131fb0fe63fbe6"
+  }
+}
