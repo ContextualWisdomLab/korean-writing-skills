@@ -9,6 +9,8 @@ permissions:
 jobs:
   validate:
     name: Korean editing scope contract
+    # Defense in depth. The runner group must independently restrict this workflow and ref.
+    if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'ContextualWisdomLab/korean-writing-skills' && github.ref == 'refs/heads/main' && github.ref_protected }}
     runs-on:
       group: kws-s1-trusted
       labels: kws-s1-trusted
