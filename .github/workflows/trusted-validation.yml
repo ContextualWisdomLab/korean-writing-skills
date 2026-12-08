@@ -1,24 +1,95 @@
 name: Trusted validation
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: kws-protected-main-validation
+  cancel-in-progress: false
+
 jobs:
   validate:
-    name: Korean editing scope contract
-    # Defense in depth. The runner group must independently restrict this workflow and ref.
-    if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'ContextualWisdomLab/korean-writing-skills' && github.ref == 'refs/heads/main' && github.ref_protected }}
+    name: Python 3.14 locked tests and preview packages
+    # The runner group must independently allow only this repo, workflow and main ref.
+    if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.repository == 'ContextualWisdomLab/korean-writing-skills' && github.ref == 'refs/heads/main' && github.ref_protected }}
     runs-on:
       group: kws-s1-trusted
       labels: kws-s1-trusted
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - name: Check out source
+      - name: Recheck exact trusted event and runner prerequisites
+        shell: bash
+        run: |
+          case "$GITHUB_EVENT_NAME" in push|workflow_dispatch) ;; *) exit 1 ;; esac
+          test "$GITHUB_REPOSITORY" = ContextualWisdomLab/korean-writing-skills
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_REF_PROTECTED" = true
+          command -v rg
+          job_dir="$(mktemp -d "${RUNNER_TEMP:?}/kws-s1.XXXXXXXX")"
+          mkdir -m 700 "$job_dir/home"
+          {
+            printf 'HOME=%s/home\n' "$job_dir"
+            printf 'KWS_JOB_DIR=%s\n' "$job_dir"
+            printf 'UV_CACHE_DIR=%s/cache\n' "$job_dir"
+            printf 'UV_PYTHON_INSTALL_DIR=%s/python\n' "$job_dir"
+            printf 'UV_PROJECT_ENVIRONMENT=%s/venv\n' "$job_dir"
+          } >> "$GITHUB_ENV"
+      - name: Check out the admitted main commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: false
-      - name: Run Korean editing scope contract
-        run: python -m unittest discover -s tests -p 'test_scope_routing_contract.py' -v
+      - name: Install uv
+        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          version: '0.13.7'
+          enable-cache: false
+          cache-local-path: ${{ env.UV_CACHE_DIR }}
+      - name: Install Python and locked dependencies
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          uv python install --no-bin 3.14
+          uv sync --locked --python 3.14
+          uv run --locked --python 3.14 python --version
+      - name: Full unittest suite
+        run: uv run --locked --python 3.14 python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Skill structure and source traceability
+        run: |
+          uv run --locked --python 3.14 python tests/skill_structure_test.py
+          uv run --locked --python 3.14 python tests/source_traceability_test.py
+      - name: Public hygiene
+        run: bash tests/public_hygiene_test.sh
+      - name: Diff whitespace validation
+        shell: bash
+        env:
+          PREVIOUS_SHA: ${{ github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            [[ "$PREVIOUS_SHA" =~ ^[0-9a-f]{40}$ ]]
+            git merge-base --is-ancestor "$PREVIOUS_SHA" "$GITHUB_SHA"
+            git diff --check "$PREVIOUS_SHA" "$GITHUB_SHA"
+          elif git rev-parse --verify --quiet "$GITHUB_SHA^1" >/dev/null; then
+            git diff --check "$GITHUB_SHA^1" "$GITHUB_SHA"
+          else
+            git show --format= --check "$GITHUB_SHA"
+          fi
+      - name: Package both skill previews outside the repository
+        run: |
+          uv run --locked --python 3.14 python scripts/package_skills.py --output "$KWS_JOB_DIR/preview"
+          test -f "$KWS_JOB_DIR/preview/korean-editing-preview.zip"
+          test -f "$KWS_JOB_DIR/preview/apa7-manuscript-writing-preview.zip"
+          test -f "$KWS_JOB_DIR/preview/manifest.json"
+      - name: Remove this job's temporary dependencies and previews
+        if: ${{ always() && env.KWS_JOB_DIR != '' }}
+        shell: bash
+        run: |
+          job_name="${KWS_JOB_DIR##*/}"
+          [[ "$job_name" =~ ^kws-s1\.[A-Za-z0-9]{8}$ ]]
+          test "$KWS_JOB_DIR" = "$RUNNER_TEMP/$job_name"
+          rm -rf -- "$KWS_JOB_DIR"
