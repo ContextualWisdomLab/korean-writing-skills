@@ -374,7 +374,7 @@ class TraceabilityContracts(unittest.TestCase):
         comment = (
             "<div><!--\n\n"
             "## N-Q5 · 주석 안의 가짜 항목\n"
-            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n"
+            "- URL: https://example.org/onlineQnaView.do?qna_seq=322400\n\n"
             "| -- | >a\\|b |\n"
             "| --- | --- |\n"
             "| qna_seq=322400 | hidden |\n"
@@ -502,17 +502,17 @@ class TraceabilityContracts(unittest.TestCase):
             self.skipTest("CPython 3.14 runtime has no deferred HTMLParser pending queue")
         parser.feed("<style>")
         parser.feed("<span><strong>")
-        parser.feed("</style>")
+        parser.feed("</sty")
         self.assertTrue(parser._pending)
 
         snapshot = parser.fork()
         self.assertIsNot(parser._pending, snapshot._pending)
         pending_snapshot = list(snapshot._pending)
 
-        parser.feed("<div>qna_seq=322400</div>")
+        parser.feed("le><div>qna_seq=322400</div>")
         self.assertEqual(pending_snapshot, snapshot._pending)
 
-        snapshot.feed("<div>qna_seq=322400</div>")
+        snapshot.feed("le><div>qna_seq=322400</div>")
         snapshot.close()
         self.assertTrue(
             any(kind == "text" and "qna_seq=322400" in value for kind, value in snapshot.events)
