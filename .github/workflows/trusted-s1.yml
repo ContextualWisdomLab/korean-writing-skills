@@ -1,0 +1,23 @@
+name: Trusted S1 validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.repository == 'ContextualWisdomLab/korean-writing-skills' && github.ref == 'refs/heads/main' && github.ref_protected
+    name: Korean editing scope contract
+    runs-on:
+      group: kws-s1-trusted
+      labels: kws-s1-trusted
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run Korean editing scope contract
+        run: python -m unittest discover -s tests -p 'test_scope_routing_contract.py' -v
