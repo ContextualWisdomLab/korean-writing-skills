@@ -41,7 +41,7 @@ class ReportGuidanceTests(unittest.TestCase):
         self.assertIn('조판 검증은 텍스트 추출과 별도로 한다', text)
         self.assertIn('(report-layout-verification.md)', text)
         self.assertIn('불필요한 부정·면책성 해설을 피한다', text)
-        self.assertIn('이 로컬 확인만으로 전체 완료를 주장하지 않습니다', text)
+        self.assertIn('작성자의 자기방어를 덧붙이는 문장을 반복하지 않는다', text)
         self.assertIn('독자 판단에 필요한 적용 범위·한계', text)
         self.assertIn('차단·미완료 상태', text)
         layout = read_utf8('skills/korean-editing/references/report-layout-verification.md')
