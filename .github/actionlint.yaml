@@ -1,0 +1,3 @@
+self-hosted-runner:
+  labels:
+    - kws-s1-trusted
