@@ -115,6 +115,24 @@ class ReportGuidanceTests(unittest.TestCase):
         self.assertIn('앞선 대화와 내부 기록을 모르는 독자가 단독으로 읽어도', skill)
         self.assertIn('#맥락-없는-독자가-단독으로-읽을-수-있게-쓴다', skill)
 
+    def test_defensive_writing_is_corrected(self):
+        """Verified facts are stated plainly; only unverified items stay marked."""
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        for term in ['방어적으로 쓰지 않는다',
+                     '확인한 사실은 단정해 쓴다',
+                     '확인하지 못한 것만 미확인으로 구분한다',
+                     '모든 문장에 단서를 붙이는 글',
+                     '책임 회피성 표현을 쓰지 않는다',
+                     '근거 없는 가능성을 나열하지 않는다',
+                     '확정 조건 없는 미확정 표기는 방어적 글쓰기다',
+                     '합성 예: 방어적 문장과 교정 문장',
+                     '배포가 완료됐습니다']:
+            with self.subTest(term=term):
+                self.assertIn(term, text)
+        self.assertIn('방어적으로 쓰지 않는다', skill)
+        self.assertIn('#방어적으로-쓰지-않는다', skill)
+
     def test_checklist_does_not_ship_placeholders(self):
         """The drafting checklist never tells agents to write placeholder markers."""
         text = read_utf8('skills/korean-editing/references/drafting-checklist.md')

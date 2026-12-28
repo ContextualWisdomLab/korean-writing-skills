@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-28 KST: Added anti-defensive writing rules to the Korean editing skill. Verified facts are stated plainly and only unverified items are marked as such; blanket hedging, passive actor-hiding, unsupported possibility lists, and undecided items without a decision condition are prohibited, with synthetic defensive-versus-corrected examples.
 - 2026-12-28 KST: Added context-free reader rules to the Korean editing skill. Documents must stand alone without prior conversation or internal records; undecided items state what is undecided, why, what decision or evidence will settle it, and who decides when. Abbreviations are expanded at first use, context-dependent demonstratives are replaced with named subjects and dates, figures carry measurement scope and baselines, and a self-check plus a synthetic before-and-after example verify the result without inventing facts.
 
 - 2026-12-01 09:27 KST: Recorded the latest CodeRabbit review boundary in the maintenance log. Its 2026-12-01 00:21:05Z review applied to parent head `1c7d110`; two valid documentation findings were fixed in `2d9972f`, and CodeRabbit withdrew the already-satisfied regex-escape finding at 00:26:49Z. The single full-review request for head `2d9972f` was rate-limited at 00:26:33Z, not completed. Under the stored one-hour review interval, the next request is deferred until after 2026-12-01 10:21:05 KST. PR #31 remains open and unmerged.
