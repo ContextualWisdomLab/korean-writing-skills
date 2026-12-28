@@ -98,6 +98,23 @@ class ReportGuidanceTests(unittest.TestCase):
         self.assertIn('기존 총비용의 포함 항목도 확인한다', text)
         self.assertIn('총비용 증가율을 단정하지 않는다', text)
 
+    def test_context_free_reader_can_read_document_alone(self):
+        """Undecided items carry their reason, decision condition, owner, and timing."""
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        for term in ['맥락 없는 독자가 단독으로 읽을 수 있게 쓴다',
+                     '무엇이 미확정인가', '왜 미확정인가',
+                     '무엇이 정해지면 확정되는가', '누가 언제 정하는가',
+                     '약어와 영문 머리글자는 첫 등장 때',
+                     '대화 맥락이나 작성 시점에 기대는 표현', '수치에는 측정 조건과 기준을 붙인다',
+                     '맥락 없는 독자 기준으로 자가 점검한다',
+                     '합성 예: 미확정 항목 보완 전후',
+                     '맥락을 보완한다는 이유로 사실을 만들지 않는다']:
+            with self.subTest(term=term):
+                self.assertIn(term, text)
+        self.assertIn('앞선 대화와 내부 기록을 모르는 독자가 단독으로 읽어도', skill)
+        self.assertIn('#맥락-없는-독자가-단독으로-읽을-수-있게-쓴다', skill)
+
     def test_checklist_does_not_ship_placeholders(self):
         """The drafting checklist never tells agents to write placeholder markers."""
         text = read_utf8('skills/korean-editing/references/drafting-checklist.md')
