@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-28 KST: Added incident-report required-field rules to the Korean editing skill. Incident reports must fill every form field, including occurrence, detection, recovery start, service restoration, and recovery completion times, total outage duration calculated from occurrence to recovery completion with its basis stated, and the incident grade checked against the grade table with its qualifying condition. Unknown fields state why they are unconfirmed, what will settle them, who owns them, and when they will be settled, and a pre-submission form-field cross-check catches omissions.
 - 2026-12-28 KST: Added anti-defensive writing rules to the Korean editing skill. Verified facts are stated plainly and only unverified items are marked as such; blanket hedging, passive actor-hiding, unsupported possibility lists, and undecided items without a decision condition are prohibited, with synthetic defensive-versus-corrected examples.
 - 2026-12-28 KST: Added context-free reader rules to the Korean editing skill. Documents must stand alone without prior conversation or internal records; undecided items state what is undecided, why, what decision or evidence will settle it, and who decides when. Abbreviations are expanded at first use, context-dependent demonstratives are replaced with named subjects and dates, figures carry measurement scope and baselines, and a self-check plus a synthetic before-and-after example verify the result without inventing facts.
 

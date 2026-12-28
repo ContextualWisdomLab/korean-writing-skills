@@ -133,6 +133,25 @@ class ReportGuidanceTests(unittest.TestCase):
         self.assertIn('방어적으로 쓰지 않는다', skill)
         self.assertIn('#방어적으로-쓰지-않는다', skill)
 
+    def test_incident_report_required_fields_are_not_omitted(self):
+        """Incident reports fill every form field, including duration and grade."""
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        for term in ['장애 보고서는 필수 항목을 빠짐없이 적는다',
+                     '발생 시간', '인지 시간', '복구 시작 시간',
+                     '정상 가동 시간', '복구 완료 시간', '총 장애시간',
+                     '장애 등급', '양식에 있는 항목을 비워 두지 않는다',
+                     '미확인 사유', '확정 조건', '담당자', '확정 시점',
+                     '발생 시간부터 복구 완료 시간까지 계산해 적는다',
+                     '계산 기준을 함께 적는다',
+                     '등급 기준표와 대조해 적는다',
+                     '제출 전 양식 항목을 대조한다',
+                     '합성 예: 필수 항목이 빠진 표와 채운 표']:
+            with self.subTest(term=term):
+                self.assertIn(term, text)
+        self.assertIn('장애 보고서는 양식의 항목을 비워 두지 않는다', skill)
+        self.assertIn('#장애-보고서는-필수-항목을-빠짐없이-적는다', skill)
+
     def test_checklist_does_not_ship_placeholders(self):
         """The drafting checklist never tells agents to write placeholder markers."""
         text = read_utf8('skills/korean-editing/references/drafting-checklist.md')
