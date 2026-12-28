@@ -58,3 +58,24 @@ def load_tests(loader, tests, pattern):
         for name, test in globals().items()
         if name.startswith("test_") and callable(test)
     )
+
+
+def test_context_self_sufficiency_rule_is_linked_and_complete():
+    skill = SKILL.read_text(encoding="utf-8")
+    reference = (
+        ROOT / "skills" / "korean-editing" / "references" / "context-self-sufficiency.md"
+    ).read_text(encoding="utf-8")
+    assert "](references/context-self-sufficiency.md)" in skill
+    for phrase in (
+        "대화를 모르는 독자",
+        "무엇이 왜 정해지지 않았는지",
+        "무엇이 정해지면 확정되는지",
+        "누가 언제 정하는지",
+        "처음 등장할 때 풀어 쓴다",
+        "맥락 의존 지시어",
+        "측정 조건과 기준",
+        "자가 점검 절차",
+        "나쁜 예",
+        "좋은 예",
+    ):
+        assert phrase in reference or phrase in skill
