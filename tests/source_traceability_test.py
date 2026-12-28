@@ -477,7 +477,7 @@ class _AnchorHrefParser(HTMLParser):
         pending = getattr(self, "_pending", None)
         pending_text = "".join(pending or ())
         buffered_input = self.rawdata + pending_text + data
-        rawtext_close_pending = bool(pending) and self.cdata_elem in {"script", "style"} and re.search(
+        rawtext_close_pending = self.cdata_elem in {"script", "style"} and re.search(
             rf"</{re.escape(self.cdata_elem)}(?=[\t\n\r\f />])",
             buffered_input,
             re.IGNORECASE | re.ASCII,
