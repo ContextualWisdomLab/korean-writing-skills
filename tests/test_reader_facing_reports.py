@@ -98,6 +98,31 @@ class ReportGuidanceTests(unittest.TestCase):
         self.assertIn('기존 총비용의 포함 항목도 확인한다', text)
         self.assertIn('총비용 증가율을 단정하지 않는다', text)
 
+    def test_incident_report_contract(self):
+        """Guard the applied guidance, not an AI-generated document's quality."""
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        for term in [
+            '## 장애 보고서의 필수 대조',
+            '첫 독자', '요청자 관점', '다른 고객', '공급자 응답',
+            '발생·인지·복구 시작·복구 조치 완료·정상 가동',
+            '장애 영향 관측시간', '연속 이용 불가 시간',
+            '측정값 0', '시각을 먼저',
+            '현상 → 직접 원인 → 최초 촉발 요인',
+            '기준 진술문(Criterion)', '등급별 기술문(Descriptors)',
+            '단순 감시', '착수일·관리번호·실제 적용·검증 상태',
+        ]:
+            with self.subTest(term=term):
+                self.assertIn(term, text)
+
+    def test_incident_report_route_and_visual_scope(self):
+        """Keep incident checks discoverable and distinguish current/target diagrams."""
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        layout = read_utf8('skills/korean-editing/references/report-layout-verification.md')
+        self.assertIn('장애 보고서의 필수 대조', skill)
+        for term in ['현행 구성과 목표 구성', '평가 기준과 등급별 기술문', '시각을 먼저']:
+            with self.subTest(term=term):
+                self.assertIn(term, layout)
+
     def test_checklist_does_not_ship_placeholders(self):
         """The drafting checklist never tells agents to write placeholder markers."""
         text = read_utf8('skills/korean-editing/references/drafting-checklist.md')
