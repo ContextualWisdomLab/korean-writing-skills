@@ -142,8 +142,8 @@ class ReportGuidanceTests(unittest.TestCase):
                      '정상 가동 시간', '복구 완료 시간', '총 장애시간',
                      '장애 등급', '양식에 있는 항목을 비워 두지 않는다',
                      '미확인 사유', '확정 조건', '담당자', '확정 시점',
-                     '발생 시간부터 복구 완료 시간까지 계산해 적는다',
-                     '계산 기준을 함께 적는다',
+                     '양식이 종료 시점을 지정하면 그 시점을 우선하고',
+                     '별도 기준이 없을 때만 발생 시간부터 복구 완료 시간까지 계산한다',
                      '등급 기준표와 대조해 적는다',
                      '제출 전 양식 항목을 대조한다',
                      '합성 예: 필수 항목이 빠진 표와 채운 표']:
@@ -151,6 +151,28 @@ class ReportGuidanceTests(unittest.TestCase):
                 self.assertIn(term, text)
         self.assertIn('장애 보고서는 양식의 항목을 비워 두지 않는다', skill)
         self.assertIn('#장애-보고서는-필수-항목을-빠짐없이-적는다', skill)
+
+    def test_incident_duration_preserves_both_end_points(self):
+        """The form's end point wins; completion is only the default."""
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        self.assertIn('발생 16:32, 정상 가동 17:20, 복구 완료 17:30', text)
+        self.assertIn('정상 가동 기준 총 장애시간은 48분', text)
+        self.assertIn('복구 완료 기준은 58분', text)
+        self.assertIn('발생 시간과 양식이 지정한 종료 시점으로 다시 계산한다', text)
+        self.assertIn('별도 기준이 없으면 복구 완료 시점을 쓴다', text)
+        self.assertIn('총 장애시간 58분(발생부터 복구 완료까지, 양식에 별도 기준 없음)', text)
+        self.assertIn('양식이 지정한 종료 시점을 우선해 계산한다', skill)
+        self.assertIn('양식에 별도 기준이 없으면 발생부터 복구 완료까지 계산', skill)
+
+    def test_verified_facts_keep_scope_and_conditions(self):
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        for document in [text, skill]:
+            self.assertIn('확인한 범위와 조건은 유지하고 불필요한 추정 표현만 뺀다', document)
+            self.assertNotIn('조건 없이 단정한다', document)
+        self.assertIn('결제 서비스의 서비스 수준 협약', text)
+        self.assertNotIn('결제 API', text)
 
     def test_checklist_does_not_ship_placeholders(self):
         """The drafting checklist never tells agents to write placeholder markers."""
