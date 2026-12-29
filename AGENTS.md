@@ -51,3 +51,9 @@
 - APA 영어 문법 권고를 한국어 어순에 직역하지 않는다. 학술지 투고 규정, 어문 규정, APA, 사용자 문체의 적용 범위와 충돌을 명시한다.
 - 연구 설계/결과를 새로 발명하지 않는다. 출처 없는 IRB·동의·유의성·수치를 채우지 않는다. fast-mlsirm 결과만 허용하는 현 연구의 제한은 프로젝트별 조건으로 적용한다.
 - 한국어 스킬과 별도 담당자가 skills/apa7-manuscript-writing 및 대응 근거·평가를 소유하며 병렬 작업한다.
+
+## GitHub CLI check polling
+
+- Do not run `gh run watch` or `gh pr checks --watch` concurrently across agents, shells, or repositories. If a long-running watcher is necessary, serialize it: only one active watcher for the shared GitHub account.
+- Prefer spaced one-shot `gh pr checks` or `gh run view` calls. Coordinate polling ownership, avoid tight retry loops, and never report an in-progress check as passed.
+- Concurrent watcher traffic can trigger GitHub HTTP 403/secondary rate limits. Stop duplicate watchers, respect `Retry-After` or rate-limit reset and back off before retrying; distinguish rate limiting from authorization failure. Do not log out, rotate credentials, or re-authenticate merely because a poll returned 403.
