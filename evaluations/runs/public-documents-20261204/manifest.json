@@ -4,7 +4,7 @@
   "attempts": 1,
   "result": "PASS",
   "internal_acceptance_boundary": "Each axis >= 2; not a validated cut score",
-  "runner": "Fresh independent context; read the exact request, current skill entrypoint, and public-document reference; did not inspect prior run output/review or source ledger",
+  "runner": "Separate fresh context; read the request, final candidate output, and scoring axis definitions only; did not read the skill or source ledger",
   "scorer": "Separate fresh context; read the request, final candidate output, and scoring axis definitions only; did not read the skill or source ledger",
   "limitations": "The runner read the shared checkout. One case does not establish general effectiveness.",
   "sha256": {
@@ -14,7 +14,7 @@
     "skill_entrypoint": "c2eece523f32f60952c658ec9d477f6827846a7a079dba52e24dde594e880d52",
     "public_document_reference": "6b7bae5ee7520cfbf665253c995412ab27d7b0e1029d823b255eb5d806f29262",
     "source_ledger": "c7f357c86946c2a1c1e375330736d4ec12081a949c7bd2ae27ab469b843d05c5",
-    "analytic_rubric": "0d42c968dc51887afebc053e039597da6448c0baeb4db9b570991863edcd65a3",
-    "three_axis_rubric": "fb2a6c7d9c5db86817d6ab02549254436dc58ef85a0439230a131fb0fe63fbe6"
+    "scoring_rubric": "0d42c968dc51887afebc053e039597da6448c0baeb4db9b570991863edcd65a3",
+    "scoring_axes": "fb2a6c7d9c5db86817d6ab02549254436dc58ef85a0439230a131fb0fe63fbe6"
   }
 }
