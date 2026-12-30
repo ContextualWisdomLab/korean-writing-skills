@@ -21,6 +21,7 @@
 - [‘이/가’와 ‘은/는’](skills/korean-editing/references/particle-choice.md): 주격·보조사 기능과 사용 순위 구별, 질문·대조·화제 흐름에 따른 선택, 자연스러운 원문의 보존
 - [이력서·경력기술서·자기소개서](skills/korean-editing/references/resume-writing.md): 경력의 중심 설정, 직무와 실제 경험 연결, 개인 기여·팀 결과·산출물·효과 구분, 의미를 보존하는 압축과 제출본 점검
 - [업무·의사결정 보고서](skills/korean-editing/references/reader-facing-reports.md): 권고·비용 영향·결정 요청, 같은 기준의 대안 비교, 실행 조치
+- [맥락 자족성](skills/korean-editing/references/context-self-sufficiency.md): 대화를 모르는 독자가 문서만으로 이해할 수 있게 쓰는 법, 미확정 항목 보완 절차와 자가 점검
 - [매력적인 문장](skills/korean-editing/references/engaging-sentences.md): 독자와 말투에 맞는 구체성·정보 배열·호흡, 사실과 조건 보존
 - [능동·피동과 주동·사동](skills/korean-editing/references/voice-and-causation.md): 문법적 지위, 문맥별로 적극 권할 표현과 고칠 표현, 상태 변화·사동 단계·행위자 보존
 - 출처 장부와 실전 예문: [`source-ledger.md`](skills/korean-editing/references/source-ledger.md), [`examples.md`](skills/korean-editing/references/examples.md)

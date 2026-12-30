@@ -40,9 +40,10 @@ class ReportGuidanceTests(unittest.TestCase):
         self.assertNotIn('완료 아님`', text)
         self.assertIn('조판 검증은 텍스트 추출과 별도로 한다', text)
         self.assertIn('(report-layout-verification.md)', text)
-        self.assertIn('불필요한 부정 대비를 피한다', text)
-        self.assertIn('담당자가 공용망 접근을 차단했다', text)
-        self.assertIn('부재·실패·불확실성을 전달하는 부정', text)
+        self.assertIn('불필요한 부정·면책성 해설을 피한다', text)
+        self.assertIn('작성자의 자기방어를 덧붙이는 문장을 반복하지 않는다', text)
+        self.assertIn('독자 판단에 필요한 적용 범위·한계', text)
+        self.assertIn('차단·미완료 상태', text)
         layout = read_utf8('skills/korean-editing/references/report-layout-verification.md')
         for term in ['모든 쪽을 이미지로 본다', '머리행을 반복한다',
                      '캡션은 도식에 실제로 있는 범위를 말한다', '직전 채택본과 대조한다']:
@@ -97,6 +98,106 @@ class ReportGuidanceTests(unittest.TestCase):
         text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
         self.assertIn('기존 총비용의 포함 항목도 확인한다', text)
         self.assertIn('총비용 증가율을 단정하지 않는다', text)
+
+    def test_incident_report_contract(self):
+        """Guard the applied guidance, not an AI-generated document's quality."""
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        for term in [
+            '## 장애 보고서의 필수 대조',
+            '첫 독자', '요청자 관점', '다른 고객', '공급자 응답',
+            '발생·인지·복구 시작·복구 조치 완료·정상 가동',
+            '장애 영향 관측시간', '연속 이용 불가 시간',
+            '측정값 0', '시각을 먼저',
+            '현상 → 직접 원인 → 최초 촉발 요인',
+            '기준 진술문(Criterion)', '등급별 기술문(Descriptors)',
+            '단순 감시', '착수일·관리번호·실제 적용·검증 상태',
+        ]:
+            with self.subTest(term=term):
+                self.assertIn(term, text)
+
+    def test_incident_report_route_and_visual_scope(self):
+        """Keep incident checks discoverable and distinguish current/target diagrams."""
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        layout = read_utf8('skills/korean-editing/references/report-layout-verification.md')
+        self.assertIn('장애 보고서의 필수 대조', skill)
+        for term in ['현행 구성과 목표 구성', '평가 기준과 등급별 기술문', '시각을 먼저']:
+            with self.subTest(term=term):
+                self.assertIn(term, layout)
+    def test_context_free_reader_can_read_document_alone(self):
+        """Undecided items carry their reason, decision condition, owner, and timing."""
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        for term in ['맥락 없는 독자가 단독으로 읽을 수 있게 쓴다',
+                     '무엇이 미확정인가', '왜 미확정인가',
+                     '무엇이 정해지면 확정되는가', '누가 언제 정하는가',
+                     '약어와 영문 머리글자는 첫 등장 때',
+                     '대화 맥락이나 작성 시점에 기대는 표현', '수치에는 측정 조건과 기준을 붙인다',
+                     '맥락 없는 독자 기준으로 자가 점검한다',
+                     '합성 예: 미확정 항목 보완 전후',
+                     '맥락을 보완한다는 이유로 사실을 만들지 않는다']:
+            with self.subTest(term=term):
+                self.assertIn(term, text)
+        self.assertIn('앞선 대화와 내부 기록을 모르는 독자가 단독으로 읽어도', skill)
+        self.assertIn('#맥락-없는-독자가-단독으로-읽을-수-있게-쓴다', skill)
+
+    def test_defensive_writing_is_corrected(self):
+        """Verified facts are stated plainly; only unverified items stay marked."""
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        for term in ['방어적으로 쓰지 않는다',
+                     '확인한 사실은 단정해 쓴다',
+                     '확인하지 못한 것만 미확인으로 구분한다',
+                     '모든 문장에 단서를 붙이는 글',
+                     '책임 회피성 표현을 쓰지 않는다',
+                     '근거 없는 가능성을 나열하지 않는다',
+                     '확정 조건 없는 미확정 표기는 방어적 글쓰기다',
+                     '합성 예: 방어적 문장과 교정 문장',
+                     '배포가 완료됐습니다']:
+            with self.subTest(term=term):
+                self.assertIn(term, text)
+        self.assertIn('방어적으로 쓰지 않는다', skill)
+        self.assertIn('#방어적으로-쓰지-않는다', skill)
+
+    def test_incident_report_required_fields_are_not_omitted(self):
+        """Incident reports fill every form field, including duration and grade."""
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        for term in ['장애 보고서는 필수 항목을 빠짐없이 적는다',
+                     '발생 시간', '인지 시간', '복구 시작 시간',
+                     '정상 가동 시간', '복구 완료 시간', '총 장애시간',
+                     '장애 등급', '양식에 있는 항목을 비워 두지 않는다',
+                     '미확인 사유', '확정 조건', '담당자', '확정 시점',
+                     '양식이 종료 시점을 지정하면 그 시점을 우선하고',
+                     '별도 기준이 없을 때만 발생 시간부터 복구 완료 시간까지 계산한다',
+                     '등급 기준표와 대조해 적는다',
+                     '제출 전 양식 항목을 대조한다',
+                     '합성 예: 필수 항목이 빠진 표와 채운 표']:
+            with self.subTest(term=term):
+                self.assertIn(term, text)
+        self.assertIn('장애 보고서는 양식의 항목을 비워 두지 않는다', skill)
+        self.assertIn('#장애-보고서는-필수-항목을-빠짐없이-적는다', skill)
+
+    def test_incident_duration_preserves_both_end_points(self):
+        """The form's end point wins; completion is only the default."""
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        self.assertIn('발생 16:32, 정상 가동 17:20, 복구 완료 17:30', text)
+        self.assertIn('정상 가동 기준 총 장애시간은 48분', text)
+        self.assertIn('복구 완료 기준은 58분', text)
+        self.assertIn('발생 시간과 양식이 지정한 종료 시점으로 다시 계산한다', text)
+        self.assertIn('별도 기준이 없으면 복구 완료 시점을 쓴다', text)
+        self.assertIn('총 장애시간 58분(발생부터 복구 완료까지, 양식에 별도 기준 없음)', text)
+        self.assertIn('양식이 지정한 종료 시점을 우선해 계산한다', skill)
+        self.assertIn('양식에 별도 기준이 없으면 발생부터 복구 완료까지 계산', skill)
+
+    def test_verified_facts_keep_scope_and_conditions(self):
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        for document in [text, skill]:
+            self.assertIn('확인한 범위와 조건은 유지하고 불필요한 추정 표현만 뺀다', document)
+            self.assertNotIn('조건 없이 단정한다', document)
+        self.assertIn('결제 서비스의 서비스 수준 협약', text)
+        self.assertNotIn('결제 API', text)
 
     def test_checklist_does_not_ship_placeholders(self):
         """The drafting checklist never tells agents to write placeholder markers."""
