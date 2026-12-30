@@ -52,7 +52,7 @@ class ReportGuidanceTests(unittest.TestCase):
     def test_everyday_korean_scope(self):
         """Everyday generation uses the principles without imposing document workflows."""
         skill = read_utf8('skills/korean-editing/SKILL.md')
-        for term in ['한국어 대화·답변·설명·음성 응답 원고', '일상 대화',
+        for term in ['일상 대화와 짧은 답변', '음성 응답 원고',
                      '짧은 대화에 문서용 조사·퇴고 절차나 학술지 형식을 일괄 적용하지 않는다',
                      '적용 과정을 답변마다 해설하지 않는다']:
             self.assertIn(term, skill)
@@ -205,6 +205,19 @@ class ReportGuidanceTests(unittest.TestCase):
         self.assertIn('초안과 문서 파일에는 확인 표지·공란·조사 과제를 넣지 않는다', text)
         self.assertNotIn('[확인 필요]', text)
         self.assertIn('reader-facing-reports.md', text)
+
+    def test_instruction_sentences_name_who_and_to_whom(self):
+        """Instruction reports name the actor and the recipient."""
+        text = read_utf8('skills/korean-editing/references/reader-facing-reports.md')
+        skill = read_utf8('skills/korean-editing/SKILL.md')
+        for term in ['지시·요구·재촉·전달은 누가 누구에게 했는지 적는다',
+                     '행위자(누가)와 받는 사람(누구에게)을 반드시 적는다',
+                     '미완성 문장으로 보고 다시 쓴다',
+                     '제가 담당 봇에게 적용 뒤 큐 감소를 실측하라고 요구했습니다']:
+            with self.subTest(term=term):
+                self.assertIn(term, text)
+        self.assertIn('누가 누구에게 했는지를 적고', skill)
+
 
 
 if __name__ == '__main__':
